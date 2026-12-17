@@ -47,7 +47,7 @@ code{font-size:13px;overflow-wrap:anywhere}
 .nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;gap:20px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;text-decoration:none;flex:none}
-.mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#0b0b0c;display:grid;place-items:center;font-size:13px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.mark{width:34px;height:34px;border-radius:9px;display:block;flex:none}
 .links{display:flex;gap:22px;flex:1;justify-content:center}
 .links a{text-decoration:none;color:var(--muted);font-size:15px;padding:10px 0;flex:none}
 .links a:hover{color:var(--ink)}
