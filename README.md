@@ -11,12 +11,14 @@ A one-page website for GitHub Pages. No build step: just upload the files.
 
 ## Make it yours
 
-Open `config.js`. Anything that starts with `EDIT:` is a placeholder and shows on the site with a dashed orange outline. Replace the whole text, including `EDIT:`, and the outline disappears.
+Open `config.js`. Every word, link and number on the site comes from there. Anything that starts with `EDIT:` shows with a dashed orange outline until you replace it.
 
-- Agency name: `name` (it updates the menu, footer and browser tab).
-- Prices: change each `price`.
-- Demos: for each demo, set `title`, `problem`, `repo`, and `media` (for example `demos/support-bot.gif` after you upload that file into a `demos` folder). Add a `live` link if the demo can be tried online.
-- Proof: use only your real Upwork numbers and real client reviews.
+- `email`: leave it `""` and the contact section sends visitors to Upwork. Add an address and an email form appears instead.
+- `heroFacts` and `stats`: short facts and figures. Use only numbers anyone can check on your Upwork profile.
+- `services`: each has an `icon` (`chat`, `agent`, `flow` or `model`), a short `text`, up to three `points` and a `price` line.
+- `tools`: the chips under the services.
+- `demos`: each has a `title`, the `problem` it solves, `tags` and a `media` picture in the `demos` folder. When a demo's code is on GitHub, put its link in `repo` and the "Code coming soon" label turns into a "Code on GitHub" button. Add `live` if people can try it online. You can swap a thumbnail for a GIF or an `.mp4` recording.
+- `quotes`: leave empty until you have reviews you can quote with the client's permission. The site then links to your Upwork reviews instead.
 
 ## Put it online with GitHub Pages
 

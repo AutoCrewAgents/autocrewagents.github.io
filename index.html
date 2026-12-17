@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoCrew Agents</title>
-<meta name="claude:search" content="A one-page portfolio website for AutoCrew Agents, a small AI services agency, ready for GitHub Pages. Visitors see the services with starting prices, a grid of ten demo projects, Upwork track record, a three-step process and a contact form. Light aluminium and black design with an orange accent and a workflow diagram in the hero.">
+<meta name="claude:search" content="A one-page portfolio website for AutoCrew Agents, a small AI services agency on GitHub Pages. Visitors see four services with icons and fixed-quote pricing, ten demo builds with designed thumbnails, the founder&#39;s real Upwork track record, a three-step process and an Upwork contact panel. Light aluminium and black design with an orange accent and an animated workflow diagram in the hero.">
 <meta name="description" content="AI chatbots, agents, RAG, workflow automation and machine learning models for small businesses.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
       <a href="#process">Process</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-dark" data-link="bookCall">Book a call</a>
+    <a class="btn btn-dark" data-link="bookCall">Get a quote</a>
   </div>
 </header>
 
@@ -35,10 +35,10 @@
         <h1>An AI crew that handles the busywork for your team.</h1>
         <p class="lead" data-field="tagline"></p>
         <div class="row">
-          <a class="btn btn-accent" data-link="bookCall">Book a free call</a>
+          <a class="btn btn-accent" data-link="bookCall">Get a free quote</a>
           <a class="btn btn-line" href="#demos">See the demos</a>
         </div>
-        <p class="small">Chatbots, AI agents, RAG, automation and ML models. A clear quote before any work starts.</p>
+        <ul class="facts" id="hero-facts"></ul>
       </div>
       <figure class="hero-art" aria-label="Diagram: emails, documents and forms flow into an AI agent, which updates the CRM, drafts replies and sends reports">
         <svg viewBox="0 0 540 400" role="img">
@@ -69,25 +69,27 @@
   <section id="services" class="band band-alt">
     <div class="wrap">
       <h2>What we build</h2>
-      <p class="sub">Four kinds of work, each quoted up front after a short call.</p>
+      <p class="sub">Four kinds of work, each scoped with you on a free call and quoted before anything starts.</p>
       <div class="grid g4" id="services-grid"></div>
+      <div class="tools"><span class="tools-label">Built with</span><div class="tool-list" id="tools"></div></div>
     </div>
   </section>
 
   <section id="demos" class="band">
     <div class="wrap">
-      <h2>Working demos you can try</h2>
-      <p class="sub">Each demo shows a real problem, a short recording and the full code on GitHub.</p>
+      <h2>Demo builds</h2>
+      <p class="sub">Example projects that show the kind of work we deliver. Code links go live as each demo is published on GitHub.</p>
       <div class="grid g-demo" id="demos-grid"></div>
     </div>
   </section>
 
   <section id="proof" class="band band-dark">
     <div class="wrap">
-      <h2>A track record clients can check</h2>
+      <h2>A track record you can check</h2>
+      <p class="sub">The founder has delivered machine learning and AI work on Upwork for 6+ years. Every figure below can be checked on the public Upwork profile.</p>
       <div class="stats" id="stats"></div>
       <div class="grid g3" id="quotes"></div>
-      <a class="btn btn-accent" data-link="upwork">View our Upwork profile</a>
+      <a class="btn btn-accent" data-link="upwork">Read the reviews on Upwork</a>
     </div>
   </section>
 
@@ -95,7 +97,7 @@
     <div class="wrap">
       <h2>From first call to working AI in three steps</h2>
       <ol class="steps">
-        <li><span class="dot"></span><h3>Free call</h3><p>We talk through the problem and say honestly whether AI is the right fit. Then you get a clear quote.</p></li>
+        <li><span class="dot"></span><h3>Free call</h3><p>We talk through the problem and say honestly whether AI is the right fit. Then you get a fixed quote.</p></li>
         <li><span class="dot"></span><h3>Build</h3><p>You see a working version early, then we refine it with your feedback.</p></li>
         <li><span class="dot"></span><h3>Deliver</h3><p>You get the code, setup docs and a short walkthrough video.</p></li>
       </ol>
@@ -106,14 +108,14 @@
     <div class="wrap contact-in">
       <div>
         <h2>Tell us what is slowing your team down.</h2>
-        <p>Send a short note about your project and we will reply by email.</p>
+        <p>Share the task you would hand to an extra pair of hands. We will reply with how we would automate it and a fixed quote.</p>
         <ul class="contact-list">
-          <li>Email: <a data-link="email" data-mailto></a></li>
-          <li>Upwork: <a data-link="upwork">hire us on Upwork</a></li>
-          <li>Call: <a data-link="bookCall">pick a time</a></li>
+          <li class="if-email">Email: <a data-link="email" data-mailto></a></li>
+          <li>Upwork: <a data-link="upwork">message us on Upwork</a></li>
+          <li>GitHub: <a data-link="github">see our code</a></li>
         </ul>
       </div>
-      <form id="contact-form" novalidate>
+      <form id="contact-form" class="if-email" novalidate>
         <label for="f-name">Your name</label>
         <input id="f-name" name="name" autocomplete="name" required>
         <label for="f-email">Your email</label>
@@ -123,6 +125,16 @@
         <button class="btn btn-dark" type="submit">Write the email</button>
         <p class="form-note" id="form-note" role="status">This opens your email app with the message filled in.</p>
       </form>
+      <div class="cta-card if-no-email">
+        <h3>Start on Upwork</h3>
+        <p>Send a message on Upwork with a short description of the task. Payment runs through Upwork's protection, and you only pay for work you approve.</p>
+        <ol class="mini-steps">
+          <li>Open the profile and click Contact</li>
+          <li>Describe the task in a few lines</li>
+          <li>Get a plan and a fixed quote back</li>
+        </ol>
+        <a class="btn btn-accent" data-link="upwork">Message us on Upwork</a>
+      </div>
     </div>
   </section>
 
@@ -131,7 +143,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <span>© <span id="year"></span> <span data-name></span></span>
-    <span class="row"><a data-link="github">GitHub</a><a data-link="upwork">Upwork</a><a data-link="email" data-mailto>Email</a></span>
+    <span class="row"><a data-link="github">GitHub</a><a data-link="upwork">Upwork</a><a class="if-email" data-link="email" data-mailto>Email</a></span>
   </div>
 </footer>
 

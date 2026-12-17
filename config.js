@@ -1,81 +1,88 @@
 // =====================================================================
-//  EDIT THIS FILE TO MAKE THE SITE YOURS
+//  EDIT THIS FILE TO CHANGE THE SITE
 //
-//  Anything that starts with "EDIT:" is a placeholder. It shows on the
-//  site with a dashed orange outline so you can spot it. Replace the
-//  whole text (and remove the "EDIT:" part) and the outline goes away.
-//
-//  Example:  email: "EDIT:hello@youragency.com"   ->   email: "hello@autocrewagents.com"
+//  All text, links, demos and numbers on the site come from here.
+//  Anything that starts with "EDIT:" shows with a dashed orange outline
+//  so you can spot it. Replace the whole text to remove the outline.
 // =====================================================================
 
 window.SITE = {
-  // Agency name: used in the menu, the hero, the browser tab and the footer.
   name: "AutoCrew Agents",
 
-  // One line under the big headline.
   tagline:
     "We build AI agents, chatbots and automations that work like an extra crew beside your team, handling the repetitive work every day.",
 
-  // Contact links
-  email: "EDIT:hello@youragency.com",
-  bookCall: "EDIT:https://calendly.com/your-link", // Calendly, Cal.com or Google booking page
-  upwork: "EDIT:https://www.upwork.com/freelancers/your-profile",
-  github: "EDIT:https://github.com/your-username",
+  // Contact. Leave email "" to hide the email form and send people to Upwork instead.
+  email: "",
+  upwork: "https://www.upwork.com/freelancers/~019b0330a03612c4c7",
+  github: "https://github.com/AutoCrewAgents",
+  // Where "Book a call" buttons go. "#contact" scrolls to the contact section.
+  bookCall: "#contact",
 
-  // Numbers in the "Proof" section. Use only real figures from your Upwork profile.
+  // Short facts under the hero. Figures come from the founder's Upwork profile.
+  heroFacts: ["100+ projects delivered", "100% Job Success Score", "6+ years in ML and AI"],
+
+  // Numbers in the "Track record" section, from the Upwork profile (Dec 2026).
   stats: [
-    { value: "EDIT:~80", label: "projects completed on Upwork" },
-    { value: "EDIT:—", label: "average Upwork rating" },
-    { value: "EDIT:—", label: "Job Success Score" },
+    { value: "118", label: "completed Upwork contracts" },
+    { value: "100%", label: "Upwork Job Success Score" },
+    { value: "79", label: "client reviews on Upwork" },
+    { value: "4.8", label: "average client rating" },
   ],
 
-  // Services and starting prices
+  // Services. icon: chat | agent | flow | model
   services: [
     {
+      icon: "chat",
       title: "AI chatbots",
-      text: "Website and WhatsApp chatbots that answer customer questions from your own documents and hand off to a person when needed.",
-      price: "EDIT:From $___",
+      text: "Website and WhatsApp assistants that answer from your own documents, book appointments and hand hard questions to a person.",
+      points: ["Trained on your FAQs and docs", "Works on web, WhatsApp and Slack", "Shows its sources"],
+      price: "Fixed quote after a free call",
     },
     {
+      icon: "agent",
       title: "AI agents and RAG",
-      text: "Agents that search your files, call your tools and finish multi-step tasks, from single agents to multi-agent teams.",
-      price: "EDIT:From $___",
+      text: "Agents that search your files, call your tools and finish multi-step work, from one agent to a team of agents.",
+      points: ["Search across PDFs, sheets and wikis", "Connects to CRM, email and APIs", "Human approval where it matters"],
+      price: "Fixed quote after a free call",
     },
     {
+      icon: "flow",
       title: "Workflow automation",
-      text: "Connect email, CRM, sheets and forms so leads, invoices and reports move without copy and paste.",
-      price: "EDIT:From $___",
+      text: "Leads, invoices, emails and reports that move between your tools without copy and paste.",
+      points: ["Email and inbox triage", "Document and invoice extraction", "Scheduled reports"],
+      price: "Fixed quote after a free call",
     },
     {
+      icon: "model",
       title: "Machine learning models",
-      text: "Custom models for prediction, classification and computer vision, including medical and pathology images.",
-      price: "EDIT:From $___",
+      text: "Custom models for forecasting, computer vision and signals, validated on your data with clear reports.",
+      points: ["Forecasting and anomaly detection", "Image classification and detection", "Medical and pathology imaging"],
+      price: "From $50 an hour, or fixed price",
     },
   ],
 
-  // Demos. For each one:
-  //   media: path to a GIF, PNG or MP4 inside your repo, e.g. "demos/support-bot.gif"
-  //          (leave "" to show an empty slot)
-  //   repo:  link to the demo's GitHub repo
-  //   live:  optional link to a live demo ("" to hide the button)
+  // Tools shown in the strip under services.
+  tools: ["Python", "PyTorch", "TensorFlow", "scikit-learn", "XGBoost", "OpenCV", "LLM APIs", "RAG", "Vector search"],
+
+  // Demo builds. For each one:
+  //   media: picture or video in the repo (the demos folder holds a designed thumbnail for each)
+  //   repo:  link to the demo's code on GitHub; "" shows "Code coming soon"
+  //   live:  link to a live version; "" hides the button
   demos: [
-    { title: "EDIT:Customer support chatbot", problem: "EDIT:Answers FAQs from a company's help docs, 24/7, and escalates hard questions to a human.", tags: ["Chatbot", "RAG"], media: "", repo: "EDIT:https://github.com/your-username/demo-1", live: "" },
-    { title: "EDIT:Chat with your PDFs", problem: "EDIT:Upload contracts or reports and ask questions in plain English, with page references.", tags: ["RAG"], media: "", repo: "EDIT:https://github.com/your-username/demo-2", live: "" },
-    { title: "EDIT:Lead qualification agent", problem: "EDIT:Reads new form leads, scores them and books calls with the good ones.", tags: ["Agent", "Automation"], media: "", repo: "EDIT:https://github.com/your-username/demo-3", live: "" },
-    { title: "EDIT:Multi-agent research assistant", problem: "EDIT:A team of agents that searches, summarises and writes a sourced report on any topic.", tags: ["Multi-agent"], media: "", repo: "EDIT:https://github.com/your-username/demo-4", live: "" },
-    { title: "EDIT:Email triage automation", problem: "EDIT:Sorts the inbox, drafts replies and logs requests to a sheet or CRM.", tags: ["Automation"], media: "", repo: "EDIT:https://github.com/your-username/demo-5", live: "" },
-    { title: "EDIT:Invoice data extraction", problem: "EDIT:Pulls totals, dates and line items from invoices into a spreadsheet.", tags: ["Document AI"], media: "", repo: "EDIT:https://github.com/your-username/demo-6", live: "" },
-    { title: "EDIT:Appointment booking bot", problem: "EDIT:Books, moves and reminds customers about appointments over chat.", tags: ["Chatbot", "Automation"], media: "", repo: "EDIT:https://github.com/your-username/demo-7", live: "" },
-    { title: "EDIT:Sales forecasting model", problem: "EDIT:Predicts next month's sales from past orders so stock can be planned.", tags: ["ML"], media: "", repo: "EDIT:https://github.com/your-username/demo-8", live: "" },
-    { title: "EDIT:Pathology image classifier", problem: "EDIT:Flags tissue regions in slide images using a pathology foundation model.", tags: ["Computer vision", "Healthcare"], media: "", repo: "EDIT:https://github.com/your-username/demo-9", live: "" },
-    { title: "EDIT:Resume screening pipeline", problem: "EDIT:Ranks applicants against a job description and explains each score.", tags: ["Agent", "ML"], media: "", repo: "EDIT:https://github.com/your-username/demo-10", live: "" },
+    { title: "Customer support chatbot", problem: "Answers order and FAQ questions from a shop's help docs day and night, and hands hard cases to a person.", tags: ["Chatbot", "RAG"], media: "demos/support-chatbot.svg", repo: "", live: "" },
+    { title: "Chat with your documents", problem: "Ask contracts or reports a question in plain English and get the answer with the page it came from.", tags: ["RAG", "Documents"], media: "demos/chat-with-pdfs.svg", repo: "", live: "" },
+    { title: "Lead qualification agent", problem: "Reads every new form lead, scores it, and sends the hot ones straight to sales with a booking link.", tags: ["Agent", "Sales"], media: "demos/lead-qualification.svg", repo: "", live: "" },
+    { title: "Multi-agent research assistant", problem: "A researcher, an analyst and a writer agent work together to turn a question into a sourced report.", tags: ["Multi-agent"], media: "demos/multi-agent-research.svg", repo: "", live: "" },
+    { title: "Email triage automation", problem: "Sorts the inbox into billing, sales and support, drafts replies, and logs requests to a sheet.", tags: ["Automation", "Email"], media: "demos/email-triage.svg", repo: "", live: "" },
+    { title: "Invoice data extraction", problem: "Pulls vendor, dates, tax and totals out of invoice PDFs and into a clean spreadsheet.", tags: ["Document AI"], media: "demos/invoice-extraction.svg", repo: "", live: "" },
+    { title: "Appointment booking bot", problem: "Finds a free slot, books it in chat and sends a reminder, so the front desk stops playing phone tag.", tags: ["Chatbot", "Scheduling"], media: "demos/booking-bot.svg", repo: "", live: "" },
+    { title: "Sales forecasting model", problem: "Predicts the next weeks of sales from order history, with a range, so stock and staff can be planned.", tags: ["ML", "Time series"], media: "demos/sales-forecast.svg", repo: "", live: "" },
+    { title: "Pathology slide analysis", problem: "Scores tissue tiles in a slide image and highlights regions for a pathologist to review first.", tags: ["Computer vision", "Healthcare"], media: "demos/pathology-classifier.svg", repo: "", live: "" },
+    { title: "Product defect detection", problem: "Spots cracks and dents on parts from a camera feed and flags them before they ship.", tags: ["Computer vision", "Manufacturing"], media: "demos/defect-detection.svg", repo: "", live: "" },
   ],
 
-  // Client reviews. Paste real reviews from your Upwork profile only.
-  // Delete a block to show fewer.
-  quotes: [
-    { text: "EDIT:Paste a real client review from your Upwork profile here.", who: "EDIT:Client name or role, project type" },
-    { text: "EDIT:Paste a second real client review here.", who: "EDIT:Client name or role, project type" },
-    { text: "EDIT:Paste a third real client review here.", who: "EDIT:Client name or role, project type" },
-  ],
+  // Client reviews. Paste only real reviews, word for word, from Upwork.
+  // While this list is empty, the site points visitors to the reviews on Upwork.
+  quotes: [],
 };

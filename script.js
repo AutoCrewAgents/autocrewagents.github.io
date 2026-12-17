@@ -7,32 +7,50 @@
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   // Text: placeholders get a dashed outline
   const txt = (s) => (isPh(s) ? `<span class="ph" title="Placeholder: edit in config.js">${esc(raw(s))}</span>` : esc(raw(s)));
-  // Link target: placeholders go nowhere
-  const url = (s) => (isPh(s) || !s ? "#" : esc(s));
-  const ext = (s) => (isPh(s) || !s || String(s).startsWith("#") ? "" : ' target="_blank" rel="noopener"');
+  const ext = (s) => (!s || String(s).startsWith("#") ? "" : ' target="_blank" rel="noopener"');
+  const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+  const hasEmail = !!S.email && !isPh(S.email);
+  document.documentElement.classList.toggle("has-email", hasEmail);
 
   // Name, tab title, tagline
   document.querySelectorAll("[data-name]").forEach((el) => (el.innerHTML = txt(S.name)));
   document.title = `${raw(S.name)} | AI chatbots, agents and automation`;
   document.querySelectorAll("[data-field]").forEach((el) => (el.innerHTML = txt(S[el.dataset.field])));
 
-  // Links (Book a call, Upwork, GitHub, Email)
+  // Links (Get a quote, Upwork, GitHub, Email)
   document.querySelectorAll("[data-link]").forEach((el) => {
     const v = S[el.dataset.link];
     if (el.hasAttribute("data-mailto")) {
-      el.href = isPh(v) ? "#" : `mailto:${raw(v)}`;
+      el.href = hasEmail ? `mailto:${raw(v)}` : "#";
       if (!el.textContent.trim()) el.innerHTML = txt(v);
     } else {
       el.href = isPh(v) || !v ? "#" : raw(v);
-      if (!isPh(v) && v) { el.target = "_blank"; el.rel = "noopener"; }
+      if (!isPh(v) && v && !String(v).startsWith("#")) { el.target = "_blank"; el.rel = "noopener"; }
     }
     if (isPh(v)) el.classList.add("ph-link");
   });
 
+  // Hero facts
+  set("hero-facts", (S.heroFacts || []).map((f) => `<li>${txt(f)}</li>`).join(""));
+
   // Services
-  document.getElementById("services-grid").innerHTML = (S.services || [])
-    .map((s) => `<article class="card"><h3>${txt(s.title)}</h3><p>${txt(s.text)}</p><p class="price">${txt(s.price)}</p></article>`)
-    .join("");
+  const icons = {
+    chat: '<path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/>',
+    agent: '<rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15h5M2 12h3M19 12h3"/>',
+    flow: '<rect x="3" y="4" width="6" height="5" rx="1.5"/><rect x="15" y="4" width="6" height="5" rx="1.5"/><rect x="9" y="15" width="6" height="5" rx="1.5"/><path d="M9 6.5h6M6 9v3a2 2 0 0 0 2 2h1M18 9v3a2 2 0 0 1-2 2h-1"/>',
+    model: '<path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.2"/>',
+  };
+  const icon = (k) => `<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icons[k] || icons.agent}</svg></span>`;
+  set("services-grid", (S.services || [])
+    .map((s) => `<article class="card service">
+        ${icon(s.icon)}
+        <h3>${txt(s.title)}</h3>
+        <p>${txt(s.text)}</p>
+        ${(s.points || []).length ? `<ul class="points">${s.points.map((p) => `<li>${txt(p)}</li>`).join("")}</ul>` : ""}
+        <p class="price">${txt(s.price)}</p>
+      </article>`)
+    .join(""));
+  set("tools", (S.tools || []).map((t) => `<span>${esc(raw(t))}</span>`).join(""));
 
   // Demos
   const media = (m, title) => {
@@ -40,32 +58,37 @@
     const src = esc(m);
     return /\.(mp4|webm)$/i.test(m)
       ? `<div class="media"><video src="${src}" muted loop autoplay playsinline></video></div>`
-      : `<div class="media"><img src="${src}" alt="${esc(raw(title))} demo" loading="lazy"></div>`;
+      : `<div class="media"><img src="${src}" alt="${esc(raw(title))}: example screen" loading="lazy"></div>`;
   };
-  document.getElementById("demos-grid").innerHTML = (S.demos || [])
-    .map(
-      (d) => `<article class="card demo">
-        ${media(d.media, d.title)}
+  const linkBtn = (href, label, cls) =>
+    href && !isPh(href)
+      ? `<a class="btn btn-small ${cls}" href="${esc(href)}"${ext(href)}>${label}</a>`
+      : "";
+  set("demos-grid", (S.demos || [])
+    .map((d, i) => {
+      const code = linkBtn(d.repo, "Code on GitHub", "btn-line");
+      const live = linkBtn(d.live, "Try it live", "btn-accent");
+      return `<article class="card demo">
+        <div class="media-wrap">${media(d.media, d.title)}<span class="badge">Demo ${String(i + 1).padStart(2, "0")}</span></div>
         <div class="demo-body">
           <p class="tags">${(d.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</p>
           <h3>${txt(d.title)}</h3>
           <p>${txt(d.problem)}</p>
-          <p class="row">
-            <a class="btn btn-small btn-line${isPh(d.repo) ? " ph-link" : ""}" href="${url(d.repo)}"${ext(d.repo)}>Code on GitHub</a>
-            ${d.live ? `<a class="btn btn-small btn-accent${isPh(d.live) ? " ph-link" : ""}" href="${url(d.live)}"${ext(d.live)}>Try it live</a>` : ""}
-          </p>
+          <p class="row">${code}${live}${code || live ? "" : '<span class="soon">Code coming soon</span>'}</p>
         </div>
-      </article>`
-    )
-    .join("");
+      </article>`;
+    })
+    .join(""));
 
   // Proof
-  document.getElementById("stats").innerHTML = (S.stats || [])
+  set("stats", (S.stats || [])
     .map((s) => `<div class="stat"><strong>${txt(s.value)}</strong><span>${txt(s.label)}</span></div>`)
-    .join("");
-  document.getElementById("quotes").innerHTML = (S.quotes || [])
-    .map((q) => `<figure class="quote"><blockquote>${txt(q.text)}</blockquote><figcaption>${txt(q.who)}</figcaption></figure>`)
-    .join("");
+    .join(""));
+  const quotes = S.quotes || [];
+  set("quotes", quotes.length
+    ? quotes.map((q) => `<figure class="quote"><blockquote>${txt(q.text)}</blockquote><figcaption>${txt(q.who)}</figcaption></figure>`).join("")
+    : "");
+  document.getElementById("quotes")?.classList.toggle("is-empty", !quotes.length);
 
   // Placeholder links do nothing when clicked
   document.addEventListener("click", (e) => {
@@ -73,10 +96,10 @@
     if (a) e.preventDefault();
   });
 
-  // Contact form: opens the visitor's email app with the message filled in
+  // Contact form (only shown when an email is set): opens the visitor's email app
   const form = document.getElementById("contact-form");
   const note = document.getElementById("form-note");
-  form.addEventListener("submit", (e) => {
+  form?.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("f-name").value.trim();
     const from = document.getElementById("f-email").value.trim();
@@ -85,10 +108,7 @@
       note.textContent = "Please fill in all three fields.";
       return;
     }
-    if (isPh(S.email) || !S.email) {
-      note.textContent = "The site owner still needs to add an email address in config.js.";
-      return;
-    }
+    if (!hasEmail) return;
     const to = raw(S.email);
     const subject = encodeURIComponent(`Project enquiry from ${name}`);
     const body = encodeURIComponent(`${msg}\n\n${name}\n${from}`);
