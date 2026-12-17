@@ -53,33 +53,22 @@ window.SITE = {
       points: ["Email and inbox triage", "Document and invoice extraction", "Scheduled reports"],
       price: "Fixed quote after a free call",
     },
-    {
-      icon: "model",
-      title: "Machine learning models",
-      text: "Custom models for forecasting, computer vision and signals, validated on your data with clear reports.",
-      points: ["Forecasting and anomaly detection", "Image classification and detection", "Medical and pathology imaging"],
-      price: "From $50 an hour, or fixed price",
-    },
   ],
 
   // Tools shown in the strip under services.
-  tools: ["Python", "PyTorch", "TensorFlow", "scikit-learn", "XGBoost", "OpenCV", "LLM APIs", "RAG", "Vector search"],
+  tools: ["Python", "LLM APIs", "RAG", "Vector search"],
 
   // Demo builds. For each one:
   //   media: picture or video in the repo (the demos folder holds a designed thumbnail for each)
   //   repo:  link to the demo's code on GitHub; "" shows "Code coming soon"
   //   live:  link to a live version; "" hides the button
   demos: [
-    { title: "Customer support chatbot", problem: "Answers order and FAQ questions from a shop's help docs day and night, and hands hard cases to a person.", tags: ["Chatbot", "RAG"], media: "demos/support-chatbot.svg", repo: "", live: "" },
-    { title: "Chat with your documents", problem: "Ask contracts or reports a question in plain English and get the answer with the page it came from.", tags: ["RAG", "Documents"], media: "demos/chat-with-pdfs.svg", repo: "", live: "" },
-    { title: "Lead qualification agent", problem: "Reads every new form lead, scores it, and sends the hot ones straight to sales with a booking link.", tags: ["Agent", "Sales"], media: "demos/lead-qualification.svg", repo: "", live: "" },
-    { title: "Multi-agent research assistant", problem: "A researcher, an analyst and a writer agent work together to turn a question into a sourced report.", tags: ["Multi-agent"], media: "demos/multi-agent-research.svg", repo: "", live: "" },
-    { title: "Email triage automation", problem: "Sorts the inbox into billing, sales and support, drafts replies, and logs requests to a sheet.", tags: ["Automation", "Email"], media: "demos/email-triage.svg", repo: "", live: "" },
-    { title: "Invoice data extraction", problem: "Pulls vendor, dates, tax and totals out of invoice PDFs and into a clean spreadsheet.", tags: ["Document AI"], media: "demos/invoice-extraction.svg", repo: "", live: "" },
-    { title: "Appointment booking bot", problem: "Finds a free slot, books it in chat and sends a reminder, so the front desk stops playing phone tag.", tags: ["Chatbot", "Scheduling"], media: "demos/booking-bot.svg", repo: "", live: "" },
-    { title: "Sales forecasting model", problem: "Predicts the next weeks of sales from order history, with a range, so stock and staff can be planned.", tags: ["ML", "Time series"], media: "demos/sales-forecast.svg", repo: "", live: "" },
-    { title: "Pathology slide analysis", problem: "Scores tissue tiles in a slide image and highlights regions for a pathologist to review first.", tags: ["Computer vision", "Healthcare"], media: "demos/pathology-classifier.svg", repo: "", live: "" },
-    { title: "Product defect detection", problem: "Spots cracks and dents on parts from a camera feed and flags them before they ship.", tags: ["Computer vision", "Manufacturing"], media: "demos/defect-detection.svg", repo: "", live: "" },
+    { title: "AI voice receptionist", problem: "Answers the phone day and night, books the appointment in your calendar, texts a confirmation and sends the front desk a call summary.", tags: ["Voice agent", "Booking"], media: "demos/voice-receptionist.svg", repo: "", live: "" },
+    { title: "Customer support agent", problem: "Answers customer emails and chats from your help docs and order data, and hands hard cases to a person.", tags: ["Support", "RAG"], media: "demos/support-chatbot.svg", repo: "", live: "" },
+    { title: "AI sales outreach agent", problem: "Finds leads that fit your customer profile, researches each one and drafts a personal email for you to approve.", tags: ["Sales", "Agent"], media: "demos/sales-outreach.svg", repo: "", live: "" },
+    { title: "CRM lead follow-up", problem: "Puts every new form lead into HubSpot or GoHighLevel and sends an email and a text within a minute, so no lead goes cold.", tags: ["Automation", "CRM"], media: "demos/crm-followup.svg", repo: "", live: "" },
+    { title: "Content repurposing agent", problem: "Turns one Zoom call or video into a LinkedIn post, a newsletter, short captioned clips and a blog draft.", tags: ["Content", "Agent"], media: "demos/content-repurposing.svg", repo: "", live: "" },
+    { title: "Multi-agent operations team", problem: "A manager agent splits an order between intake, stock, billing and update agents and checks each step until it is done.", tags: ["Multi-agent"], media: "demos/multi-agent-ops.svg", repo: "", live: "" },
   ],
 
   // Client reviews. Paste only real reviews, word for word, from Upwork.
