@@ -86,7 +86,15 @@ window.SITE = {
     { title: "Proposal and quote generator", problem: "Turns call notes and your price list into a ready-to-send proposal with a clear quote, for you to check and approve.", tags: ["Sales", "Agent"], media: "demos/proposal-generator.svg?v=2", repo: "", live: "" },
   ],
 
-  // Client reviews in the sliding carousel, word for word from the founder's profiles. Never edit the words.
+  // Profile cards under the reviews, with the numbers each platform shows (Dec 2026).
+  profiles: [
+    { source: "upwork", score: "4.8", note: "79 reviews · 100% Job Success", link: "upwork" },
+    { source: "freelancer", score: "4.9", note: "109 reviews", link: "freelancer" },
+    { source: "fiverr", score: "4.9", note: "12 reviews", link: "fiverr" },
+  ],
+
+  // Client reviews that slide across the page, word for word from the founder's profiles,
+  // each with the star score the client gave. Never edit the words.
   //   source: "upwork", "freelancer" or "fiverr"
   //   name, country, cc (two-letter country code for the flag): only where the platform shows them publicly.
   //   Upwork's public reviews show no client name or country, so those read "Verified Upwork client".
@@ -96,6 +104,20 @@ window.SITE = {
     {"text": "Naga Raju truly EXCELLED in delivering high-quality work with meticulous attention to detail and outstanding professionalism. Collaborating with him was a breeze thanks to his fluent communication and exceptional cooperation. His deep understanding in Data Science & ML made the project a success—highly recommended! 👍", "name": "margaretlu_", "country": "United States", "cc": "us", "score": "5.0", "source": "fiverr"},
     {"text": "I've made best decision by hiring Raju for this project. This is the second time I've hired him and he delivered everything as expected. I have already hired him for another project. This guy is knowledgeable, time efficient and responsive.", "score": "5.0", "source": "upwork"},
     {"text": "Very good freelancer, very intelligent and straight to the task. No time wasting with him, so definitely recommended.", "name": "rocknestltd", "country": "United Arab Emirates", "cc": "ae", "score": "5.0", "source": "freelancer"},
+    {"text": "Raju did an excellent job, delivering a well-explained and well-executed project that showcases his great skills in the field. He also provided valuable feedback on my initial ideas, which significantly improved the project's outcome. I highly recommend him 100%.", "score": "4.7", "source": "upwork"},
+    {"text": "Nagaraju completed the project before the given deadline and fulfilled all the requirements. He maintained proper communication throughout the project. Highly recommended.", "name": "thetestcase7", "country": "Cyprus", "cc": "cy", "score": "5.0", "source": "freelancer"},
     {"text": "Naga Raju was fantastic to work with! He exceeded my expectations with his attention to detail and professionalism in Data Analytics. His quick responsiveness and commitment to going above and beyond made the entire process seamless. 👍", "name": "nusrat_khan_90", "country": "Australia", "cc": "au", "score": "5.0", "source": "fiverr"},
+    {"text": "Raju was able to meet all the expectation right on time. Excellent work, will definitely hire him again for future projects.", "score": "5.0", "source": "upwork"},
+    {"text": "Good Work you have done.", "name": "VIPCorp", "country": "India", "cc": "in", "score": "4.8", "source": "freelancer"},
+    {"text": "Nagaraju is a skilled AI/ML developer. Understands everything quickly and executes it effortlessly. Will hire again.", "score": "5.0", "source": "upwork"},
+    {"text": "He knows his stuff. Very clear and well explained.", "name": "reiame", "country": "Germany", "cc": "de", "score": "5.0", "source": "freelancer"},
+    {"text": "Good and accurate with work.", "score": "4.85", "source": "upwork"},
+    {"text": "top notch work. Definitely will hire him again.", "name": "awadk", "country": "Saudi Arabia", "cc": "sa", "score": "5.0", "source": "freelancer"},
+    {"text": "Very professional and delivered services on time.", "name": "reachsuneel", "country": "United States", "cc": "us", "score": "5.0", "source": "fiverr"},
+    {"text": "I am very happy with his work. He explained all the processes and gave valuable insight into my data set. 10/10", "score": "5.0", "source": "upwork"},
+    {"text": "He successfully deploy the model on Machine Learning in Spatio-Temporal Analysis.", "name": "omike95", "country": "Vietnam", "cc": "vn", "score": "4.6", "source": "freelancer"},
+    {"text": "Great work! I tested out multiple freelancers for my project and I found Dasari to give the best results. Impressive work!", "score": "5.0", "source": "upwork"},
+    {"text": "He delivered it on time and with all the requirements that were given. I will recommend others who want projects in Machine Learning to give it to him.", "name": "yaswanthvarma08", "country": "India", "cc": "in", "score": "5.0", "source": "freelancer"},
+    {"text": "Good job done", "score": "4.55", "source": "upwork"},
   ],
 };

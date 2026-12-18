@@ -109,10 +109,15 @@
     }, { threshold: 0.4 });
     so.observe(statsEl);
   }
-  // Client reviews: a sliding carousel, word for word from Upwork, Freelancer.com and Fiverr
+  // Client reviews: a strip that slides on its own, word for word from Upwork, Freelancer.com and Fiverr
   const reviews = S.reviews || [];
   const PF = { upwork: ["pf-up", "Upwork"], freelancer: ["pf-fl", "Freelancer.com"], fiverr: ["pf-fv", "Fiverr"] };
   const person = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.5c1.3-3.3 4-5 7.2-5s5.9 1.7 7.2 5"/></svg>';
+  // Stars filled to the exact score, so a 4.6 shows a partly filled last star
+  const stars = (score) => {
+    const v = parseFloat(score) || 0;
+    return `<span class="stars sm" aria-hidden="true">${[0, 1, 2, 3, 4].map((k) => `<i style="--f:${Math.round(Math.max(0, Math.min(1, v - k)) * 100)}%"></i>`).join("")}</span>`;
+  };
   const card = (r, i) => {
     const [pc, pn] = PF[r.source] || PF.upwork;
     const named = !!r.name;
@@ -121,8 +126,8 @@
     const flag = cc ? `<img class="flag" src="https://flagcdn.com/w40/${cc}.png" width="20" height="15" alt="" loading="lazy">` : "";
     const where = r.country ? `<span>${flag}${esc(raw(r.country))}</span>` : `<span>Completed contract on ${pn}</span>`;
     const av = named ? `<span class="av av-${i % 4}">${esc(raw(r.name).charAt(0).toUpperCase())}</span>` : `<span class="av av-anon">${person}</span>`;
-    return `<figure class="review slide" role="group" aria-roledescription="slide" aria-label="Review ${i + 1} of ${reviews.length}">
-        <div class="r-top"><span class="stars sm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="r-score">${esc(raw(r.score))}</span><span class="pf ${pc}">${pn}</span></div>
+    return `<figure class="review slide">
+        <div class="r-top">${stars(r.score)}<span class="r-score">${esc(raw(r.score))}</span><span class="pf ${pc}">${pn}</span></div>
         <blockquote>${esc(raw(r.text)).replace(/\n/g, " ")}</blockquote>
         <figcaption class="r-who">${av}<span class="r-meta"><b>${who}</b>${where}</span></figcaption>
       </figure>`;
@@ -131,49 +136,24 @@
   const rsec = document.getElementById("reviews");
   if (!reviews.length) rsec?.classList.add("no-reviews");
   if (track && reviews.length) {
-    track.innerHTML = reviews.map(card).join("");
-    const dotsEl = document.getElementById("r-dots");
-    const slides = [...track.children];
-    const perView = () => Math.max(1, Math.round(track.clientWidth / slides[0].getBoundingClientRect().width));
-    const pages = () => Math.max(1, slides.length - perView() + 1);
-    let idx = 0;
-    const drawDots = () => {
-      dotsEl.innerHTML = Array.from({ length: pages() }, (_, i) => `<button type="button" class="r-dot${i === idx ? " on" : ""}" aria-label="Show review ${i + 1}"></button>`).join("");
-      dotsEl.querySelectorAll(".r-dot").forEach((d, i) => d.addEventListener("click", () => { go(i); restart(); }));
-    };
-    const go = (i) => {
-      const n = pages();
-      idx = (i + n) % n;
-      track.scrollTo({ left: slides[idx].offsetLeft - track.offsetLeft, behavior: "smooth" });
-      dotsEl.querySelectorAll(".r-dot").forEach((d, k) => d.classList.toggle("on", k === idx));
-    };
-    // Keep the dots in step when someone swipes
-    let st;
-    track.addEventListener("scroll", () => {
-      clearTimeout(st);
-      st = setTimeout(() => {
-        const x = track.scrollLeft;
-        let best = 0, bd = Infinity;
-        slides.forEach((s, k) => { const dd = Math.abs(s.offsetLeft - track.offsetLeft - x); if (dd < bd) { bd = dd; best = k; } });
-        idx = Math.min(best, pages() - 1);
-        dotsEl.querySelectorAll(".r-dot").forEach((d, k) => d.classList.toggle("on", k === idx));
-      }, 120);
-    }, { passive: true });
-    document.getElementById("r-prev")?.addEventListener("click", () => { go(idx - 1); restart(); });
-    document.getElementById("r-next")?.addEventListener("click", () => { go(idx + 1); restart(); });
-    // Slides move on their own every few seconds, and pause while a visitor hovers or reads
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let timer = null, paused = false;
-    const restart = () => { clearInterval(timer); if (!still) timer = setInterval(() => { if (!paused && !document.hidden) go(idx + 1); }, 5000); };
-    const wrapEl = document.getElementById("r-carousel");
-    ["mouseenter", "focusin", "touchstart"].forEach((ev) => wrapEl?.addEventListener(ev, () => (paused = true), { passive: true }));
-    ["mouseleave", "focusout"].forEach((ev) => wrapEl?.addEventListener(ev, () => (paused = false)));
-    wrapEl?.addEventListener("touchend", () => setTimeout(() => (paused = false), 4000), { passive: true });
-    let lastPages = pages();
-    window.addEventListener("resize", () => { if (pages() !== lastPages) { lastPages = pages(); idx = Math.min(idx, lastPages - 1); drawDots(); } });
-    drawDots();
-    restart();
+    const set1 = reviews.map(card).join("");
+    // The list is drawn twice so the strip can loop without a jump; the copy is hidden from screen readers
+    track.innerHTML = `<div class="r-set">${set1}</div><div class="r-set" aria-hidden="true">${set1}</div>`;
+    track.style.setProperty("--dur", `${reviews.length * 7}s`);
   }
+
+  // Profile cards for each platform, with the numbers each profile shows
+  const PMARK = { upwork: "Up", freelancer: "Fl", fiverr: "Fi" };
+  set("r-profiles", (S.profiles || []).map((p) => {
+    const [pc, pn] = PF[p.source] || PF.upwork;
+    const href = raw(S[p.link] || "");
+    return `<a class="pcard pc-${esc(p.source)}" href="${esc(href)}" target="_blank" rel="noopener">
+        <span class="pc-mark" aria-hidden="true">${PMARK[p.source] || ""}</span>
+        <span class="pc-body"><b>${pn}</b><span class="pc-rate"><strong>${esc(p.score)}</strong>${stars(p.score)}</span><span class="pc-note">${esc(p.note)}</span></span>
+        <span class="pc-go">View profile <span aria-hidden="true">→</span></span>
+      </a>`;
+  }).join(""));
+
   // Placeholder links do nothing when clicked
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a.ph-link");

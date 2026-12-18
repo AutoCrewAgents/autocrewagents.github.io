@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoCrew Agents</title>
-<meta name="claude:search" content="A one-page portfolio website for AutoCrew Agents, a small AI services agency on GitHub Pages. Visitors see three services (chatbots, AI agents and workflow automation) with fixed-quote pricing, nine agent and automation demo builds with designed thumbnails (two live to try), a proof strip with the founder&#39;s figures ($80,000+ of projects delivered, 290+ projects, 100+ reviews of 4.5 stars or higher, a 4.9 average from 200 reviews and a 95% completion rate), a sliding carousel of six client reviews quoted word for word, two each from Upwork, Freelancer.com and Fiverr, a three-step process and a contact panel. Light design with an orange accent; the hero shows a centered headline over an example AI agent console.">
+<meta name="claude:search" content="A one-page portfolio website for AutoCrew Agents, a small AI services agency on GitHub Pages. Visitors see three services (chatbots, AI agents and workflow automation) with fixed-quote pricing, nine agent and automation demo builds with designed thumbnails (two live to try), a proof strip with the founder&#39;s figures ($80,000+ of projects delivered, 290+ projects, 100+ reviews of 4.5 stars or higher, a 4.9 average from 200 reviews and a 95% completion rate), twenty client reviews that slide across the page on their own, quoted word for word with each star score, from Upwork, Freelancer.com and Fiverr, above three profile cards with each platform&#39;s rating, a three-step process and a contact panel. Light design with an orange accent; the hero shows a centered headline over an example AI agent console.">
 <meta name="description" content="AI chatbots, agents, RAG, workflow automation and machine learning models for small businesses.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
@@ -114,7 +114,6 @@
           <p class="kicker">Demos</p>
           <h2>Demo <em>builds</em></h2>
         </div>
-        <p class="sub">Example projects that show the kind of work we deliver. Open a live demo to try it yourself; the others are on the way.</p>
       </div>
       <div class="grid g-demo reveal" id="demos-grid"></div>
     </div>
@@ -129,25 +128,12 @@
         </div>
         <div class="r-head-side">
           <p class="r-score-big"><b>4.9</b><span class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>average from 200 reviews</span></p>
-          <p class="sub">Word for word from the founder's Upwork, Freelancer.com and Fiverr profiles.</p>
         </div>
       </div>
-      <div class="r-carousel reveal" id="r-carousel" role="region" aria-roledescription="carousel" aria-label="Client reviews">
+      <div class="r-marquee reveal" role="region" aria-label="Client reviews">
         <div class="r-track" id="r-track"></div>
-        <div class="r-nav">
-          <div class="r-dots" id="r-dots"></div>
-          <div class="r-arrows">
-            <button type="button" class="r-arrow" id="r-prev" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="button" class="r-arrow" id="r-next" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-          </div>
-        </div>
       </div>
-      <p class="reviews-foot row">
-        <span class="rf-label">Read every review on</span>
-        <a class="pf pf-up pf-link" data-link="upwork">Upwork</a>
-        <a class="pf pf-fl pf-link" data-link="freelancer">Freelancer.com</a>
-        <a class="pf pf-fv pf-link" data-link="fiverr">Fiverr</a>
-      </p>
+      <div class="r-profiles reveal" id="r-profiles" aria-label="Our profiles"></div>
     </div>
   </section>
 
@@ -229,8 +215,8 @@
   </div>
 </footer>
 
-<script src="config.js?v=11"></script>
-<script src="script.js?v=11"></script>
+<script src="config.js?v=12"></script>
+<script src="script.js?v=12"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
