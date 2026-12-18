@@ -65,7 +65,7 @@
 .tones button[aria-pressed=true]{background:#0f1115;color:#fff}
 .dmeta{font-size:13px;color:var(--muted);padding:10px 14px 0;display:grid;gap:2px}
 .dmeta b{color:var(--ink);font-weight:600}
-.dbody{width:100%;border:0;resize:vertical;min-height:190px;padding:10px 14px 14px;font:inherit;font-size:14.5px;line-height:1.6;color:#22262d;background:#fff}
+.dbody{width:100%;border:0;resize:vertical;min-height:250px;padding:10px 14px 14px;font:inherit;font-size:14.5px;line-height:1.6;color:#22262d;background:#fff}
 .dbody:focus{outline:none;background:#fcfcff}
 .dfoot{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line);align-items:center}
 .dfoot .when{font-size:12.5px;color:var(--muted);margin-left:auto;display:flex;gap:6px;align-items:center}
@@ -135,7 +135,7 @@
     </div>
     <div class="cgrid">
       <aside class="queue" aria-label="Leads that need a follow-up">
-        <div class="qh"><div><b>Needs a follow-up</b><br><small>Sorted by how cold they're getting</small></div></div>
+        <div class="qh"><div><b>Needs a follow-up</b><br><small>Ranked by how likely they are to buy</small></div></div>
         <div class="qlist" id="qlist"></div>
         <div class="sweep"><button class="btn line sm" type="button" id="sweep"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Draft all follow-ups</button></div>
       </aside>
@@ -205,7 +205,7 @@ const L=[
   hook:'the two classroom refresh',ask:'a site visit next week so we can quote before the new term'}
 ];
 const PIPE0=[
- {co:'Westgate Dental',val:21000,stage:'Meeting booked'},{co:'Fernhill Cafe',val:6400,stage:'Won'},{co:'Atlas Coworking',val:38500,stage:'Contacted'},{co:'Maple Street Vet',val:12900,stage:'Contacted'}];
+ {co:'Westgate Dental',val:21000,stage:'Meeting booked'},{co:'Fernhill Cafe',val:6400,stage:'Won'},{co:'Summit Physio',val:8800,stage:'New lead'},{co:'Atlas Coworking',val:38500,stage:'Contacted'},{co:'Maple Street Vet',val:12900,stage:'Contacted'}];
 const STAGES=['New lead','Contacted','Follow-up due','Meeting booked','Won'];
 const S={snz:{},cur:null,tone:'friendly',sent:{},replied:{},drafts:{},meet:1,edited:{}};
 const money=n=>'$'+n.toLocaleString('en-US');
@@ -223,7 +223,7 @@ function draft(l,t){
 function D(l){if(S.edited[l.id])return S.edited[l.id];return draft(l,S.tone)}
 function renderQ(){
  const due=L.filter(l=>!S.sent[l.id]&&!S.snz[l.id]);
- $('#qlist').innerHTML=L.map(l=>`<button class="qi" type="button" data-id="${l.id}" aria-current="${S.cur===l.id}"><span class="r1"><b>${E(l.co)}</b>${S.replied[l.id]?'<span class="age ok">Replied</span>':S.sent[l.id]?'<span class="age ok">Scheduled</span>':S.snz[l.id]?'<span class="age">Snoozed</span>':`<span class="age ${ageCls(l.days)}">${l.days} days</span>`}</span><small>${E(l.who)} · ${E(l.stage)}</small><span class="val">${money(l.val)}</span></button>`).join('');
+ $('#qlist').innerHTML=[...L].sort((a,b)=>b.score-a.score).map(l=>`<button class="qi" type="button" data-id="${l.id}" aria-current="${S.cur===l.id}"><span class="r1"><b>${E(l.co)}</b>${S.replied[l.id]?'<span class="age ok">Replied</span>':S.sent[l.id]?'<span class="age ok">Scheduled</span>':S.snz[l.id]?'<span class="age">Snoozed</span>':`<span class="age ${ageCls(l.days)}">${l.days} days</span>`}</span><small>${E(l.who)} · ${E(l.stage)}</small><span class="val">${money(l.val)}</span></button>`).join('');
  $$('.qi').forEach(b=>b.onclick=()=>open(+b.dataset.id));
  $('#k-due').textContent=due.length;$('#k-sent').textContent=Object.keys(S.sent).length;$('#k-rep').textContent=Object.keys(S.replied).length;
  $('#k-pipe').textContent=money(due.filter(l=>l.days>=5).reduce((a,l)=>a+l.val,0));
