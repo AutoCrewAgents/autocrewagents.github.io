@@ -65,11 +65,11 @@
       ? `<a class="btn btn-small ${cls}" href="${esc(href)}"${ext(href)}>${label}</a>`
       : "";
   set("demos-grid", (S.demos || [])
-    .map((d, i) => {
+    .map((d) => {
       const code = linkBtn(d.repo, "Code on GitHub", "btn-line");
       const live = linkBtn(d.live, "Try it live", "btn-accent");
       return `<article class="card demo">
-        <div class="media-wrap">${media(d.media, d.title)}<span class="badge">Demo ${String(i + 1).padStart(2, "0")}</span></div>
+        <div class="media-wrap">${media(d.media, d.title)}</div>
         <div class="demo-body">
           <p class="tags">${(d.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</p>
           <h3>${txt(d.title)}</h3>
