@@ -64,7 +64,7 @@ window.SITE = {
   //   live:  link to a live version; "" hides the button
   demos: [
     { title: "AI voice receptionist", problem: "Answers the phone day and night, books the appointment in your calendar, texts a confirmation and sends the front desk a call summary.", tags: ["Voice agent", "Booking"], media: "demos/voice-receptionist.svg", repo: "", live: "" },
-    { title: "Customer support agent", problem: "Answers customer emails and chats from your help docs and order data, and hands hard cases to a person.", tags: ["Support", "RAG"], media: "demos/support-chatbot.svg", repo: "", live: "" },
+    { title: "Customer support agent", problem: "Answers customer emails and chats from your help docs and order data, and hands hard cases to a person.", tags: ["Support", "RAG"], media: "demos/support-chatbot.svg", repo: "", live: "demos/support-agent/" },
     { title: "AI sales outreach agent", problem: "Finds leads that fit your customer profile, researches each one and drafts a personal email for you to approve.", tags: ["Sales", "Agent"], media: "demos/sales-outreach.svg", repo: "", live: "" },
     { title: "CRM lead follow-up", problem: "Puts every new form lead into HubSpot or GoHighLevel and sends an email and a text within a minute, so no lead goes cold.", tags: ["Automation", "CRM"], media: "demos/crm-followup.svg", repo: "", live: "" },
     { title: "Content repurposing agent", problem: "Turns one Zoom call or video into a LinkedIn post, a newsletter, short captioned clips and a blog draft.", tags: ["Content", "Agent"], media: "demos/content-repurposing.svg", repo: "", live: "" },
