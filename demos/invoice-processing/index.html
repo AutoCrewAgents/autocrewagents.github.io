@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document and invoice processing demo | AutoCrew Agents</title>
+<meta name="description" content="An interactive invoice processing agent demo by AutoCrew Agents. It reads invoices, checks them against purchase orders, catches duplicates and bank detail fraud, and sends approved bills to accounting.">
+<link rel="icon" href="../../img/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css?v=2">
+<style>
+
+
+:root{--brand:#2563eb;--brandd:#1d4ed8;--brandbg:#eaf1ff;--brandring:rgba(37,99,235,.14)}
+.btn.blue{background:var(--brand)}
+.ap{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2);overflow:hidden}
+.igrid{display:grid;grid-template-columns:270px minmax(0,1fr) minmax(0,.9fr);min-height:660px}
+@media(max-width:1180px){.igrid{grid-template-columns:250px minmax(0,1fr)}.igrid .res{grid-column:1/-1;border-left:0!important;border-top:1px solid var(--line)}}
+@media(max-width:760px){.igrid{grid-template-columns:minmax(0,1fr)}.inq{border-right:0!important;border-bottom:1px solid var(--line)}.dl{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory}.di{min-width:220px;scroll-snap-align:start}}
+.inq{border-right:1px solid var(--line);background:var(--alt);display:flex;flex-direction:column;min-width:0}
+.inq .qh{padding:14px 14px 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:650;display:flex;justify-content:space-between}
+.dl{display:grid;gap:8px;padding:0 12px 12px}
+.di{all:unset;box-sizing:border-box;display:grid;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.di:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.di[aria-current=true]{border-color:var(--brand);box-shadow:0 0 0 4px var(--brandring)}
+.di .r{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.di b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.di small{font-size:12px;color:var(--muted)}
+.di .amt{font-weight:600;font-size:12.5px;font-variant-numeric:tabular-nums}
+.inq .all{margin:auto 12px 14px;display:grid}
+.viewer{padding:18px;background:#eef0f4;display:grid;place-items:start center;min-width:0;overflow:hidden}
+.paper{width:100%;max-width:520px;background:#fff;border-radius:6px;box-shadow:0 10px 30px -12px rgba(20,25,40,.25),0 0 0 1px rgba(20,25,40,.06);padding:28px 28px 24px;font-size:12.5px;color:#2b2f36;position:relative;overflow:hidden;font-family:Geist,system-ui,sans-serif}
+.paper .ph{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:18px}
+.paper .vn{font-family:Outfit,Geist,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.paper .vn small{display:block;font-family:Geist,sans-serif;font-weight:400;font-size:11.5px;color:#6b7280;margin-top:2px}
+.paper .tt{text-align:right;font-size:20px;font-weight:700;letter-spacing:.06em;color:#9aa1ad}
+.paper .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-bottom:16px}
+.paper .meta span{color:#6b7280}
+.paper table{width:100%;border-collapse:collapse;margin:6px 0 10px}
+.paper th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#6b7280;border-bottom:1px solid #e5e7eb;padding:6px 4px}
+.paper td{padding:7px 4px;border-bottom:1px solid #f1f2f4}
+.paper td.n,.paper th.n{text-align:right;font-variant-numeric:tabular-nums}
+.paper .sum{display:grid;justify-content:end;gap:4px;font-variant-numeric:tabular-nums}
+.paper .sum div{display:flex;justify-content:space-between;gap:30px}
+.paper .sum .t{font-weight:700;font-size:14px;border-top:1px solid #e5e7eb;padding-top:5px}
+.paper .note{margin-top:14px;padding:9px 11px;border-radius:6px;background:#f8f9fb;font-size:12px}
+.paper .bank{margin-top:10px;font-size:11.5px;color:#6b7280}
+.fx{border-radius:4px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .3s,background .3s}
+.fx.on{outline-color:var(--brand);background:rgba(37,99,235,.07)}
+.fx.badf{outline-color:#dc2626;background:rgba(220,38,38,.07)}
+.scan{position:absolute;left:0;right:0;height:60px;top:-60px;background:linear-gradient(180deg,rgba(37,99,235,0),rgba(37,99,235,.14),rgba(37,99,235,0));pointer-events:none}
+.scanning .scan{animation:scan 1.6s var(--ease) 1}
+@keyframes scan{to{top:100%}}
+.res{border-left:1px solid var(--line);padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.res h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fields{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fr{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;padding:8px 12px;font-size:13.5px;border-bottom:1px solid var(--line);align-items:center;animation:swap .3s var(--ease)}
+.fr:last-child{border-bottom:0}
+.fr span{color:var(--muted);font-size:12.5px}
+.fr b{font-weight:600;overflow-wrap:anywhere}
+.conf{font-size:11px;font-weight:700;color:var(--ok);font-variant-numeric:tabular-nums}
+.conf.lo{color:var(--warn)}
+.checks{display:grid;gap:6px}
+.ck{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;padding:8px 10px;border-radius:12px;animation:swap .3s var(--ease)}
+.ck .ic{width:16px;height:16px;flex:none;margin-top:2px}
+.ck.ok{background:#f2fbf6}.ck.ok .ic{color:var(--ok)}
+.ck.warn{background:#fff8eb}.ck.warn .ic{color:var(--warn)}
+.ck.bad{background:#fdeceb}.ck.bad .ic{color:var(--bad)}
+.ck small{display:block;color:var(--muted);font-size:12.5px}
+.verdict{border-radius:16px;padding:14px 16px;display:grid;gap:10px;animation:swap .35s var(--ease)}
+.verdict.ok{background:#f2fbf6;border:1px solid #c9ead6}
+.verdict.warn{background:#fffaf0;border:1px solid #f5d29a}
+.verdict.bad{background:#fff5f5;border:1px solid #f5c2c0}
+.verdict h5{font-size:15px;display:flex;gap:8px;align-items:center}
+.verdict p{font-size:13.5px}
+.verdict .acts{display:flex;gap:8px;flex-wrap:wrap}
+.wait{display:grid;place-items:center;text-align:center;gap:8px;padding:50px 10px;color:var(--muted)}
+.wait b{color:var(--ink);font-size:16px}
+/* AP */
+.aptable{width:100%;border-collapse:collapse;font-size:13.5px}
+.aptable th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:650;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--alt);white-space:nowrap}
+.aptable td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.aptable td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.aptable tr.new td{background:#f7faff}
+.aptable td small{display:block;color:var(--muted)}
+.tw3{overflow-x:auto}
+.apfoot{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:14px 18px;border-top:1px solid var(--line);background:var(--alt);font-size:13px;color:var(--muted)}
+.apfoot b{color:var(--ink)}
+.apfoot .btn{margin-left:auto}
+
+</style>
+</head>
+<body data-view="customer">
+<header class="nav" id="nav">
+  <div class="wrap navin">
+    <a class="logo" href="https://autocrewagents.github.io/"><img src="../../img/icon-256.png" alt="" width="24" height="24"><span>AutoCrew Agents</span></a>
+    <nav class="links" aria-label="Page sections"><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#features">What it does</a></nav>
+    <a class="btn pri sm" href="https://autocrewagents.github.io/#contact">Book a free call</a>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="h-hero">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap heroin">
+    <p class="eyebrow in" style="--d:0s"><span class="pulse"></span>Live product demo · Invoice processing</p>
+    <h1 id="h-hero" class="in" style="--d:.06s">Invoices read, checked and <em>ready to pay</em> before you open them.</h1>
+    <p class="lede in" style="--d:.12s">We build document agents that read every invoice that lands in your inbox, check it against your purchase orders and vendor records, and stop the ones that are wrong. You approve, it sends them to your accounting tool. Try it below with five sample invoices.</p>
+    <div class="ctas in" style="--d:.18s"><a class="btn pri" href="#demo">Try the live demo<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="btn ghost" href="https://autocrewagents.github.io/#contact">Talk to us about your business</a></div>
+    <ul class="caps in" style="--d:.24s" aria-label="What this agent does"><li><b>Reads any invoice</b><span>PDF, scan or email</span></li><li><b>Checks the match</b><span>order, delivery and price</span></li><li><b>Stops errors</b><span>duplicates and wrong amounts</span></li><li><b>Flags fraud</b><span>changed bank details are held</span></li></ul>
+  </div>
+</section>
+
+<div class="demohead wrap rv" id="demo">
+  <p class="kicker">Live demo</p>
+  <h2 class="sec">Check five sample invoices, then see accounts payable.</h2>
+</div>
+<div class="vbar" id="vbar">
+  <div class="wrap vbarin">
+    <div class="vs" role="group" aria-label="Choose a view">
+      <button type="button" data-v="customer" aria-pressed="true"><i data-ic="doc"></i>Invoice desk</button>
+      <button type="button" data-v="team" aria-pressed="false"><i data-ic="card"></i>Accounts payable<span class="n" id="n-new" hidden></span></button>
+    </div>
+    <p class="vhint"><span class="v1h">Pick an invoice, or process all five at once.</span><span class="v2h">What the finance team sees after the checks.</span></p>
+  </div>
+</div>
+
+<main class="wrap stage cv" id="cust">
+  <div class="ap">
+    <div class="apptop">
+      <div class="brand"><span class="bm"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><div><b>Invoice desk</b><small>Sample company · Elmwood Bakery Group</small></div></div>
+      <div class="kpis"><div class="kpi"><b id="k-in">5</b><span>In the inbox</span></div><div class="kpi hot"><b id="k-ok">0</b><span>Ready to pay</span></div><div class="kpi"><b id="k-rev">0</b><span>Need a look</span></div><div class="kpi"><b id="k-hold">0</b><span>On hold</span></div></div>
+    </div>
+    <div class="igrid">
+      <aside class="inq" aria-label="Incoming documents"><div class="qh"><span>Accounts inbox</span><span>Today</span></div><div class="dl" id="dl"></div><div class="all"><button class="btn line sm" type="button" id="all"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Process all five</button></div></aside>
+      <section class="viewer" aria-label="Document"><div class="paper" id="paper"></div></section>
+      <section class="res" id="res" aria-live="polite"></section>
+    </div>
+  </div>
+</main>
+
+<main class="wrap stage tv" id="team">
+  <div class="ap">
+    <div class="apptop">
+      <div class="brand"><span class="bm"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><div><b>Accounts payable</b><small>What the finance team sees</small></div></div>
+      <div class="kpis"><div class="kpi"><b id="a-tot">$0</b><span>Ready to pay</span></div><div class="kpi hot"><b id="a-auto">0</b><span>Processed by the agent</span></div><div class="kpi"><b id="a-saved">$0</b><span>Errors caught</span></div></div>
+    </div>
+    <div class="tw3"><table class="aptable"><thead><tr><th>Vendor</th><th>Invoice</th><th>Due</th><th style="text-align:right">Amount</th><th>Status</th></tr></thead><tbody id="aprows"></tbody></table></div>
+    <div class="apfoot"><span>Approved invoices go to <b>your accounting tool</b> as bills</span><span>Bank detail changes are always checked by phone</span><button class="btn line sm" type="button" id="exp"><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Send approved to accounting</button></div>
+  </div>
+</main>
+
+
+<section class="how wrap" id="how" aria-labelledby="h-how">
+  <div class="sechead rv"><p class="kicker">How it works</p><h2 class="sec" id="h-how">From an email attachment to an approved bill.</h2></div>
+  <ol class="steps"><li class="step rv" style="--d:0.00s"><span class="num">01</span><h3>It reads every document</h3><p>Invoices and receipts from your inbox or a shared folder. It finds the vendor, dates, lines, totals and bank details.</p><div class="mini"><span class="chip">PDF</span><span class="chip">Scans</span><span class="chip">Email</span></div></li><li class="step rv" style="--d:0.08s"><span class="num">02</span><h3>It checks before anyone pays</h3><p>Each invoice is matched to the purchase order and what was received, checked for duplicates, and compared with the vendor file.</p><div class="mini"><span class="chip ok">3-way match</span><span class="chip">Duplicate check</span><span class="chip warn">Fraud check</span></div></li><li class="step rv" style="--d:0.16s"><span class="num">03</span><h3>You approve, it posts</h3><p>Clean invoices are ready for one click. Approved bills go to your accounting tool with the right codes.</p><div class="mini"><span class="chip">Approval first</span><span class="chip">Accounting sync</span></div></li></ol>
+</section>
+
+<section class="feat wrap" id="features" aria-labelledby="h-feat">
+  <div class="sechead rv"><p class="kicker">What it does</p><h2 class="sec" id="h-feat">Every invoice checked, every error stopped.</h2></div>
+  <div class="bento"><div class="f big rv" style="--d:0.00s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/></svg></div><h3>Catches the invoice that should not be paid</h3><p>A changed bank account on a familiar vendor invoice is a common fraud. The agent compares every invoice with your vendor file and holds anything that changed until a person confirms it by phone.</p><div class="fake"><div class="fb">"Bank details changed. Vendor file says ending 2207, this invoice says ending 0458."</div><span class="fsrc">Check from the sample invoice</span></div></div><div class="f  rv" style="--d:0.06s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></div><h3>No more typing</h3><p>Fields are read straight from the document, with a confidence score for each one.</p></div><div class="f  rv" style="--d:0.12s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><h3>Matched to what you ordered</h3><p>Quantities and prices are checked against purchase orders and deliveries.</p></div><div class="f  rv" style="--d:0.00s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div><h3>Duplicates stopped</h3><p>The same invoice sent twice is spotted before it is paid twice.</p></div><div class="f  rv" style="--d:0.06s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Paid on time</h3><p>Due dates are tracked so you never pay late fees or miss an early payment discount.</p></div><div class="f wide rv" style="--d:0.12s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"/><circle cx="12" cy="12" r="8"/></svg></div><h3>Works with your accounting</h3><p>Sends approved bills to the tools your finance team already uses.</p><div class="mini"><span class="chip">QuickBooks</span><span class="chip">Xero</span><span class="chip">Gmail and Outlook</span><span class="chip">Google Drive</span></div></div></div>
+</section>
+
+<section class="wrap" aria-labelledby="h-cta"><div class="ctaband rv">
+  <div class="glow g3" aria-hidden="true"></div>
+  <div><p class="kicker">Work with AutoCrew Agents</p><h2 class="sec" id="h-cta">Want invoices handled like this?</h2><p>We connect it to your inbox, accounting tool and vendor records, and set the rules for what can be approved and what must be held.</p></div>
+  <div class="ctas"><a class="btn pri" href="https://autocrewagents.github.io/#contact">Book a free call</a><a class="btn ghost" href="https://autocrewagents.github.io/#demos">See our other builds</a></div>
+</div></section>
+
+<footer class="wrap foot2"><a class="logo" href="https://autocrewagents.github.io/"><img src="../../img/icon-256.png" alt="" width="24" height="24"><span>AutoCrew Agents</span></a><span class="fm">AI agents for real business work</span><nav aria-label="Footer"><a href="https://autocrewagents.github.io/#services">Services</a><a href="https://autocrewagents.github.io/#demos">Demos</a><a href="https://autocrewagents.github.io/#contact">Contact</a></nav></footer>
+<script src="../kit/kit.js?v=3"></script>
+<script>
+
+(()=>{
+const {$,$$,E,sleep,ic,ev,toast}=K;
+const m=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const D=[
+ {id:1,v:'Northgate Paper Co.',addr:'18 Mill Road, Riverton',no:'INV-4471',date:'Dec 15',due:'Jan 14',po:'PO-1182',lines:[['Bakery boxes, 10 inch',400,1.45],['Grease-proof sheets',60,4.20],['Paper bags, large',500,0.39]],tax:.08,bank:'ending 2207',note:'',
+  checks:[['ok','Matches purchase order PO-1182','Same items, quantities and prices'],['ok','Goods received','Warehouse logged all 3 lines on Dec 16'],['ok','Totals and tax add up','8% sales tax on the subtotal'],['ok','Not a duplicate','First invoice with this number'],['ok','Bank details match the vendor file','Account ending 2207']],verdict:'ok'},
+ {id:2,v:'Brightline Cleaning',addr:'4 Harbour Street, Riverton',no:'BC-2093',date:'Dec 14',due:'Dec 28',po:'Contract C-07',lines:[['Monthly cleaning, 3 shops',1,850],['Cleaning supplies',1,64.5]],tax:0,bank:'ending 9930',note:'',
+  checks:[['ok','Matches the cleaning contract','Monthly fee is $850 as agreed'],['ok','Totals add up','Services, no sales tax'],['ok','Not a duplicate','December invoice not seen before'],['ok','Bank details match the vendor file','Account ending 9930']],verdict:'ok'},
+ {id:3,v:'Bluewater Freight',addr:'Unit 9, Dockside Park',no:'BF-88120',date:'Dec 13',due:'Jan 12',po:'PO-1175',lines:[['Pallet delivery, flour',26,38],['Fuel surcharge',1,42]],tax:.08,bank:'ending 5512',note:'',
+  checks:[['ok','Purchase order found','PO-1175 for 24 pallets at $38'],['warn','Quantity does not match','Invoice says 26 pallets, the warehouse received 24'],['ok','Totals and tax add up','The math on the invoice is right'],['ok','Bank details match the vendor file','Account ending 5512']],verdict:'warn',diff:76*1.08},
+ {id:4,v:'Pinecrest Office Supply',addr:'77 Elm Avenue, Riverton',no:'PC-1029',date:'Dec 12',due:'Dec 26',po:'PO-1160',lines:[['Printer paper, boxes',10,32],['Ink cartridges',4,28.5]],tax:.08,bank:'ending 6620',note:'',
+  checks:[['ok','Matches purchase order PO-1160','Items and prices match'],['bad','Looks like a duplicate','The same invoice number and amount was paid on Nov 30'],['ok','Bank details match the vendor file','Account ending 6620']],verdict:'dup'},
+ {id:5,v:'Northgate Paper Co.',addr:'18 Mill Road, Riverton',no:'INV-4490',date:'Dec 17',due:'Dec 24',po:'PO-1190',lines:[['Bakery boxes, 12 inch',300,1.65]],tax:.08,bank:'ending 0458',note:'Please note our bank details have changed. Use the new account below for this and future payments.',
+  checks:[['ok','Matches purchase order PO-1190','Items and prices match'],['bad','Bank details changed','Vendor file says ending 2207, this invoice says ending 0458'],['warn','Shorter payment terms','7 days instead of the usual 30']],verdict:'fraud'}];
+D.forEach(d=>{d.sub=d.lines.reduce((a,l)=>a+l[1]*l[2],0);d.taxv=Math.round(d.sub*d.tax*100)/100;d.total=d.sub+d.taxv;d.st='new'});
+const PAID=[{v:'Westfield Dairy',no:'WD-3301',due:'Dec 20',amt:2140.8,st:'Paid'},{v:'Pinecrest Office Supply',no:'PC-1029',due:'Nov 30',amt:468.72,st:'Paid'}];
+const S={cur:1,busy:false,caught:0};
+const VLAB={ok:['ok','Ready to pay'],warn:['warn','Needs a look'],dup:['bad','Duplicate, not paid'],fraud:['bad','On hold, call vendor'],new:['','New'],held:['bad','On hold'],appr:['ok','Approved'],fixed:['ok','Approved, corrected']};
+function renderList(){$('#dl').innerHTML=D.map(d=>{const l=VLAB[d.st];return `<button class="di" type="button" data-id="${d.id}" aria-current="${S.cur===d.id}"><span class="r"><b>${E(d.v)}</b>${d.st==='new'?'<span class="pill">New</span>':`<span class="pill ${l[0]}">${l[1]}</span>`}</span><small>${E(d.no)} · PDF</small><span class="amt">${m(d.total)}</span></button>`}).join('');$$('.di').forEach(b=>b.onclick=()=>{if(S.busy)return;S.cur=+b.dataset.id;renderList();renderPaper();renderRes()});
+ $('#k-ok').textContent=D.filter(d=>['ok','appr','fixed'].includes(d.st)).length;$('#k-rev').textContent=D.filter(d=>d.st==='warn').length;$('#k-hold').textContent=D.filter(d=>['dup','fraud','held'].includes(d.st)).length;$('#k-in').textContent=D.filter(d=>d.st==='new').length}
+function renderPaper(){const d=D.find(x=>x.id===S.cur);
+ $('#paper').innerHTML=`<div class="scan"></div><div class="ph"><div class="vn fx" data-f="v">${E(d.v)}<small>${E(d.addr)}</small></div><div class="tt">INVOICE</div></div>
+ <div class="meta"><div><span>Invoice no.</span><br><b class="fx" data-f="no">${E(d.no)}</b></div><div><span>Bill to</span><br><b>Elmwood Bakery Group</b></div><div><span>Date</span><br><b class="fx" data-f="date">${d.date}</b></div><div><span>Due</span><br><b class="fx" data-f="due">${d.due}</b></div><div><span>Reference</span><br><b class="fx" data-f="po">${E(d.po)}</b></div></div>
+ <table><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Amount</th></tr></thead><tbody class="fx" data-f="lines">${d.lines.map(l=>`<tr><td>${E(l[0])}</td><td class="n">${l[1]}</td><td class="n">${m(l[2])}</td><td class="n">${m(l[1]*l[2])}</td></tr>`).join('')}</tbody></table>
+ <div class="sum"><div><span>Subtotal</span><span>${m(d.sub)}</span></div><div><span>Tax${d.tax?' '+Math.round(d.tax*100)+'%':''}</span><span>${m(d.taxv)}</span></div><div class="t fx" data-f="total"><span>Total due</span><span>${m(d.total)}</span></div></div>
+ ${d.note?`<div class="note fx" data-f="note">${E(d.note)}</div>`:''}<div class="bank fx" data-f="bank">Pay to account ${E(d.bank)} · sample bank details</div>`;
+ if(d.st!=='new')$$('#paper .fx').forEach(f=>f.classList.add(d.verdict==='fraud'&&(f.dataset.f==='bank'||f.dataset.f==='note')?'badf':'on'))}
+function fieldsHtml(d){const lo=d.verdict==='fraud';return `<h4>What the agent read</h4><div class="fields">${[['Vendor',d.v,99],['Invoice no.',d.no,99],['Date',d.date,98],['Due',d.due,98],['Reference',d.po,97],['Line items',d.lines.length+' lines',96],['Total',m(d.total),99],['Bank',d.bank,lo?72:97]].map(f=>`<div class="fr"><span>${f[0]}</span><b>${E(f[1])}</b><span class="conf ${f[2]<90?'lo':''}">${f[2]}%</span></div>`).join('')}</div>`}
+function checksHtml(d,n){return `<h4>Checks</h4><div class="checks">${d.checks.slice(0,n).map(c=>`<div class="ck ${c[0]}">${ic(c[0]==='ok'?'check':c[0]==='warn'?'warn':'ban')}<div>${E(c[1])}<small>${E(c[2])}</small></div></div>`).join('')}</div>`}
+function verdictHtml(d){
+ if(d.st==='appr'||d.st==='fixed'||d.st==='ok'&&d.done)return `<div class="verdict ok"><h5>${ic('check')}${d.st==='fixed'?'Approved for the corrected amount':'Approved and queued for payment'}</h5><p>${d.st==='fixed'?'The agent drafted a note to the vendor asking for a corrected invoice for 24 pallets.':'Sent to accounting as a bill, due '+d.due+'.'} Sample only, nothing is really paid.</p></div>`;
+ if(d.st==='held')return `<div class="verdict bad"><h5>${ic('ban')}On hold</h5><p>Nothing will be paid until someone on your team clears it.</p></div>`;
+ if(d.verdict==='ok')return `<div class="verdict ok"><h5>${ic('check')}Everything checks out</h5><p>Ready to send to accounting as a bill, due ${d.due}.</p><div class="acts"><button class="btn blue sm" type="button" data-a="appr">${ic('check')}Approve ${m(d.total)}</button><button class="btn line sm" type="button" data-a="held">Hold</button></div></div>`;
+ if(d.verdict==='warn')return `<div class="verdict warn"><h5>${ic('warn')}Billed for 2 more pallets than received</h5><p>The difference is ${m(d.diff)} including tax. The agent suggests paying for the 24 pallets you received and asking the vendor for a corrected invoice.</p><div class="acts"><button class="btn blue sm" type="button" data-a="fixed">Pay for 24 pallets</button><button class="btn line sm" type="button" data-a="appr">Pay as billed</button></div></div>`;
+ if(d.verdict==='dup')return `<div class="verdict bad"><h5>${ic('ban')}Already paid on Nov 30</h5><p>This looks like a second copy of an invoice you already paid. The agent will not pay it and has marked it as a duplicate.</p></div>`;
+ return `<div class="verdict bad"><h5>${ic('shield')}Possible payment fraud, held</h5><p>The bank details on this invoice are different from the vendor file. Before anyone pays it, call Northgate Paper Co. on the phone number already in your vendor file, not the one on the invoice, and confirm the change.</p><div class="acts"><button class="btn line sm" type="button" data-a="held">Keep on hold</button></div></div>`}
+function renderRes(){const d=D.find(x=>x.id===S.cur);const r=$('#res');
+ if(d.st==='new'){r.innerHTML=`<div class="wait">${ic('doc')}<b>${E(d.no)} from ${E(d.v)}</b><span>Not read yet.</span><button class="btn blue sm" type="button" id="go">${ic('eye')}Read and check it</button></div>`;$('#go').onclick=()=>process(d);return}
+ r.innerHTML=fieldsHtml(d)+checksHtml(d,d.checks.length)+verdictHtml(d);wireActs(d)}
+function wireActs(d){$$('#res [data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;d.st=a;d.done=true;if(a==='fixed'){d.payAmt=d.total-d.diff;ev('wr','pen','Drafted a note to Bluewater Freight','Asking for a corrected invoice for 24 pallets')}
+ ev(a==='held'?'warn':'wr',a==='held'?'ban':'send',a==='held'?'Put '+d.no+' on hold':'Sent '+d.no+' to accounting',a==='held'?'Waiting for your team':m(a==='fixed'?d.payAmt:d.total)+' · due '+d.due);toast(a==='held'?'On hold':'Approved. Sample only, nothing is paid.');renderList();renderRes();renderAP()})}
+async function process(d,quick){
+ S.busy=true;S.cur=d.id;renderList();renderPaper();const r=$('#res');r.innerHTML=`<div class="wait"><span class="typing"><i></i><i></i><i></i></span><b>Reading ${E(d.no)}</b><span>Finding the fields and checking them.</span></div>`;
+ const p=$('#paper');p.classList.remove('scanning');void p.offsetWidth;p.classList.add('scanning');
+ ev('tool','doc','Opened '+d.no,'PDF from '+d.v);
+ for(const f of ['v','no','date','due','po','lines','total','note','bank']){const el=$(`#paper [data-f="${f}"]`);if(!el)continue;el.classList.add(d.verdict==='fraud'&&(f==='bank'||f==='note')?'badf':'on');await sleep(quick?70:170)}
+ ev('think','spark','Read 8 fields','Vendor, dates, reference, lines, total, bank');
+ r.innerHTML=fieldsHtml(d)+checksHtml(d,0);
+ for(let i=1;i<=d.checks.length;i++){await sleep(quick?160:380);const c=d.checks[i-1];r.innerHTML=fieldsHtml(d)+checksHtml(d,i);ev(c[0]==='ok'?'guard':'warn',c[0]==='ok'?'check':'warn',c[1],c[2])}
+ d.st=d.verdict;if(d.verdict==='dup'||d.verdict==='fraud')S.caught+=d.total;if(d.verdict==='warn')S.caught+=d.diff;
+ r.innerHTML=fieldsHtml(d)+checksHtml(d,d.checks.length)+verdictHtml(d);wireActs(d);
+ S.busy=false;renderList();renderAP();badge()}
+$('#all').onclick=async()=>{if(S.busy)return;const todo=D.filter(d=>d.st==='new');if(!todo.length){toast('All five are already checked');return}$('#all').disabled=true;ev('think','bolt','Started the morning run',todo.length+' new documents');for(const d of todo){await process(d,true);await sleep(250)}$('#all').disabled=false;toast('Done. 2 ready to pay, 1 to look at, 2 held.');S.cur=5;renderList();renderPaper();renderRes()};
+let seen=0;function badge(){if(document.body.dataset.view==='customer'){seen++;const b=$('#n-new');b.hidden=false;b.textContent=seen}}
+function renderAP(){
+ const rows=D.filter(d=>d.st!=='new').map(d=>({v:d.v,no:d.no,due:d.due,amt:d.st==='fixed'?d.payAmt:d.total,st:VLAB[d.st],newr:1,why:d.verdict==='fraud'?'Bank details changed':d.verdict==='dup'?'Paid on Nov 30':d.verdict==='warn'&&d.st==='warn'?'2 pallets not received':d.st==='fixed'?'Corrected to 24 pallets':''}));
+ $('#aprows').innerHTML=rows.concat(PAID.map(p=>({...p,st:['','Paid'],why:''}))).map(r=>`<tr class="${r.newr?'new':''}"><td><b>${E(r.v)}</b></td><td>${E(r.no)}</td><td>${E(r.due)}</td><td class="n">${m(r.amt)}</td><td><span class="pill ${r.st[0]}">${E(r.st[1])}</span>${r.why?`<small>${E(r.why)}</small>`:''}</td></tr>`).join('');
+ $('#a-tot').textContent=m(D.filter(d=>['ok','appr','fixed'].includes(d.st)).reduce((a,d)=>a+(d.st==='fixed'?d.payAmt:d.total),0));
+ $('#a-auto').textContent=D.filter(d=>d.st!=='new').length;$('#a-saved').textContent=m(S.caught)}
+$('#exp').onclick=()=>{const n=D.filter(d=>['appr','fixed'].includes(d.st)).length;toast(n?n+' approved bills sent to accounting. Sample only.':'Approve an invoice first in the invoice desk')};
+K.initViews(v=>{if(v==='team'){$('#n-new').hidden=true;seen=0}});
+renderList();renderPaper();renderRes();renderAP();
+})();
+
+</script>
+</body>
+</html>
