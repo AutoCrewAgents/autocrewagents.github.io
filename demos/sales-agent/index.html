@@ -199,20 +199,20 @@ textarea:focus,input[type=text]:focus{outline:0;border-color:#1b3a8f;box-shadow:
 .tag.g{background:var(--soft);color:#3b4049}
 /* step 2 */
 .ltable{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
-.ltable th{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 12px 10px;border-bottom:1px solid var(--line)}
+.ltable th{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .ltable td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
 .ltable tr.row{cursor:pointer;transition:background .12s}
 .ltable tr.row:hover td{background:#fafbfc}
 .ltable tr.open td{background:#f7f9fe}
 .co b{display:block;font-weight:600}
 .co small,.ct small,.sz small{display:block;color:var(--muted);font-size:12.5px}
-.sig{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#2c3038;max-width:30ch}
+.sig{display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-size:13px;line-height:1.4;color:#2c3038;max-width:34ch}
 .sig i{font-style:normal;font-size:11px;font-weight:650;letter-spacing:.03em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--okbg);color:var(--ok);flex:none}
 .sig i.exp{background:var(--bluebg);color:var(--blue)}
 .sig i.pst{background:var(--warnbg);color:var(--warn)}
 .sig i.tech{background:var(--acc2);color:var(--accink)}
-.fit{display:flex;align-items:center;gap:8px;min-width:110px}
-.fit .bar{flex:1;height:6px;border-radius:999px;background:var(--soft);overflow:hidden}
+.fit{display:flex;align-items:center;gap:8px}
+.fit .bar{width:52px;flex:none;height:6px;border-radius:999px;background:var(--soft);overflow:hidden}
 .fit .bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#3b82f6,#1b3a8f)}
 .fit b{font-variant-numeric:tabular-nums;font-size:13.5px;width:2.2ch;text-align:right}
 .cb{width:20px;height:20px;accent-color:#1b3a8f;cursor:pointer}
@@ -681,7 +681,7 @@ async function write(){if(S.busy)return;const L=S.leads.filter(l=>S.sel.has(l.id
 const byId=id=>S.leads.find(l=>l.id===id);
 function r3(){if(!S.order.length){P().innerHTML=`<div class="empty"><span class="ei">${ic('pen')}</span><b>No emails yet</b><p>Pick leads in step 2 and press Write emails.</p></div>`;return}
  const a=S.order.filter(id=>S.drafts[id].status==='approved').length,sk=S.order.filter(id=>S.drafts[id].status==='skipped').length,left=S.order.length-a-sk,ready=S.order.filter(id=>S.drafts[id].status==='draft'&&pass(byId(id),S.drafts[id])).length;
- P().innerHTML=`<div class="ph2"><div><h3>Review before anything sends</h3><p>Every email opens with something the agent found about that company. Edit anything, change the tone, or skip a lead.</p></div><button class="btn line sm" id="all" ${ready?'':'disabled'}>${ic('check')}Approve ${ready} that pass checks</button></div>
+ P().innerHTML=`<div class="ph2"><div><h3>Review before anything sends</h3><p>Every email opens with something the agent found about that company. Edit anything, change the tone, or skip a lead.</p></div><button class="btn line sm" id="all" ${ready?'':'disabled'}>${ic('check')}${ready?'Approve '+ready+' that pass checks':'Nothing left to approve'}</button></div>
  <div class="d-grid"><div class="dlist" id="dlist"></div><div id="ed"></div></div>
  <div class="barfoot"><small>${a} approved · ${sk} skipped · ${left} to review</small><button class="btn blue" id="sch" ${a?'':'disabled'}>${ic('mail')}Schedule ${a} email${a===1?'':'s'}</button></div>`;
  list();editor();
@@ -726,9 +726,10 @@ function r4(){if(!S.sent){P().innerHTML=`<div class="empty"><span class="ei">${i
  ${S.sched.map(x=>{const l=byId(x.id),r=rep(x.id);let st;
   if(!S.jumped)st='<span class="pill blue">Scheduled</span>';
   else if(!r)st='<span class="pill">No reply yet</span><small>Follow-up 1 goes out '+fd(x.fu[0])+'</small>';
+  else if(r.type==='interested'&&r.state==='done')st='<span class="pill ok">Meeting booked</span>';
   else st={interested:'<span class="pill ok">Interested</span>',referral:'<span class="pill blue">Referred you</span>',notnow:'<span class="pill warn">Not now</span>',unsub:'<span class="pill bad">Unsubscribed</span>',ooo:'<span class="pill">Out of office</span>'}[r.type];
   const fu=!S.jumped||!r||r.type==='ooo'?(r&&r.type==='ooo'?'Moved to '+fd(r.back1)+' and '+fd(addBiz(r.back1,5)):fd(x.fu[0])+' and '+fd(x.fu[1])):'Stopped, they replied';
-  return`<tr><td><b>${E(l.cn)}</b><small>${E(l.co)}</small></td><td>${S.jumped?'Sent ':''}${fdd(x.day)} · ${tm(x.h,x.m)} ${x.tz}<small>${E(l.email)}</small></td><td>${fu}</td><td>${st}</td></tr>`}).join('')}
+  return`<tr><td><b>${E(l.cn)}</b><small>${E(l.co)}</small></td><td>${S.jumped?'Sent ':''}${fdd(x.day)} · ${tm(x.h,x.m)} ${x.tz}<small>${E(l.email)}</small></td><td>${fu}</td><td data-st="${x.id}">${st}</td></tr>`}).join('')}
  </tbody></table>
  ${S.jumped?`<div class="replies" id="replies"></div>`:`<div class="jump"><p><b>Want to see how replies are handled?</b> Jump ahead three days. The agent reads each reply, works out what the person wants and drafts the next step.</p><button class="btn blue" id="jump">${ic('inbox')}Jump ahead 3 days</button></div>`}`;
  $('#again').onclick=()=>{S=fresh();$('#feed').innerHTML='';group('New campaign');ev('think','reset','Started a new campaign','Earlier leads and drafts cleared',null);go(1)};
@@ -751,7 +752,7 @@ async function jump(){if(S.busy)return;S.busy=true;stepper();const b=$('#jump');
   if(r.type==='unsub')await step('guard','ban','Added '+l.cn+' to your do-not-contact list','All follow-ups cancelled. No reply sent.',rnd(20,40));
   else if(r.type==='ooo')await step('tool','clock','Moved follow-ups for '+l.cn,'Back on '+fd(r.back)+', so follow-up 1 now goes out '+fd(r.back1),rnd(30,60));
   else await step('guard','check','Stopped follow-ups for '+l.cn,'They replied, so no more automatic emails',rnd(20,40));
-  if(r.type==='referral')await step('tool','user','Found '+r.ref.fn+' '+r.ref.ln+' on the '+l.cs+' team page',r.ref.t+' · '+r.ref.email,rnd(600,900));
+  if(r.type==='referral')await step('tool','user','Found '+r.ref.fn+' '+r.ref.ln+' on the '+l.cs+' team page',r.ref.t+' · work email on the company site',rnd(600,900));
   if(r.type==='notnow')await step('tool','cal','Set a reminder for '+fd(r.when),'Reach out to '+l.fn+' again then',rnd(20,40));}
  S.jumped=true;S.busy=false;render()}
 function rmsg(r,l){return({
@@ -765,7 +766,7 @@ function rdraft(r,l){if(r.type==='interested'){const s=r.pick!=null?r.slots[r.pi
  if(r.type==='notnow')return`Hi ${l.fn},\n\nCompletely understand. I'll check back in ${MONL[r.when.getMonth()]}. Good luck with the switch.\n\nMaya`;return''}
 function replies(){const box=$('#replies');
  box.innerHTML=S.replies.map((r,i)=>{const l=byId(r.id);const ini=l.fn[0]+l.ln[0];
-  const pill={interested:'<span class="pill ok">Interested</span>',referral:'<span class="pill blue">Referral</span>',notnow:'<span class="pill warn">Not now</span>',unsub:'<span class="pill bad">Unsubscribe</span>',ooo:'<span class="pill">Out of office</span>'}[r.type];
+  const pill={interested:'<span class="pill ok">Interested</span>',referral:'<span class="pill blue">Referred you</span>',notnow:'<span class="pill warn">Not now</span>',unsub:'<span class="pill bad">Unsubscribed</span>',ooo:'<span class="pill">Out of office</span>'}[r.type];
   let agent='';
   if(r.type==='interested'){agent=r.state==='done'?`<div class="done-line">${ic('cal')}Meeting booked for ${fdd(r.slots[r.pick][0])} at ${tm(r.slots[r.pick][1],r.slots[r.pick][2])} ${TZ[l.st]}. Invite sent and logged in your CRM.</div>`:
    `<div class="what">${ic('cal')}<span>${E(l.fn)} wants a call. These times are free on your calendar:</span></div><div class="slots" role="group" aria-label="Pick a time">${r.slots.map((s,j)=>`<button type="button" data-r="${i}" data-j="${j}" aria-pressed="${r.pick===j}">${fdd(s[0])} · ${tm(s[1],s[2])}</button>`).join('')}</div><div class="rdraft"><p class="lab">Reply drafted for you</p>${E(rdraft(r,l))}</div><div class="ract"><button class="btn okb sm" data-send="${i}" ${r.pick==null?'disabled':''}>${ic('check')}Approve and send</button></div>`}
@@ -777,7 +778,7 @@ function replies(){const box=$('#replies');
   (S.sched.length>5?`<p class="quiet">${S.sched.length-5} more lead${S.sched.length-5===1?' hasn\'t':'s haven\'t'} replied yet. Their follow-ups go out as planned.</p>`:'');
  box.querySelectorAll('.slots button').forEach(b=>b.onclick=()=>{S.replies[+b.dataset.r].pick=+b.dataset.j;replies()});
  box.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{const r=S.replies[+b.dataset.send],l=byId(r.id);r.state='done';group('Replies');
-  if(r.type==='interested'){S.meet++;const s=r.slots[r.pick];ev('guard','cal','You approved the reply to '+l.cn,'Meeting booked '+fdd(s[0])+' at '+tm(s[1],s[2])+' · invite sent',null)}
+  if(r.type==='interested'){S.meet++;const c=document.querySelector('[data-st="'+r.id+'"]');if(c)c.innerHTML='<span class="pill ok">Meeting booked</span>';const s=r.slots[r.pick];ev('guard','cal','You approved the reply to '+l.cn,'Meeting booked '+fdd(s[0])+' at '+tm(s[1],s[2])+' · invite sent',null)}
   else if(r.type==='referral')ev('guard','mail','You approved the email to '+r.ref.fn+' '+r.ref.ln,'New thread at '+l.cs+' · follow-ups set',null);
   else ev('guard','mail','You approved the reply to '+l.cn,'Reminder kept for '+fd(r.when),null);
   kpis();replies()})}
