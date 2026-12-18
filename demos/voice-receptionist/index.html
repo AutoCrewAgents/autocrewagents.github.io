@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../kit/kit.css?v=1">
+<link rel="stylesheet" href="../kit/kit.css?v=2">
 <style>
 
 
@@ -18,7 +18,9 @@
 .vapp{display:grid;grid-template-columns:minmax(0,1fr) 340px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2);overflow:hidden}
 @media(max-width:1080px){.vapp{grid-template-columns:minmax(0,1fr)}.vapp .act{border-left:0;border-top:1px solid var(--line)}.vapp .feed{max-height:360px}}
 .call{display:flex;flex-direction:column;min-height:640px}
-.ctop{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ctop{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.ctop>div:not(.cstat){min-width:0}
+@media(max-width:560px){.ctop .wave{display:none}.ctop{padding:14px 16px;gap:12px}.cav{width:40px;height:40px}.ctop small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .cav{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#14b8a6,#0f766e);display:grid;place-items:center;color:#fff;flex:none}
 .cav .ic{width:22px;height:22px}
 .ctop b{display:block;font-family:Outfit,Geist,sans-serif;font-size:17px;letter-spacing:-.01em}
@@ -212,7 +214,7 @@ const SCH=biz.map((d,i)=>TIMES.map((t,j)=>{const k=(i*3+j)%PRE.length;const busy
 const S={on:false,sec:0,phase:'idle',bk:{},voice:false,calls:[
  {who:'Caller ending 4471',at:'7:42 AM',dur:'1:05',intent:'Hours',sum:'Asked if the clinic is open Saturday. Told them weekdays only and offered Friday morning.',out:'No booking needed',after:true},
  {who:'Daniel Ruiz',at:'8:05 AM',dur:'2:31',intent:'Booked',sum:'New patient cleaning. Checked insurance plan is in network and texted a confirmation.',out:'Booked '+dname(biz[1])+' 11:30 AM',after:true},
- {who:'Priya Shah',at:'8:47 AM',dur:'1:48',intent:'Rescheduled',sum:'Moved her checkup because of a work trip. Old slot released for others.',out:'Moved to '+dname(biz[2])+' 9:00 AM'}],tasks:[],booked:1,cbk:0,day:0};
+ {who:'Priya Shah',at:'8:47 AM',dur:'1:48',intent:'Rescheduled',sum:'Moved a checkup because of a work trip. Old slot released for others.',out:'Moved to '+dname(biz[2])+' 9:00 AM'}],tasks:[],booked:1,cbk:0,day:0};
 SCH[1][3]={t:'11:30 AM',who:'Daniel Ruiz',what:'Cleaning',ai:true};
 const tx=$('#tx'),sug=$('#sugg');
 function speak(t){if(!S.voice||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.04;speechSynthesis.speak(u)}catch(e){}}

@@ -229,3 +229,4 @@ textarea:focus,input[type=text]:focus{outline:0;border-color:var(--brand,#1b3a8f
 .vhint .v1h,.vhint .v2h{grid-area:1/1}
 body:not([data-view]) .vhint{display:none}
 body[data-view=customer] .vhint .v2h,body[data-view=team] .vhint .v1h{visibility:hidden}
+@media(max-width:640px){.apptop .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}

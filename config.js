@@ -75,7 +75,7 @@ window.SITE = {
   //   repo:  link to the demo's code on GitHub; "" shows "Code coming soon"
   //   live:  link to a live version; "" hides the button
   demos: [
-    { title: "AI voice receptionist", problem: "Answers the phone day and night, books the appointment in your calendar, texts a confirmation and sends the front desk a call summary.", tags: ["Voice agent", "Booking"], media: "demos/voice-receptionist.svg", repo: "", live: "" },
+    { title: "AI voice receptionist", problem: "Answers the phone day and night, books the appointment in your calendar, texts a confirmation and sends the front desk a call summary.", tags: ["Voice agent", "Booking"], media: "demos/voice-receptionist.svg", repo: "", live: "demos/voice-receptionist/" },
     { title: "Customer support agent", problem: "Answers customer emails and chats from your help docs and order data, and hands hard cases to a person.", tags: ["Support", "RAG"], media: "demos/support-chatbot.svg", repo: "", live: "demos/support-agent/" },
     { title: "AI sales outreach agent", problem: "Finds leads that fit your customer profile, researches each one and drafts a personal email for you to approve.", tags: ["Sales", "Agent"], media: "demos/sales-outreach.svg", repo: "", live: "demos/sales-agent/" },
     { title: "CRM lead follow-up", problem: "Puts every new form lead into HubSpot or GoHighLevel and sends an email and a text within a minute, so no lead goes cold.", tags: ["Automation", "CRM"], media: "demos/crm-followup.svg", repo: "", live: "" },
