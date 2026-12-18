@@ -43,6 +43,7 @@
 .b.me{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:6px}
 .b .tm{display:block;text-align:right;font-size:10.5px;opacity:.6;margin-top:3px}
 .b.me .tm::after{content:" ✓✓"}
+.b.wide{max-width:94%}
 .menu{display:grid;gap:8px;margin-top:6px}
 .mi{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border:1px solid #ece6fb;border-radius:14px;background:#fdfcff}
 .mi .ph{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:21px}
@@ -220,7 +221,7 @@ const cartTxt=()=>Object.entries(S.cart).map(([k,q])=>`${q} × ${MENU.find(m=>m.
 function menuHtml(list){return `<div class="menu">${list.map(m=>`<div class="mi"><span class="ph" style="background:${m.bg}">${m.e}</span><div><b>${m.n}</b><small>$${m.p} · ${m.d}</small></div><button type="button" data-id="${m.id}" class="${S.cart[m.id]?'added':''}">${S.cart[m.id]?'Added '+S.cart[m.id]:'Add'}</button></div>`).join('')}</div>`}
 function wireMenu(d){d.querySelectorAll('.mi button').forEach(b=>b.onclick=()=>{const id=b.dataset.id;S.cart[id]=(S.cart[id]||0)+1;b.classList.add('added');b.textContent='Added '+S.cart[id];ev('tool','plus','Added to cart',MENU.find(m=>m.id===id).n+' · total $'+total());qr(['Check out','Add a drink','Clear my cart'])})}
 async function showMenu(veganOnly){S.phase='menu';ev('tool','list','Read today\'s menu',veganOnly?'Filtered to vegan dishes':'5 dishes available for pickup');
- const d=await bot((veganOnly?'Our vegan pick today, and everything else is vegetarian:':'Here\'s today\'s pickup menu. Tap Add for anything you\'d like.')+menuHtml(veganOnly?MENU.filter(m=>m.vegan):MENU),['Check out','Book a table instead']);wireMenu(d)}
+ const d=await bot((veganOnly?'Our vegan pick today, and everything else is vegetarian:':'Here\'s today\'s pickup menu. Tap Add for anything you\'d like.')+menuHtml(veganOnly?MENU.filter(m=>m.vegan):MENU),['Check out','Book a table instead']);d.classList.add('wide');wireMenu(d)}
 async function hear(t){
  if(!t.trim())return;bub('me',E(t));const l=t.toLowerCase();S.n++;
  if(S.n===1){S.mine={a:'YO',who:'You (demo)',last:t,st:'Agent',c:'ok'};S.convs.unshift(S.mine);ev('tool','msg','New chat from a customer','Answered in under 2 seconds')}else S.mine.last=t;
