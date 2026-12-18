@@ -851,7 +851,7 @@ async function sendPhoto(url,sample){
   endTurn(false);renderQR();
 }
 function convState(){
-  const cs=$('convstate'),open=S.tickets.filter(t=>t.status==='Open').length;const [txt,cls]=S.handoff?['With '+HUMAN,'acc']:open?['Waiting for a person','warn']:['AI handling','blue'];cs.textContent=txt;cs.className='pill '+cls;
+  const cs=$('convstate'),open=S.tickets.filter(t=>t.status==='Open').length;const [txt,cls]=S.handoff?['With '+HUMAN,'acc']:open&&!S.chat.some(m=>m.role==='h')?['Waiting for a person','warn']:['AI handling','blue'];cs.textContent=txt;cs.className='pill '+cls;
   const no=S.ctx.order||[...S.chat].reverse().map(c=>(c.text||'').match(/LH-\d{5}/)).find(Boolean)?.[0];const o=no&&O[no];
   $('cname').textContent=o?o.cust:'Guest customer';$('cav').textContent=o?o.cust.split(' ').map(w=>w[0]).join(''):'GC';$('cctx').textContent=o?o.email+' · Order '+o.no+' · Web chat':'Web chat on the help center';
 }
