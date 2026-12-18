@@ -20,7 +20,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3{font-weight:600;line-height:1.08;margin:0 0 .5em;text-wrap:balance}
-h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.045em;line-height:1.02}
+h1{font-size:clamp(40px,5.2vw,66px);letter-spacing:-.045em;line-height:1.02}
 h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.035em}
 h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
 h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;padding-right:.05em;background:linear-gradient(100deg,#ff4f00,#d9480f 55%,#a8481f);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -79,7 +79,7 @@ code{font-size:13px;overflow-wrap:anywhere}
 .glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;pointer-events:none}
 .g1{width:520px;height:420px;right:-80px;top:-60px;background:#ffb08a}
 .g2{width:420px;height:360px;left:-140px;bottom:-120px;background:#ffd9c4}
-.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);font-size:13.5px;font-weight:500;color:#3b4049;margin-bottom:24px}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.16);flex:none}
 .lead{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--muted);max-width:44ch;margin-top:20px}
@@ -220,7 +220,7 @@ form,.cta-card{--muted:#565b63;--ink:#0f1115}
 .foot-links a:hover{color:var(--accink)}
 
 /* Fade in on scroll (only when the script runs) */
-.js-reveal .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js-reveal .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
 .js-reveal .reveal.in{opacity:1;transform:none}
 
 @media(prefers-reduced-motion:reduce){
