@@ -171,7 +171,7 @@
 </div></section>
 
 <footer class="wrap foot2"><a class="logo" href="https://autocrewagents.github.io/"><img src="../../img/icon-256.png" alt="" width="24" height="24"><span>AutoCrew Agents</span></a><span class="fm">AI agents for real business work</span><nav aria-label="Footer"><a href="https://autocrewagents.github.io/#services">Services</a><a href="https://autocrewagents.github.io/#demos">Demos</a><a href="https://autocrewagents.github.io/#contact">Contact</a></nav></footer>
-<script src="../kit/kit.js?v=2"></script>
+<script src="../kit/kit.js?v=3"></script>
 <script>
 
 (()=>{
@@ -213,7 +213,7 @@ web:{ideas:['Write the job down before you post it','Ask for a small paid task l
  th:["Hiring your first employee? Most of the stress comes from not knowing what you've forgotten. A calm 4 step checklist:","1. Write the job down before you post it. Week one, month one, month three.","2. Ask every candidate to do a small paid task that looks like the real work.","3. Plan the first week hour by hour. 4. Check in once a week for two months. Full webinar recording is free."],
  nl:"Thinking about your first hire? Our latest webinar walks through a calm checklist, from writing the job down to planning the first week hour by hour. The recording and slides are free, and it's a good one to watch before you post the job.",
  cs:[['Your first hire, calmly','A checklist from our webinar'],['Write it down','The tasks for week one, month one and month three.'],['Test the work','A small paid task that looks like the real job.'],['Plan week one','Hour by hour. It keeps good people.'],['Check in','Once a week for the first two months.']]}};
-const CH={li:{n:'LinkedIn post',s:'LinkedIn',max:3000,d:'Tue',t:'9:00 AM'},th:{n:'Short thread',s:'Thread',max:280,d:'Wed',t:'12:30 PM'},nl:{n:'Newsletter blurb',s:'Email',max:600,d:'Thu',t:'7:00 AM'},cs:{n:'Carousel',s:'Instagram',max:0,d:'Fri',t:'6:00 PM'}};
+const CH={li:{n:'LinkedIn post',lo:'LinkedIn post',s:'LinkedIn',max:3000,d:'Tue',t:'9:00 AM'},th:{n:'Short thread',lo:'short thread',s:'Thread',max:280,d:'Wed',t:'12:30 PM'},nl:{n:'Newsletter blurb',lo:'newsletter blurb',s:'Email',max:600,d:'Thu',t:'7:00 AM'},cs:{n:'Carousel',lo:'carousel',s:'Instagram',max:0,d:'Fri',t:'6:00 PM'}};
 const DAYS=['Mon','Tue','Wed','Thu','Fri'];
 const BASE=[{d:'Mon',ch:'Instagram',title:'Behind the scenes: new mugs',t:'5:30 PM'}];
 const S={src:'blog',made:false,tab:'li',ok:{},txt:{},shorter:{}};
@@ -243,18 +243,18 @@ function renderPanel(){
  ${S.ok[k]?`<div class="ready">${ic('check')}<span>Approved and added to the calendar for ${c.d} at ${c.t}. Sample only, nothing is really posted.</span></div>`:`<div class="pfoot"><button class="btn blue sm" type="button" id="ok">${ic('check')}Approve for ${c.d}</button>${k!=='cs'?`<button class="btn line sm" type="button" id="short">${ic('pen')}Make it shorter</button>`:''}<span class="note">You can edit any line before approving</span></div>`}</div>`;
  $$('#panel .ed').forEach(t=>t.oninput=()=>{if(k==='th'){const a=[...val(k)];a[+t.dataset.i]=t.value;S.txt[S.src+k]=a}else S.txt[S.src+k]=t.value;const n=len(k),el=$('#cnt');if(el){el.textContent=(k==='th'?'Longest post ':'')+n+' / '+c.max;el.classList.toggle('over',n>c.max)}});
  const ok=$('#ok');if(ok)ok.onclick=()=>approve(k);
- const sh=$('#short');if(sh)sh.onclick=()=>{const v=val(k);if(k==='th'){S.txt[S.src+k]=[v[0],v[1],v[v.length-1]]}else{const parts=v.split('\n\n');const mid=parts.findIndex((x,i)=>i>0&&i<parts.length-1&&!/\n\d\./.test(x));if(parts.length>2&&mid>0){parts.splice(mid,1);S.txt[S.src+k]=parts.join('\n\n')}else if(parts.length>1){parts[0]=parts[0].split('. ')[0].replace(/\.?$/,'.');S.txt[S.src+k]=parts.join('\n\n')}else{S.txt[S.src+k]=v.split('. ').slice(0,2).join('. ').replace(/\.?$/,'.')}}ev('think','pen','Shortened the '+c.n.toLowerCase(),'Kept the hook and the call to action');renderPanel()};
+ const sh=$('#short');if(sh)sh.onclick=()=>{const v=val(k);if(k==='th'){S.txt[S.src+k]=[v[0],v[1],v[v.length-1]]}else{const parts=v.split('\n\n');const mid=parts.findIndex((x,i)=>i>0&&i<parts.length-1&&!/\n\d\./.test(x));if(parts.length>2&&mid>0){parts.splice(mid,1);S.txt[S.src+k]=parts.join('\n\n')}else if(parts.length>1){parts[0]=parts[0].split('. ')[0].replace(/\.?$/,'.');S.txt[S.src+k]=parts.join('\n\n')}else{S.txt[S.src+k]=v.split('. ').slice(0,2).join('. ').replace(/\.?$/,'.')}}ev('think','pen','Shortened the '+c.lo,'Kept the hook and the call to action');renderPanel()};
 }
-function approve(k){S.ok[k]=1;const c=CH[k];ev('wr','cal','Scheduled the '+c.n.toLowerCase(),c.d+' '+c.t+' · sample, nothing is really posted');renderOut();renderCal();kpis();toast(c.n+' added to '+c.d);
+function approve(k){S.ok[k]=1;const c=CH[k];ev('wr','cal','Scheduled the '+c.lo,c.d+' '+c.t+' · sample, nothing is really posted');renderOut();renderCal();kpis();toast(c.n+' added to '+c.d);
  const left=Object.keys(CH).filter(x=>!S.ok[x]);if(left.length){S.tab=left[0];setTimeout(()=>renderOut(),700)}else{ev('guard','check','A full week is planned','4 channels from one piece');const b=$('#n-new');if(document.body.dataset.view==='customer'){b.hidden=false;b.textContent='4'}}}
 function kpis(){const n=S.made?Object.keys(CH).length:0;$('#k-made').textContent=n;$('#k-ok').textContent=Object.keys(S.ok).length;$('#k-ch').textContent=S.made?4:0}
 $('#go').onclick=async()=>{
  if(S.busy)return;S.busy=true;S.made=false;S.ok={};S.txt={};S.tab='li';renderOut();const s=SRC[S.src];$('#go').disabled=true;
- K.resetFeed&&K.resetFeed();
+ K.resetFeed('');$('#out').innerHTML=`<div class="empty2"><span class="typing"><i></i><i></i><i></i></span><b>Reading the ${E(s.t.toLowerCase())}</b><span>Finding the ideas worth sharing and drafting for each channel.</span></div>`;
  ev('tool','doc','Read the '+s.t.toLowerCase(),s.sub);await sleep(700);renderDoc(true);
  ev('think','spark','Pulled out the key ideas','4 ideas worth a post, marked in the text');await sleep(700);
  ev('tool','eye','Checked the brand voice guide','Warm, plain, no hype words');await sleep(600);
- for(const [k,c] of Object.entries(CH)){ev('think','pen','Drafted the '+c.n.toLowerCase(),c.s+(c.max?' · under '+c.max+' characters':' · 5 slides'));await sleep(380)}
+ for(const [k,c] of Object.entries(CH)){ev('think','pen','Drafted the '+c.lo,c.s+(c.max?' · under '+c.max+' characters':' · 5 slides'));await sleep(380)}
  ev('guard','shield','Checked every draft against the source','No claims that are not in the original');
  S.made=true;S.busy=false;$('#go').disabled=false;$('#go').innerHTML=ic('reset')+'Repurpose again';renderOut();kpis();toast('4 drafts ready to review');
 };

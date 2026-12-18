@@ -35,7 +35,7 @@ K.ev=(kind,icon,title,sub,feedSel='#feed')=>{
   d.innerHTML=`<span class="dot">${K.ic(icon)}</span><div>${K.E(title)}${sub?`<small>${K.E(sub)}</small>`:''}</div><span class="ms">${s}</span>`;
   f.prepend(d);
 };
-K.resetFeed=(html,feedSel='#feed')=>{const f=K.$(feedSel);if(f)f.innerHTML=html;t0=null};
+K.resetFeed=(html='',feedSel='#feed')=>{const f=K.$(feedSel);if(f)f.innerHTML=html;t0=null};
 let tt;
 K.toast=msg=>{let t=K.$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
 /* Two-view switch: buttons .vs [data-v], body[data-view] */
