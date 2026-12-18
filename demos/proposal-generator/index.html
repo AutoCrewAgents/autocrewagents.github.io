@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal and quote generator demo | AutoCrew Agents</title>
+<meta name="description" content="An interactive proposal and quote agent demo by AutoCrew Agents. It turns call notes into a priced, branded quote with options, checks margin and discount rules, and tracks when clients view and accept.">
+<link rel="icon" href="../../img/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css?v=2">
+<style>
+
+
+:root{--brand:#15803d;--brandd:#166534;--brandbg:#eaf7ef;--brandring:rgba(21,128,61,.14)}
+.btn.blue{background:var(--brand)}
+.qb{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2);overflow:hidden}
+.qgrid{display:grid;grid-template-columns:320px minmax(0,1fr) 290px;min-height:700px}
+@media(max-width:1200px){.qgrid{grid-template-columns:300px minmax(0,1fr)}.qgrid .act{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.qgrid .feed{max-height:300px}}
+@media(max-width:820px){.qgrid{grid-template-columns:minmax(0,1fr)}.ctl{border-right:0!important;border-bottom:1px solid var(--line)}}
+.ctl{border-right:1px solid var(--line);background:var(--alt);padding:16px;display:grid;gap:14px;align-content:start;min-width:0}
+.ctl h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.briefs{display:grid;gap:8px}
+.br2{all:unset;box-sizing:border-box;display:grid;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.br2:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.br2[aria-pressed=true]{border-color:var(--brand);box-shadow:0 0 0 4px var(--brandring)}
+.br2 b{font-size:13.5px}
+.br2 small{font-size:12.5px;color:var(--muted)}
+.notes{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:#3b4049;line-height:1.55}
+.notes b{color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 4px;font-size:12.5px;font-weight:650;color:var(--muted)}
+.seg button[aria-pressed=true]{background:#0f1115;color:#fff}
+.addons{display:grid;gap:6px}
+.ad{display:flex;gap:10px;align-items:center;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 11px;cursor:pointer}
+.ad input{accent-color:var(--brand);width:16px;height:16px}
+.ad span{flex:1}
+.ad b{font-variant-numeric:tabular-nums;font-size:13px}
+.disc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
+.disc .r{display:flex;justify-content:space-between;font-size:13.5px}
+.disc input{width:100%;accent-color:var(--brand)}
+.guard{font-size:12.5px;color:#8a4b00;background:#fff8eb;border:1px solid #f5d29a;border-radius:10px;padding:8px 10px;display:none;gap:8px;align-items:center;flex-wrap:wrap}
+.guard.on{display:flex}
+.guard.ok{color:#0f5f33;background:#f2fbf6;border-color:#c9ead6}
+.guard button{border:1px solid #e6b35c;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:650}
+.prev{background:#eef0f4;padding:18px;display:grid;place-items:start center;min-width:0}
+.doc2{width:100%;max-width:600px;background:#fff;border-radius:8px;box-shadow:0 10px 30px -12px rgba(20,25,40,.25),0 0 0 1px rgba(20,25,40,.06);overflow:hidden;font-size:13px;color:#2b2f36}
+.cover{padding:26px 28px 20px;background:linear-gradient(135deg,#0f3d24,#15803d);color:#fff;position:relative}
+.cover .lg{display:flex;align-items:center;gap:8px;font-weight:700;font-family:Outfit,Geist,sans-serif;font-size:14px;opacity:.95}
+.cover .lg i{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-style:normal}
+.cover h3{font-family:Outfit,Geist,sans-serif;font-size:22px;letter-spacing:-.015em;margin-top:18px;line-height:1.2}
+.cover p{opacity:.85;font-size:13px;margin-top:4px}
+.cover .qn{position:absolute;right:28px;top:26px;font-size:12px;opacity:.8;text-align:right}
+.dsec{padding:16px 28px;border-bottom:1px solid #f0f1f4}
+.dsec h5{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;margin-bottom:8px}
+.dsec ul{padding-left:18px;display:grid;gap:4px}
+.ptab{width:100%;border-collapse:collapse}
+.ptab td{padding:6px 0;border-bottom:1px solid #f3f4f6;vertical-align:top}
+.ptab td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+.ptab small{display:block;color:#6b7280;font-size:11.5px}
+.ptab tr.addon td{color:#166534}
+.tot2{display:grid;gap:3px;margin-top:8px;justify-content:end;font-variant-numeric:tabular-nums}
+.tot2 div{display:flex;justify-content:space-between;gap:36px}
+.tot2 .big{font-weight:700;font-size:16px;border-top:1px solid #e5e7eb;padding-top:6px;color:#0f3d24}
+.tline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tline div{background:#f6faf7;border-radius:8px;padding:8px 10px;font-size:12px}
+.tline b{display:block;font-size:12.5px}
+.sig{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.sig .acc{background:#0f3d24;color:#fff;border-radius:999px;padding:8px 14px;font-weight:650;font-size:12.5px}
+.chg{animation:flash 1s var(--ease)}
+@keyframes flash{0%{background:#fff7cc}100%{background:transparent}}
+.act .sendbox{padding:14px;border-top:1px solid var(--line);display:grid;gap:8px;background:#fff}
+.sendbox .st2{font-size:13px;color:var(--muted)}
+.mg{display:flex;justify-content:space-between;font-size:13px;padding:0 2px}
+.mg b{font-variant-numeric:tabular-nums}
+.mg b.lo{color:var(--bad)}
+.gen{display:grid;place-items:center;text-align:center;gap:10px;padding:80px 20px;color:var(--muted)}
+.gen b{color:var(--ink);font-size:16px}
+/* pipeline */
+.qstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:18px}
+@media(max-width:700px){.qstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qs{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--alt)}
+.qs b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.qs span{font-size:12.5px;color:var(--muted)}
+.qtab{width:100%;border-collapse:collapse;font-size:13.5px}
+.qtab th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:650;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--alt);white-space:nowrap}
+.qtab td{padding:11px 14px;border-bottom:1px solid var(--line)}
+.qtab td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.qtab tr.new td{background:#f5fbf7}
+.qtab td small{display:block;color:var(--muted)}
+.tw4{overflow-x:auto}
+
+</style>
+</head>
+<body data-view="customer">
+<header class="nav" id="nav">
+  <div class="wrap navin">
+    <a class="logo" href="https://autocrewagents.github.io/"><img src="../../img/icon-256.png" alt="" width="24" height="24"><span>AutoCrew Agents</span></a>
+    <nav class="links" aria-label="Page sections"><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#features">What it does</a></nav>
+    <a class="btn pri sm" href="https://autocrewagents.github.io/#contact">Book a free call</a>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="h-hero">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap heroin">
+    <p class="eyebrow in" style="--d:0s"><span class="pulse"></span>Live product demo · Proposals and quotes</p>
+    <h1 id="h-hero" class="in" style="--d:.06s">From call notes to a <em>signed-ready</em> quote in seconds.</h1>
+    <p class="lede in" style="--d:.12s">We build quoting agents that read your call notes, price the work from your own price book, and lay out a branded proposal with options. Discount and margin rules are built in, so every quote is one you are happy to send. Try it below with a sample landscaping company.</p>
+    <div class="ctas in" style="--d:.18s"><a class="btn pri" href="#demo">Try the live demo<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="btn ghost" href="https://autocrewagents.github.io/#contact">Talk to us about your business</a></div>
+    <ul class="caps in" style="--d:.24s" aria-label="What this agent does"><li><b>Reads the notes</b><span>scope from what the client said</span></li><li><b>Prices it right</b><span>from your own price book</span></li><li><b>Good, better, best</b><span>three options every time</span></li><li><b>Rules built in</b><span>margin and discount limits</span></li></ul>
+  </div>
+</section>
+
+<div class="demohead wrap rv" id="demo">
+  <p class="kicker">Live demo</p>
+  <h2 class="sec">Turn call notes into a quote, then see the pipeline.</h2>
+</div>
+<div class="vbar" id="vbar">
+  <div class="wrap vbarin">
+    <div class="vs" role="group" aria-label="Choose a view">
+      <button type="button" data-v="customer" aria-pressed="true"><i data-ic="doc"></i>Quote builder</button>
+      <button type="button" data-v="team" aria-pressed="false"><i data-ic="list"></i>Quotes pipeline<span class="n" id="n-new" hidden></span></button>
+    </div>
+    <p class="vhint"><span class="v1h">Pick call notes and shape the quote.</span><span class="v2h">Every quote out, its value, margin and status.</span></p>
+  </div>
+</div>
+
+<main class="wrap stage cv" id="cust">
+  <div class="qb">
+    <div class="apptop">
+      <div class="brand"><span class="bm"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><div><b>Quote builder</b><small>Sample company · Summit Landscaping</small></div></div>
+      <div class="kpis"><div class="kpi"><b id="k-total">$0</b><span>Quote total</span></div><div class="kpi hot"><b id="k-margin">0%</b><span>Margin</span></div><div class="kpi"><b id="k-time">0 sec</b><span>Time to draft</span></div></div>
+    </div>
+    <div class="qgrid">
+      <aside class="ctl" aria-label="Quote settings">
+        <div><h4>1. Pick the call notes</h4><div class="briefs" id="briefs"></div></div>
+        <div class="notes" id="notes"></div>
+        <div id="opts"></div>
+      </aside>
+      <section class="prev" aria-live="polite"><div class="doc2" id="doc"></div></section>
+      <aside class="act" aria-label="Agent activity">
+        <div class="ah"><h3>What the agent is doing<span class="pill ok">Live</span></h3><p>Each step, newest first.</p></div>
+        <div class="feed" id="feed"><div class="aempty"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Ready</b><span>Pick call notes to draft a quote.</span></div></div>
+        <div class="sendbox" id="sendbox"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<main class="wrap stage tv" id="team">
+  <div class="qb">
+    <div class="apptop">
+      <div class="brand"><span class="bm"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><div><b>Quotes pipeline</b><small>What the sales manager sees</small></div></div>
+    </div>
+    <div class="qstats"><div class="qs"><b id="s-sent">3</b><span>Quotes out</span></div><div class="qs"><b id="s-val">$0</b><span>Value out</span></div><div class="qs"><b id="s-acc">1</b><span>Accepted</span></div><div class="qs"><b id="s-mg">0%</b><span>Average margin</span></div></div>
+    <div class="tw4"><table class="qtab"><thead><tr><th>Client</th><th>Quote</th><th style="text-align:right">Value</th><th style="text-align:right">Margin</th><th>Status</th></tr></thead><tbody id="qrows"></tbody></table></div>
+  </div>
+</main>
+
+
+<section class="how wrap" id="how" aria-labelledby="h-how">
+  <div class="sechead rv"><p class="kicker">How it works</p><h2 class="sec" id="h-how">From a sales call to a sent quote.</h2></div>
+  <ol class="steps"><li class="step rv" style="--d:0.00s"><span class="num">01</span><h3>It reads the call notes</h3><p>Notes from a call, an email or a form. It picks out the scope, the budget and the dates that matter to the client.</p><div class="mini"><span class="chip">Call notes</span><span class="chip">Email</span><span class="chip">Web forms</span></div></li><li class="step rv" style="--d:0.08s"><span class="num">02</span><h3>It prices and lays it out</h3><p>Line items come from your price book, with three options and add-ons, in your branded proposal layout.</p><div class="mini"><span class="chip ok">Price book</span><span class="chip">Your template</span></div></li><li class="step rv" style="--d:0.16s"><span class="num">03</span><h3>It checks, sends and follows up</h3><p>Margin and discount rules are checked before sending. It tracks views and reminds the client if they go quiet.</p><div class="mini"><span class="chip warn">Margin guard</span><span class="chip">Follow-ups</span></div></li></ol>
+</section>
+
+<section class="feat wrap" id="features" aria-labelledby="h-feat">
+  <div class="sechead rv"><p class="kicker">What it does</p><h2 class="sec" id="h-feat">Fast quotes that protect your margin.</h2></div>
+  <div class="bento"><div class="f big rv" style="--d:0.00s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></div><h3>Quotes out the same day</h3><p>Clients often go with whoever sends a clear quote first. The agent drafts it while the call is still fresh, so your team only reviews and sends.</p><div class="fake"><div class="fb">"Built for outdoor dinners, with a dog-friendly surface and beds the kids can't trample."</div><span class="fsrc">Summary written from sample call notes</span></div></div><div class="f  rv" style="--d:0.06s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/></svg></div><h3>Margin protected</h3><p>It shows the margin as you change options and blocks quotes below your minimum.</p></div><div class="f  rv" style="--d:0.12s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></div><h3>Three options, every time</h3><p>Clients choose between options instead of yes or no, which leads to bigger, easier decisions.</p></div><div class="f  rv" style="--d:0.00s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></div><h3>Discounts need a yes</h3><p>Any discount above your limit waits for a manager before it can go out.</p></div><div class="f  rv" style="--d:0.06s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Know when they look</h3><p>See when a quote is opened and accepted, with a follow-up if it goes quiet.</p></div><div class="f wide rv" style="--d:0.12s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"/><circle cx="12" cy="12" r="8"/></svg></div><h3>Works with your tools</h3><p>Uses your price list and sends quotes the way you already do.</p><div class="mini"><span class="chip">Google Sheets price book</span><span class="chip">Your CRM</span><span class="chip">PDF or web link</span><span class="chip">E-signature</span></div></div></div>
+</section>
+
+<section class="wrap" aria-labelledby="h-cta"><div class="ctaband rv">
+  <div class="glow g3" aria-hidden="true"></div>
+  <div><p class="kicker">Work with AutoCrew Agents</p><h2 class="sec" id="h-cta">Want quotes like this for your business?</h2><p>We load your price book and proposal style, set your margin and discount rules, and connect it to the way you already send quotes.</p></div>
+  <div class="ctas"><a class="btn pri" href="https://autocrewagents.github.io/#contact">Book a free call</a><a class="btn ghost" href="https://autocrewagents.github.io/#demos">See our other builds</a></div>
+</div></section>
+
+<footer class="wrap foot2"><a class="logo" href="https://autocrewagents.github.io/"><img src="../../img/icon-256.png" alt="" width="24" height="24"><span>AutoCrew Agents</span></a><span class="fm">AI agents for real business work</span><nav aria-label="Footer"><a href="https://autocrewagents.github.io/#services">Services</a><a href="https://autocrewagents.github.io/#demos">Demos</a><a href="https://autocrewagents.github.io/#contact">Contact</a></nav></footer>
+<script src="../kit/kit.js?v=3"></script>
+<script>
+
+(()=>{
+const {$,$$,E,sleep,ic,ev,toast}=K;
+const m0=n=>'$'+Math.round(n).toLocaleString('en-US');
+const BOOK={
+ design:{n:'Garden design and plan',u:'job',p:650,c:280},
+ patio:{n:'Stone patio',u:'sq ft',p:24,c:15},patioP:{n:'Porcelain patio',u:'sq ft',p:34,c:21},
+ plant:{n:'Planting beds',u:'bed',p:420,c:230},turf:{n:'New lawn, laid turf',u:'sq ft',p:3.2,c:1.9},
+ maint:{n:'Monthly maintenance visit',u:'visit',p:240,c:140},hedge:{n:'Hedge and tree care',u:'visit',p:180,c:95},
+ light:{n:'Garden lighting',u:'job',p:1450,c:820},irr:{n:'Drip irrigation',u:'job',p:1100,c:610},care:{n:'12 month care plan',u:'year',p:1680,c:950}};
+const BR={
+ rivera:{l:'Rivera family',s:'Backyard patio for summer evenings',k:'Q-2041',notes:'<b>From the call:</b> about 320 sq ft patio, wants somewhere to eat outside, two kids, a dog. Budget "around 12 to 15 thousand". Would love it ready by May.',
+  tiers:{Essential:[['design',1],['patio',320]],Recommended:[['design',1],['patio',320],['plant',2]],Premium:[['design',1],['patioP',320],['plant',3]]},start:'March 3',weeks:4,why:'Built for outdoor dinners, with a dog-friendly surface and beds the kids can\'t trample.'},
+ harbor:{l:'Harborview Dental',s:'Courtyard upkeep for a clinic',k:'Q-2042',notes:'<b>From the call:</b> small front courtyard and hedges, patients see it every day. Current gardener left. Wants it tidy all year with no fuss.',
+  tiers:{Essential:[['maint',12]],Recommended:[['maint',12],['hedge',4]],Premium:[['maint',24],['hedge',4],['plant',1]]},start:'January 6',weeks:52,why:'A tidy entrance all year, on a fixed monthly schedule.'},
+ oak:{l:'Oakridge Homes, plot 14',s:'Front garden for a new build',k:'Q-2043',notes:'<b>From the call:</b> new build, bare soil at the front, about 600 sq ft. Needs to look finished for the handover photos on April 10.',
+  tiers:{Essential:[['turf',600]],Recommended:[['turf',600],['plant',2]],Premium:[['design',1],['turf',600],['plant',3]]},start:'March 24',weeks:2,why:'Ready before the April 10 handover photos.'}};
+const ADD=[['light','Garden lighting'],['irr','Drip irrigation'],['care','12 month care plan']];
+const S={b:null,tier:'Recommended',add:{},disc:0,ok15:false,sent:{},gen:0,
+ rows:[{c:'Maple Court Apartments',q:'Q-2037',v:18400,mg:41,st:['ok','Accepted']},{c:'Greenleaf Cafe',q:'Q-2039',v:5200,mg:44,st:['blue','Viewed twice']},{c:'Dr. Imani Osei',q:'Q-2040',v:9800,mg:39,st:['','Sent']}]};
+function lines(){const b=BR[S.b];const L=b.tiers[S.tier].map(([k,q])=>({k,q,n:BOOK[k].n,u:BOOK[k].u,amt:BOOK[k].p*q,cost:BOOK[k].c*q}));ADD.forEach(([k])=>{if(S.add[k])L.push({k,q:1,n:BOOK[k].n,u:BOOK[k].u,amt:BOOK[k].p,cost:BOOK[k].c,addon:1})});return L}
+function calc(){const L=lines();const sub=L.reduce((a,l)=>a+l.amt,0),cost=L.reduce((a,l)=>a+l.cost,0);const d=sub*S.disc/100;const tot=sub-d;return {L,sub,d,tot,mg:Math.round((tot-cost)/tot*100)}}
+function renderBriefs(){$('#briefs').innerHTML=Object.entries(BR).map(([k,b])=>`<button class="br2" type="button" data-k="${k}" aria-pressed="${S.b===k}"><b>${E(b.l)}</b><small>${E(b.s)}</small></button>`).join('');$$('.br2').forEach(x=>x.onclick=()=>pick(x.dataset.k))}
+function renderOpts(){if(!S.b){$('#opts').innerHTML='';return}const c=calc();
+ $('#opts').innerHTML=`<h4>2. Choose the option to lead with</h4><div class="seg" role="group" aria-label="Option">${['Essential','Recommended','Premium'].map(t=>`<button type="button" data-t="${t}" aria-pressed="${S.tier===t}">${t}</button>`).join('')}</div>
+ <h4 style="margin-top:14px">3. Add-ons</h4><div class="addons">${ADD.map(([k,n])=>`<label class="ad"><input type="checkbox" data-k="${k}" ${S.add[k]?'checked':''}><span>${n}</span><b>+${m0(BOOK[k].p)}</b></label>`).join('')}</div>
+ <h4 style="margin-top:14px">4. Discount</h4><div class="disc"><div class="r"><span>Discount</span><b id="dv">${S.disc}%</b></div><input type="range" min="0" max="15" step="1" value="${S.disc}" id="dr" aria-label="Discount percent"><div class="guard${S.disc>10?' on':''}${S.ok15?' ok':''}" id="guard">${S.ok15?ic('check')+'Manager approved up to 15%':ic('warn')+'Over 10% needs a manager\'s OK <button type="button" id="askmgr">Ask the manager</button>'}</div></div>`;
+ $$('.seg button').forEach(x=>x.onclick=()=>{S.tier=x.dataset.t;ev('think','spark','Switched to the '+S.tier+' option','Prices from the price book');update()});
+ $$('.ad input').forEach(x=>x.onchange=()=>{S.add[x.dataset.k]=x.checked;ev(x.checked?'tool':'wr',x.checked?'plus':'x',(x.checked?'Added ':'Removed ')+BOOK[x.dataset.k].n,m0(BOOK[x.dataset.k].p));update()});
+ $('#dr').oninput=e=>{S.disc=+e.target.value;$('#dv').textContent=S.disc+'%';const g=$('#guard');g.classList.toggle('on',S.disc>10);renderDoc();renderSend();kpis()};
+ $('#dr').onchange=()=>{if(S.disc>10&&!S.ok15)ev('warn','shield','Discount over the 10% limit','The quote can\'t be sent until a manager approves');else ev('tool','pen','Set the discount to '+S.disc+'%','Margin now '+calc().mg+'%')};
+ const am=$('#askmgr');if(am)am.onclick=async()=>{am.disabled=true;am.textContent='Asking…';ev('tool','send','Asked the sales manager','Discount of '+S.disc+'% on '+BR[S.b].k);await sleep(1500);S.ok15=true;ev('guard','check','Manager approved the discount','Up to 15% on this quote');renderOpts();renderSend()}}
+function renderDoc(flash){const d=$('#doc');if(!S.b){d.innerHTML=`<div class="gen">${ic('doc')}<b>Your proposal appears here</b><span>Pick call notes on the left and the agent drafts the quote.</span></div>`;return}
+ const b=BR[S.b],c=calc();
+ d.innerHTML=`<div class="cover"><div class="lg"><i>${ic('spark')}</i>Summit Landscaping</div><div class="qn">Quote ${b.k}<br>Valid for 30 days</div><h3>${E(b.s)}</h3><p>Prepared for ${E(b.l)}</p></div>
+ <div class="dsec"><h5>What you told us</h5><p>${E(b.why)}</p></div>
+ <div class="dsec"><h5>${S.tier} option</h5><table class="ptab">${c.L.map(l=>`<tr class="${l.addon?'addon':''}"><td>${E(l.n)}${l.u!=='job'&&l.u!=='year'?`<small>${l.q.toLocaleString('en-US')} ${l.u==='sq ft'||l.q===1?l.u:l.u+'s'} × ${BOOK[l.k].p%1?'$'+BOOK[l.k].p.toFixed(2):m0(BOOK[l.k].p)}</small>`:''}</td><td class="n">${m0(l.amt)}</td></tr>`).join('')}</table>
+ <div class="tot2${flash?' chg':''}"><div><span>Subtotal</span><span>${m0(c.sub)}</span></div>${S.disc?`<div><span>Discount ${S.disc}%</span><span>−${m0(c.d)}</span></div>`:''}<div class="big"><span>Total</span><span>${m0(c.tot)}</span></div></div></div>
+ <div class="dsec"><h5>Timeline</h5><div class="tline"><div><b>Start</b>${b.start}</div><div><b>Length</b>${b.weeks>=52?'12 months':b.weeks+' weeks'}</div><div><b>Payment</b>${b.weeks>=52?'Monthly':'30% to book, rest on finish'}</div></div></div>
+ <div class="dsec"><div class="sig"><span style="color:#6b7280;font-size:12px">Sample quote. Nothing is sent or signed.</span><span class="acc">Accept this quote</span></div></div>`}
+function renderSend(){const sb=$('#sendbox');if(!S.b){sb.innerHTML='';return}const c=calc(),b=BR[S.b],st=S.sent[S.b];
+ const block=S.disc>10&&!S.ok15;
+ sb.innerHTML=`<div class="mg"><span>Margin</span><b class="${c.mg<30?'lo':''}">${c.mg}%</b></div>${c.mg<30?'<div class="st2" style="color:var(--bad)">Below your 30% minimum</div>':''}
+ ${st?`<div class="st2">${ic('check')} ${E(st)}</div>`:`<button class="btn blue sm" type="button" id="send" ${block||c.mg<30?'disabled':''}>${ic('send')}Send to ${E(b.l.split(',')[0])}</button><div class="st2">${block?'Waiting for the manager\'s OK on the discount':'Goes out as a link they can accept online'}</div>`}`;
+ const s=$('#send');if(s)s.onclick=()=>send()}
+async function send(){const b=BR[S.b],c=calc(),k=S.b;S.sent[k]='Sent just now. Sample only, nothing is really sent.';
+ ev('wr','send','Sent '+b.k+' to '+b.l,m0(c.tot)+' · '+S.tier+' option');ev('tool','cal','Set a follow-up for 3 days','If the quote isn\'t opened');
+ const row={c:b.l,q:b.k,v:c.tot,mg:c.mg,st:['','Sent'],newr:1};S.rows.unshift(row);renderSend();renderTeam();toast('Quote sent. Sample only.');badge();
+ await sleep(3500);row.st=['blue','Viewed'];ev('tool','eye',b.l+' opened the quote','Read the pricing twice');renderTeam();
+ if(k==='rivera'){await sleep(3500);row.st=['ok','Accepted'];ev('guard','check',b.l+' accepted '+b.k,'Deposit request and start date sent to the team');S.sent[k]='Accepted by the client. Sample only.';if(S.b===k)renderSend();renderTeam();toast(b.l+' accepted the quote');badge()}}
+async function pick(k){S.b=k;S.tier='Recommended';S.add={};S.disc=0;S.ok15=false;renderBriefs();const b=BR[k];
+ $('#notes').innerHTML=b.notes;$('#opts').innerHTML='';$('#sendbox').innerHTML='';$('#doc').innerHTML=`<div class="gen"><span class="typing"><i></i><i></i><i></i></span><b>Drafting the quote</b><span>Reading the notes and pricing the work.</span></div>`;
+ K.resetFeed('');const t0=performance.now();
+ ev('tool','doc','Read the call notes',b.s);await sleep(500);
+ ev('think','spark','Worked out the scope',b.tiers.Recommended.map(([k,q])=>BOOK[k].n).join(', '));await sleep(500);
+ ev('tool','db','Priced it from your price book','Current prices and supplier costs');await sleep(450);
+ ev('think','list','Built three options','Essential, Recommended and Premium');await sleep(400);
+ ev('guard','shield','Checked the margin','Every option is above your 30% minimum');
+ S.gen=Math.max(1,Math.round((performance.now()-t0)/1000));renderOpts();renderDoc(true);renderSend();kpis()}
+function update(){renderOpts();renderDoc(true);renderSend();kpis()}
+function kpis(){if(!S.b)return;const c=calc();$('#k-total').textContent=m0(c.tot);$('#k-margin').textContent=c.mg+'%';$('#k-time').textContent=S.gen+' sec'}
+let seen=0;function badge(){if(document.body.dataset.view==='customer'){seen++;const x=$('#n-new');x.hidden=false;x.textContent=seen}}
+function renderTeam(){$('#qrows').innerHTML=S.rows.map(r=>`<tr class="${r.newr?'new':''}"><td><b>${E(r.c)}</b></td><td>${E(r.q)}</td><td class="n">${m0(r.v)}</td><td class="n">${r.mg}%</td><td><span class="pill ${r.st[0]}">${E(r.st[1])}</span></td></tr>`).join('');
+ const out=S.rows.filter(r=>r.st[1]!=='Accepted');$('#s-sent').textContent=out.length;$('#s-val').textContent=m0(out.reduce((a,r)=>a+r.v,0));$('#s-acc').textContent=S.rows.filter(r=>r.st[1]==='Accepted').length;$('#s-mg').textContent=Math.round(S.rows.reduce((a,r)=>a+r.mg,0)/S.rows.length)+'%'}
+K.initViews(v=>{if(v==='team'){$('#n-new').hidden=true;seen=0}});
+renderBriefs();renderDoc();renderTeam();pick('rivera');
+})();
+
+</script>
+</body>
+</html>
