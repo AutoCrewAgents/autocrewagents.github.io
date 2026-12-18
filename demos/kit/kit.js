@@ -49,6 +49,8 @@ K.initViews=cb=>K.$$('.vs button').forEach(b=>b.addEventListener('click',()=>{
   /* keep the switch in the same place on screen after the view changes */
   if(vb){const after=vb.getBoundingClientRect().top;if(Math.abs(after-before)>1)scrollBy({top:after-before,behavior:'instant'})}
 }));
+/* named icons placed by the page builder */
+K.$$('[data-ic]').forEach(e=>{e.outerHTML=K.ic(e.dataset.ic)});
 /* nav edge and reveal on scroll */
 document.addEventListener('DOMContentLoaded',()=>{
   const nav=K.$('#nav');if(nav){const onS=()=>nav.classList.toggle('sc',scrollY>8);addEventListener('scroll',onS,{passive:true});onS()}
