@@ -109,74 +109,71 @@
     }, { threshold: 0.4 });
     so.observe(statsEl);
   }
-  // Client reviews (word for word from Upwork and Freelancer.com)
+  // Client reviews: a sliding carousel, word for word from Upwork, Freelancer.com and Fiverr
   const reviews = S.reviews || [];
-  const PF = { upwork: ["pf-up", "Upwork"], freelancer: ["pf-fl", "Freelancer.com"] };
+  const PF = { upwork: ["pf-up", "Upwork"], freelancer: ["pf-fl", "Freelancer.com"], fiverr: ["pf-fv", "Fiverr"] };
   const person = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.5c1.3-3.3 4-5 7.2-5s5.9 1.7 7.2 5"/></svg>';
-  const card = (r) => {
+  const card = (r, i) => {
     const [pc, pn] = PF[r.source] || PF.upwork;
     const named = !!r.name;
-    const who = named ? esc(raw(r.name)) : `${pn} client`;
+    const who = named ? esc(raw(r.name)) : `Verified ${pn} client`;
     const cc = String(r.cc || "").toLowerCase().replace(/[^a-z]/g, "");
     const flag = cc ? `<img class="flag" src="https://flagcdn.com/w40/${cc}.png" width="20" height="15" alt="" loading="lazy">` : "";
-    const where = r.country ? `<span>${flag}${esc(raw(r.country))}</span>` : "";
-    const av = named ? `<span class="av av-${(who.charCodeAt(0) || 0) % 4}">${esc(raw(r.name).charAt(0).toUpperCase())}</span>` : `<span class="av av-anon">${person}</span>`;
-    return `<figure class="review" data-src="${esc(r.source || "upwork")}">
+    const where = r.country ? `<span>${flag}${esc(raw(r.country))}</span>` : `<span>Client on ${pn}</span>`;
+    const av = named ? `<span class="av av-${i % 4}">${esc(raw(r.name).charAt(0).toUpperCase())}</span>` : `<span class="av av-anon">${person}</span>`;
+    return `<figure class="review slide" role="group" aria-roledescription="slide" aria-label="Review ${i + 1} of ${reviews.length}">
         <div class="r-top"><span class="stars sm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="r-score">${esc(raw(r.score))}</span><span class="pf ${pc}">${pn}</span></div>
-        <blockquote>${esc(raw(r.text)).replace(/\n/g, "<br>")}</blockquote>
+        <blockquote>${esc(raw(r.text)).replace(/\n/g, " ")}</blockquote>
         <figcaption class="r-who">${av}<span class="r-meta"><b>${who}</b>${where}</span></figcaption>
       </figure>`;
   };
-  // Featured review, shown large beside the rating summary
-  const feat = reviews.find((r) => r.featured);
-  const sumRow = (x) => {
-    const [pc, pn] = PF[x.source] || PF.upwork;
-    return `<li><span class="pf ${pc}">${pn}</span><span class="rs-score"><b>${esc(x.score)}</b><span class="stars sm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span><span class="rs-note">${esc(x.note)}</span></li>`;
-  };
-  if (feat) {
-    const [fpc, fpn] = PF[feat.source] || PF.upwork;
-    const fcc = String(feat.cc || "").toLowerCase().replace(/[^a-z]/g, "");
-    set("r-spot", `<figure class="spot-quote">
-        <span class="spot-mark" aria-hidden="true">“</span>
-        <blockquote>${esc(raw(feat.text)).replace(/\n/g, " ")}</blockquote>
-        <figcaption class="r-who">${feat.name ? `<span class="av av-0">${esc(raw(feat.name).charAt(0).toUpperCase())}</span>` : `<span class="av av-anon">${person}</span>`}<span class="r-meta"><b>${feat.name ? esc(raw(feat.name)) : `${fpn} client`}</b>${feat.country ? `<span>${fcc ? `<img class="flag" src="https://flagcdn.com/w40/${fcc}.png" width="20" height="15" alt="" loading="lazy">` : ""}${esc(raw(feat.country))}</span>` : ""}</span><span class="pf ${fpc}">${fpn}</span></figcaption>
-      </figure>
-      <aside class="spot-sum"><p class="spot-label">Client ratings</p><ul>${(S.reviewSummary || []).map(sumRow).join("")}</ul></aside>`);
-  } else document.getElementById("r-spot")?.remove();
-  const gridReviews = reviews.filter((r) => !r.featured);
-  const count = (f) => reviews.filter((r) => f === "all" || r.source === f).length;
-  ["all", "upwork", "freelancer"].forEach((f) => set(`n-${f}`, String(count(f))));
-  const rgrid = document.getElementById("reviews-grid");
+  const track = document.getElementById("r-track");
   const rsec = document.getElementById("reviews");
-  let rfilter = "all", rcols = 0;
-  // Fixed columns, filled left to right, so cards never jump when the list opens
-  const layoutReviews = (force) => {
-    if (!rgrid || !reviews.length) return;
-    const w = window.innerWidth;
-    const n = w > 1000 ? 3 : w > 640 ? 2 : 1;
-    if (n === rcols && !force) return;
-    rcols = n;
-    const list = gridReviews.filter((r) => rfilter === "all" || r.source === rfilter).map(card);
-    const cols = Array.from({ length: n }, () => []);
-    list.forEach((c, i) => cols[i % n].push(c));
-    rgrid.innerHTML = cols.map((c) => `<div class="r-col">${c.join("")}</div>`).join("");
-  };
-  layoutReviews(true);
-  window.addEventListener("resize", () => layoutReviews(false));
-  if (rsec && !reviews.length) rsec.classList.add("no-reviews");
-  document.querySelectorAll(".r-tab").forEach((b) =>
-    b.addEventListener("click", () => {
-      rfilter = b.dataset.f;
-      document.querySelectorAll(".r-tab").forEach((x) => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); });
-      layoutReviews(true);
-    }));
-  const rt = document.getElementById("reviews-toggle");
-  rt?.addEventListener("click", () => {
-    const open = rsec.classList.toggle("open");
-    rt.textContent = open ? "Show fewer reviews" : "Show all reviews";
-    if (!open) rsec.scrollIntoView({ block: "start" });
-  });
-
+  if (!reviews.length) rsec?.classList.add("no-reviews");
+  if (track && reviews.length) {
+    track.innerHTML = reviews.map(card).join("");
+    const dotsEl = document.getElementById("r-dots");
+    const slides = [...track.children];
+    const perView = () => Math.max(1, Math.round(track.clientWidth / slides[0].getBoundingClientRect().width));
+    const pages = () => Math.max(1, slides.length - perView() + 1);
+    let idx = 0;
+    const drawDots = () => {
+      dotsEl.innerHTML = Array.from({ length: pages() }, (_, i) => `<button type="button" class="r-dot${i === idx ? " on" : ""}" aria-label="Show review ${i + 1}"></button>`).join("");
+      dotsEl.querySelectorAll(".r-dot").forEach((d, i) => d.addEventListener("click", () => { go(i); restart(); }));
+    };
+    const go = (i) => {
+      const n = pages();
+      idx = (i + n) % n;
+      track.scrollTo({ left: slides[idx].offsetLeft - track.offsetLeft, behavior: "smooth" });
+      dotsEl.querySelectorAll(".r-dot").forEach((d, k) => d.classList.toggle("on", k === idx));
+    };
+    // Keep the dots in step when someone swipes
+    let st;
+    track.addEventListener("scroll", () => {
+      clearTimeout(st);
+      st = setTimeout(() => {
+        const x = track.scrollLeft;
+        let best = 0, bd = Infinity;
+        slides.forEach((s, k) => { const dd = Math.abs(s.offsetLeft - track.offsetLeft - x); if (dd < bd) { bd = dd; best = k; } });
+        idx = Math.min(best, pages() - 1);
+        dotsEl.querySelectorAll(".r-dot").forEach((d, k) => d.classList.toggle("on", k === idx));
+      }, 120);
+    }, { passive: true });
+    document.getElementById("r-prev")?.addEventListener("click", () => { go(idx - 1); restart(); });
+    document.getElementById("r-next")?.addEventListener("click", () => { go(idx + 1); restart(); });
+    // Slides move on their own every few seconds, and pause while a visitor hovers or reads
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer = null, paused = false;
+    const restart = () => { clearInterval(timer); if (!still) timer = setInterval(() => { if (!paused && !document.hidden) go(idx + 1); }, 5000); };
+    const wrapEl = document.getElementById("r-carousel");
+    ["mouseenter", "focusin", "touchstart"].forEach((ev) => wrapEl?.addEventListener(ev, () => (paused = true), { passive: true }));
+    ["mouseleave", "focusout"].forEach((ev) => wrapEl?.addEventListener(ev, () => (paused = false)));
+    wrapEl?.addEventListener("touchend", () => setTimeout(() => (paused = false), 4000), { passive: true });
+    let lastPages = pages();
+    window.addEventListener("resize", () => { if (pages() !== lastPages) { lastPages = pages(); idx = Math.min(idx, lastPages - 1); drawDots(); } });
+    drawDots();
+    restart();
+  }
   // Placeholder links do nothing when clicked
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a.ph-link");
