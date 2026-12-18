@@ -87,13 +87,26 @@
     .join(""));
   // Client reviews (word for word from Upwork)
   const reviews = S.reviews || [];
-  set("reviews-grid", reviews
-    .map((r) => `<figure class="review">
+  const cards = reviews.map((r) => `<figure class="review">
         <div class="r-top"><span class="stars sm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="r-score">${esc(raw(r.score))}</span></div>
         <blockquote>${esc(raw(r.text)).replace(/\n/g, "<br>")}</blockquote>
         <figcaption><span class="r-src">Upwork review · ${esc(raw(r.year))}</span><span class="r-proj">${esc(raw(r.project))}</span></figcaption>
-      </figure>`)
-    .join(""));
+      </figure>`);
+  // Fixed columns, filled left to right, so cards never jump when the list opens
+  const rgrid = document.getElementById("reviews-grid");
+  let rcols = 0;
+  const layoutReviews = () => {
+    if (!rgrid || !cards.length) return;
+    const w = window.innerWidth;
+    const n = w > 1000 ? 3 : w > 640 ? 2 : 1;
+    if (n === rcols) return;
+    rcols = n;
+    const cols = Array.from({ length: n }, () => []);
+    cards.forEach((c, i) => cols[i % n].push(c));
+    rgrid.innerHTML = cols.map((c) => `<div class="r-col">${c.join("")}</div>`).join("");
+  };
+  layoutReviews();
+  window.addEventListener("resize", layoutReviews);
   const rsec = document.getElementById("reviews");
   if (rsec && !reviews.length) rsec.classList.add("no-reviews");
   const rt = document.getElementById("reviews-toggle");
