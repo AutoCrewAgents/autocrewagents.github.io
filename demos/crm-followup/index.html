@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM lead follow-up agent demo | AutoCrew Agents</title>
+<meta name="description" content="An interactive CRM follow-up agent demo by AutoCrew Agents. It finds leads that have gone quiet, drafts a personal follow-up from the CRM history, and books meetings when they reply.">
+<link rel="icon" href="../../img/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css?v=2">
+<style>
+
+
+:root{--brand:#4338ca;--brandd:#3730a3;--brandbg:#eef0ff;--brandring:rgba(67,56,202,.14)}
+.btn.blue{background:var(--brand)}
+.crm{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2);overflow:hidden}
+.cgrid{display:grid;grid-template-columns:300px minmax(0,1fr) 320px;min-height:640px}
+@media(max-width:1180px){.cgrid{grid-template-columns:260px minmax(0,1fr)}.cgrid .act{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.cgrid .feed{max-height:340px}}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}.queue{border-right:0!important;border-bottom:1px solid var(--line)}.qlist{display:flex!important;overflow-x:auto;gap:8px;padding:12px!important;scroll-snap-type:x mandatory}.qi{min-width:230px;scroll-snap-align:start}}
+.queue{border-right:1px solid var(--line);background:var(--alt);display:flex;flex-direction:column;min-width:0}
+.qh{padding:16px 16px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qh b{font-size:14.5px}
+.qh small{color:var(--muted);font-size:12.5px}
+.qlist{display:grid;gap:8px;padding:0 12px 14px;align-content:start}
+.qi{all:unset;box-sizing:border-box;display:grid;gap:4px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.qi:hover{border-color:var(--line2)}
+.qi:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.qi[aria-current=true]{border-color:var(--brand);box-shadow:0 0 0 4px var(--brandring)}
+.qi .r1{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.qi b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qi small{font-size:12.5px;color:var(--muted)}
+.age{font-size:11.5px;font-weight:650;padding:2px 8px;border-radius:999px;background:#fff4e5;color:#9a5b00;white-space:nowrap}
+.age.cold{background:#fdeceb;color:#b42318}
+.age.ok{background:#e8f6ee;color:#127a3e}
+.qi .val{font-variant-numeric:tabular-nums;font-weight:600;font-size:12.5px;color:#2c3038}
+.sweep{margin:auto 12px 14px;display:grid}
+.detail{padding:20px 22px;min-width:0;display:grid;gap:16px;align-content:start}
+.dhd{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.dav{width:46px;height:46px;border-radius:14px;background:var(--brandbg);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:16px;flex:none}
+.dhd h3{font-size:19px;letter-spacing:-.015em}
+.dhd p{font-size:13.5px;color:var(--muted)}
+.dhd .pills{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+.box h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.tl{display:grid;gap:10px;position:relative}
+.tl li{list-style:none;display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;font-size:13.5px}
+.tl li i{width:10px;height:10px;border-radius:50%;background:var(--line2);margin-top:5px;justify-self:center}
+.tl li.hot i{background:var(--brand)}
+.tl li small{display:block;color:var(--muted);font-size:12px}
+.score{display:flex;align-items:center;gap:14px}
+.gauge{--p:60;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),#e8eaf2 0);display:grid;place-items:center;flex:none;transition:--p .6s}
+.gauge span{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.sig{display:grid;gap:6px;font-size:13px}
+.sig div{display:flex;gap:8px;align-items:flex-start}
+.sig .ic{width:15px;height:15px;color:var(--brand);margin-top:2px;flex:none}
+.draft{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dtop{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--alt);flex-wrap:wrap}
+.dtop b{font-size:13.5px}
+.tones{display:inline-flex;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+.tones button{border:0;background:transparent;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.tones button[aria-pressed=true]{background:#0f1115;color:#fff}
+.dmeta{font-size:13px;color:var(--muted);padding:10px 14px 0;display:grid;gap:2px}
+.dmeta b{color:var(--ink);font-weight:600}
+.dbody{width:100%;border:0;resize:vertical;min-height:190px;padding:10px 14px 14px;font:inherit;font-size:14.5px;line-height:1.6;color:#22262d;background:#fff}
+.dbody:focus{outline:none;background:#fcfcff}
+.dfoot{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line);align-items:center}
+.dfoot .when{font-size:12.5px;color:var(--muted);margin-left:auto;display:flex;gap:6px;align-items:center}
+.dfoot .when .ic{width:14px;height:14px}
+.sent{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:#f2fbf6;border:1px solid #c9ead6;font-size:14px;animation:swap .35s var(--ease)}
+.sent .ic{color:var(--ok);flex:none;margin-top:1px}
+.reply{border:1px solid #c7cbf5;background:#f7f8ff;border-radius:16px;padding:14px 16px;display:grid;gap:8px;animation:swap .4s var(--ease)}
+.reply .rh{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.reply .rh b{color:var(--ink)}
+.reply p{font-size:14.5px}
+/* pipeline */
+.board{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;padding:18px;overflow-x:auto;background:var(--alt)}
+.colm{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px;align-content:start;min-height:320px}
+.colm h4{display:flex;justify-content:space-between;font-size:13px;font-weight:650;padding:2px 2px 6px}
+.colm h4 span{color:var(--muted);font-weight:550;font-variant-numeric:tabular-nums}
+.deal{border:1px solid var(--line);border-radius:12px;padding:10px 11px;display:grid;gap:4px;background:#fff;animation:swap .35s var(--ease)}
+.deal b{font-size:13.5px}
+.deal small{font-size:12px;color:var(--muted)}
+.deal .r{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.deal .v{font-weight:600;font-size:12.5px;font-variant-numeric:tabular-nums}
+.deal.flash{border-color:var(--brand);box-shadow:0 0 0 4px var(--brandring)}
+.deal .ai{font-size:11px;font-weight:650;color:var(--brand);background:var(--brandbg);border-radius:999px;padding:1px 7px}
+.pfoot{display:flex;gap:16px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.pfoot b{color:var(--ink)}
+
+</style>
+</head>
+<body data-view="customer">
+<header class="nav" id="nav">
+  <div class="wrap navin">
+    <a class="logo" href="https://autocrewagents.github.io/"><img src="../../img/icon-256.png" alt="" width="24" height="24"><span>AutoCrew Agents</span></a>
+    <nav class="links" aria-label="Page sections"><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#features">What it does</a></nav>
+    <a class="btn pri sm" href="https://autocrewagents.github.io/#contact">Book a free call</a>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="h-hero">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap heroin">
+    <p class="eyebrow in" style="--d:0s"><span class="pulse"></span>Live product demo · CRM lead follow-up</p>
+    <h1 id="h-hero" class="in" style="--d:.06s">No lead goes <em>quiet</em> because nobody followed up.</h1>
+    <p class="lede in" style="--d:.12s">We build follow-up agents that watch your CRM, spot leads that have gone quiet, write a personal email from everything you know about them and book the meeting when they reply. You approve every email. Try it below with a sample renovation company.</p>
+    <div class="ctas in" style="--d:.18s"><a class="btn pri" href="#demo">Try the live demo<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="btn ghost" href="https://autocrewagents.github.io/#contact">Talk to us about your business</a></div>
+    <ul class="caps in" style="--d:.24s" aria-label="What this agent does"><li><b>Finds quiet leads</b><span>before they go cold</span></li><li><b>Personal drafts</b><span>from the real CRM history</span></li><li><b>You approve</b><span>nothing goes out on its own</span></li><li><b>Books meetings</b><span>when the lead replies</span></li></ul>
+  </div>
+</section>
+
+<div class="demohead wrap rv" id="demo">
+  <p class="kicker">Live demo</p>
+  <h2 class="sec">Review the follow-ups, then watch the pipeline move.</h2>
+</div>
+<div class="vbar" id="vbar">
+  <div class="wrap vbarin">
+    <div class="vs" role="group" aria-label="Choose a view">
+      <button type="button" data-v="customer" aria-pressed="true"><i data-ic="inbox"></i>Follow-up desk</button>
+      <button type="button" data-v="team" aria-pressed="false"><i data-ic="list"></i>Pipeline view<span class="n" id="n-new" hidden></span></button>
+    </div>
+    <p class="vhint"><span class="v1h">Pick a lead, review the drafted email and approve it.</span><span class="v2h">What the sales manager sees as deals move.</span></p>
+  </div>
+</div>
+
+<main class="wrap stage cv" id="cust">
+  <div class="crm">
+    <div class="apptop">
+      <div class="brand"><span class="bm"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 5h14l1 8v6H4v-6z"/></svg></span><div><b>Follow-up desk</b><small>Sample CRM · Lakeshore Renovations</small></div></div>
+      <div class="kpis"><div class="kpi"><b id="k-due">0</b><span>Follow-ups due</span></div><div class="kpi hot"><b id="k-sent">0</b><span>Approved today</span></div><div class="kpi"><b id="k-rep">0</b><span>Replies</span></div><div class="kpi"><b id="k-pipe">$0</b><span>Pipeline at risk</span></div></div>
+    </div>
+    <div class="cgrid">
+      <aside class="queue" aria-label="Leads that need a follow-up">
+        <div class="qh"><div><b>Needs a follow-up</b><br><small>Sorted by how cold they're getting</small></div></div>
+        <div class="qlist" id="qlist"></div>
+        <div class="sweep"><button class="btn line sm" type="button" id="sweep"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Draft all follow-ups</button></div>
+      </aside>
+      <section class="detail" id="detail" aria-live="polite"></section>
+      <aside class="act" aria-label="Agent activity">
+        <div class="ah"><h3>What the agent is doing<span class="pill ok">Live</span></h3><p>Each check and action, newest first.</p></div>
+        <div class="feed" id="feed"><div class="aempty"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Ready</b><span>Pick a lead. CRM reads, drafts and updates show up here.</span></div></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<main class="wrap stage tv" id="team">
+  <div class="crm">
+    <div class="apptop">
+      <div class="brand"><span class="bm"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><div><b>Pipeline</b><small>Sample CRM · what the sales manager sees</small></div></div>
+      <div class="kpis"><div class="kpi"><b id="p-open">$0</b><span>Open pipeline</span></div><div class="kpi hot"><b id="p-meet">0</b><span>Meetings booked</span></div><div class="kpi"><b id="p-stale">0</b><span>Leads gone quiet</span></div></div>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="pfoot"><span>Rule: <b>no lead waits more than 3 days</b> for a follow-up</span><span>Every email is approved by a person before it goes</span></div>
+  </div>
+</main>
+
+
+<section class="how wrap" id="how" aria-labelledby="h-how">
+  <div class="sechead rv"><p class="kicker">How it works</p><h2 class="sec" id="h-how">From a quiet lead to a booked meeting.</h2></div>
+  <ol class="steps"><li class="step rv" style="--d:0.00s"><span class="num">01</span><h3>It watches your CRM</h3><p>Every morning it checks for leads with no reply or no next step, and ranks them by deal size and how likely they are to buy.</p><div class="mini"><span class="chip">HubSpot</span><span class="chip">Pipedrive</span><span class="chip">Salesforce</span></div></li><li class="step rv" style="--d:0.08s"><span class="num">02</span><h3>It drafts the follow-up</h3><p>It reads the calls, emails and page visits for each lead and writes a short email that picks up where you left off.</p><div class="mini"><span class="chip">Your tone</span><span class="chip ok">Best send time</span></div></li><li class="step rv" style="--d:0.16s"><span class="num">03</span><h3>You approve, it handles the rest</h3><p>You approve or edit. It sends at the right time, logs it in the CRM, and books the meeting when they reply.</p><div class="mini"><span class="chip warn">Approval first</span><span class="chip">Auto logging</span></div></li></ol>
+</section>
+
+<section class="feat wrap" id="features" aria-labelledby="h-feat">
+  <div class="sechead rv"><p class="kicker">What it does</p><h2 class="sec" id="h-feat">Every lead followed up, in your voice.</h2></div>
+  <div class="bento"><div class="f big rv" style="--d:0.00s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 5h14l1 8v6H4v-6z"/></svg></div><h3>Follow-ups that sound like you</h3><p>Each draft uses what the lead actually said and did, like a question from the first call or a proposal they opened again. No generic "just checking in".</p><div class="fake"><div class="fb">"I saw you had another look at the proposal this week, so I wanted to check if any questions came up."</div><span class="fsrc">Draft for a lead who reopened a proposal</span></div></div><div class="f  rv" style="--d:0.06s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Right time, every time</h3><p>Sends when each person usually reads email, and sets a reminder if there is no reply.</p></div><div class="f  rv" style="--d:0.12s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/></svg></div><h3>You stay in control</h3><p>Every email waits for your approval. You can edit any word before it goes.</p></div><div class="f  rv" style="--d:0.00s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Books the meeting</h3><p>When a lead replies with a time, it books the meeting and moves the deal forward.</p></div><div class="f  rv" style="--d:0.06s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3>A clean CRM</h3><p>Every touch is logged with the right stage and next step, so your reports stay accurate.</p></div><div class="f wide rv" style="--d:0.12s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"/><circle cx="12" cy="12" r="8"/></svg></div><h3>Works with the CRM you use</h3><p>Connects to your CRM, email and calendar.</p><div class="mini"><span class="chip">HubSpot</span><span class="chip">Pipedrive</span><span class="chip">Salesforce</span><span class="chip">Gmail and Outlook</span></div></div></div>
+</section>
+
+<section class="wrap" aria-labelledby="h-cta"><div class="ctaband rv">
+  <div class="glow g3" aria-hidden="true"></div>
+  <div><p class="kicker">Work with AutoCrew Agents</p><h2 class="sec" id="h-cta">Want follow-ups like this for your sales team?</h2><p>We connect it to your CRM and inbox, teach it how you write, and set the rules for when it reaches out. You approve every message.</p></div>
+  <div class="ctas"><a class="btn pri" href="https://autocrewagents.github.io/#contact">Book a free call</a><a class="btn ghost" href="https://autocrewagents.github.io/#demos">See our other builds</a></div>
+</div></section>
+
+<footer class="wrap foot2"><a class="logo" href="https://autocrewagents.github.io/"><img src="../../img/icon-256.png" alt="" width="24" height="24"><span>AutoCrew Agents</span></a><span class="fm">AI agents for real business work</span><nav aria-label="Footer"><a href="https://autocrewagents.github.io/#services">Services</a><a href="https://autocrewagents.github.io/#demos">Demos</a><a href="https://autocrewagents.github.io/#contact">Contact</a></nav></footer>
+<script src="../kit/kit.js?v=2"></script>
+<script>
+
+(()=>{
+const {$,$$,E,sleep,ic,ev,toast}=K;
+const L=[
+ {id:1,topic:'kitchen and break room refit',nice:'I saw you had another look at the proposal this week, so I wanted to check if any questions came up.',co:'Harbor & Pine Interiors',who:'Elena Brooks',role:'Office manager',email:'elena@harborpine.example',val:18400,stage:'Proposal sent',days:6,src:'Website form',score:82,
+  hist:[['Proposal sent: kitchen and break room refit',6,1],['Opened the proposal 4 times',2,1],['Asked about a start date in March on the first call',12,0],['Filled in the website form',14,0]],
+  sig:['Opened the proposal 4 times, last 2 days ago','Asked about a March start on the first call','Budget fits the quoted range'],
+  hook:'the kitchen and break room refit',ask:'a 15 minute call this week to lock in a March start'},
+ {id:2,topic:'changing room upgrade',nice:"You mentioned you wanted to talk it over with your partner, and I'm glad to answer anything that came up.",co:'Lumen Fitness Studio',who:'Marcus Hale',role:'Owner',email:'marcus@lumenfit.example',val:32500,stage:'Site visit done',days:9,src:'Referral',score:64,
+  hist:[['Site visit for the changing rooms',9,0],['Said he needs to check with his partner',9,1],['Referred by an existing client',16,0]],
+  sig:['Said he would check with his partner, 9 days ago','Referral leads close more often','No email opened since the visit'],
+  hook:'the changing room upgrade we walked through',ask:'a short call with you and your partner to answer any questions'},
+ {id:3,topic:'front counter',nice:'I noticed you had a look at our gallery, and one idea came to mind: we can do the install over a weekend.',co:'Orchard Lane Bakery',who:'Sofia Marin',role:'Co-owner',email:'sofia@orchardlane.example',val:9800,stage:'Quote requested',days:4,src:'Google search',score:71,
+  hist:[['Sent a quote for the front counter',4,1],['Clicked the gallery link twice',1,1],['Called in asking for a quote',5,0]],
+  sig:['Clicked the gallery link yesterday','Quote is still open','Asked about weekend work on the call'],
+  hook:'the new front counter',ask:'a quick chat about a weekend install so the bakery stays open'},
+ {id:4,topic:'office refit',co:'Cobalt Freight Offices',who:'Daniel Osei',role:'Facilities lead',email:'daniel@cobaltfreight.example',val:46000,stage:'Proposal sent',days:13,src:'Trade show',score:38,
+  hist:[['Proposal sent: two floor office refit',13,0],['No reply to the first follow-up',8,0],['Met at the spring trade show',30,0]],
+  sig:['No opens in 13 days','One follow-up already sent','Large deal, worth one more try'],
+  hook:'the office refit proposal',ask:'whether the project is still on for this year, or if we should check back later'},
+ {id:5,topic:'classroom refresh',nice:'I hope the price guide was useful.',co:'Brightpath Tutoring',who:'Amira Haddad',role:'Director',email:'amira@brightpath.example',val:7200,stage:'New lead',days:3,src:'Website chat',score:76,
+  hist:[['Chatted on the website about two classrooms',3,1],['Downloaded the price guide',3,1]],
+  sig:['Downloaded the price guide','Wants work done before the next term','Fast replies in the chat'],
+  hook:'the two classroom refresh',ask:'a site visit next week so we can quote before the new term'}
+];
+const PIPE0=[
+ {co:'Westgate Dental',val:21000,stage:'Meeting booked'},{co:'Fernhill Cafe',val:6400,stage:'Won'},{co:'Atlas Coworking',val:38500,stage:'Contacted'},{co:'Maple Street Vet',val:12900,stage:'Contacted'}];
+const STAGES=['New lead','Contacted','Follow-up due','Meeting booked','Won'];
+const S={snz:{},cur:null,tone:'friendly',sent:{},replied:{},drafts:{},meet:1,edited:{}};
+const money=n=>'$'+n.toLocaleString('en-US');
+const first=n=>n.split(' ')[0];
+function ageCls(d){return d>=10?'cold':d>=5?'':'ok'}
+function draft(l,t){
+ const f=first(l.who);
+ if(l.score<45){return {sub:'Still on your list?',body:t==='short'?`Hi ${f},\n\nIs ${l.hook} still on the cards this year? If the timing has changed, just say so and I'll check back in a few months.\n\nThanks,\nJordan`:t==='direct'?`Hi ${f},\n\nI haven't heard back on ${l.hook}, so I want to check where things stand. Is the project still on for this year, or should I close the file for now and check back later?\n\nEither answer helps me plan our crew schedule.\n\nThanks,\nJordan`:`Hi ${f},\n\nI hope the spring rush is treating you well. I wanted to check in on ${l.hook}. I know these projects often move around, so no pressure at all.\n\nCould you let me know ${l.ask}? If now isn't the right time, I'm glad to check back in a few months.\n\nThanks,\nJordan`}}
+ const sub={friendly:'Quick question about your '+l.topic,direct:'Next step on your '+l.topic,short:'Your '+l.topic}[t];
+ const body={
+  friendly:`Hi ${f},\n\nThanks again for your time on ${l.hook}. ${l.nice}\n\nCould we set up ${l.ask}? I have a couple of openings on Tuesday and Thursday.\n\nThanks,\nJordan`,
+  direct:`Hi ${f},\n\nFollowing up on ${l.hook}. Our crews are booking up for the coming weeks, so I'd like to hold a spot for you.\n\nCan we set up ${l.ask}? Tuesday or Thursday works on my side.\n\nThanks,\nJordan`,
+  short:`Hi ${f},\n\nAny thoughts on ${l.hook}? Happy to set up ${l.ask}.\n\nThanks,\nJordan`}[t];
+ return {sub,body}}
+function D(l){if(S.edited[l.id])return S.edited[l.id];return draft(l,S.tone)}
+function renderQ(){
+ const due=L.filter(l=>!S.sent[l.id]&&!S.snz[l.id]);
+ $('#qlist').innerHTML=L.map(l=>`<button class="qi" type="button" data-id="${l.id}" aria-current="${S.cur===l.id}"><span class="r1"><b>${E(l.co)}</b>${S.replied[l.id]?'<span class="age ok">Replied</span>':S.sent[l.id]?'<span class="age ok">Scheduled</span>':S.snz[l.id]?'<span class="age">Snoozed</span>':`<span class="age ${ageCls(l.days)}">${l.days} days</span>`}</span><small>${E(l.who)} · ${E(l.stage)}</small><span class="val">${money(l.val)}</span></button>`).join('');
+ $$('.qi').forEach(b=>b.onclick=()=>open(+b.dataset.id));
+ $('#k-due').textContent=due.length;$('#k-sent').textContent=Object.keys(S.sent).length;$('#k-rep').textContent=Object.keys(S.replied).length;
+ $('#k-pipe').textContent=money(due.filter(l=>l.days>=5).reduce((a,l)=>a+l.val,0));
+}
+async function open(id,auto){
+ S.cur=id;const l=L.find(x=>x.id===id);renderQ();
+ const det=$('#detail');
+ det.innerHTML=`<div class="dhd"><span class="dav">${l.who.split(' ').map(w=>w[0]).join('')}</span><div><h3>${E(l.co)}</h3><p>${E(l.who)}, ${E(l.role)} · ${E(l.src)} · ${money(l.val)}</p></div><div class="pills"><span class="pill blue">${E(l.stage)}</span><span class="pill ${l.days>=10?'bad':l.days>=5?'warn':'ok'}">Last touch ${l.days} days ago</span></div></div>
+ <div class="cols"><div class="box"><h4>History from the CRM</h4><ul class="tl">${l.hist.map(h=>`<li class="${h[2]?'hot':''}"><i></i><div>${E(h[0])}<small>${h[1]} days ago</small></div></li>`).join('')}</ul></div>
+ <div class="box"><h4>How likely to buy</h4><div class="score"><div class="gauge" style="--p:${l.score}"><span>${l.score}</span></div><div class="sig">${l.sig.map(s=>`<div>${ic('check')}<span>${E(s)}</span></div>`).join('')}</div></div></div></div>
+ <div id="dslot"></div>`;
+ if(!auto){ev('tool','db','Read '+l.co+' from the CRM',l.hist.length+' activities · '+l.stage);await sleep(350);ev('think','spark','Scored the lead '+l.score+' out of 100',l.sig[0])}
+ renderDraft(l);
+}
+function renderDraft(l){
+ const slot=$('#dslot');if(!slot)return;
+ if(S.snz[l.id]&&!S.sent[l.id]){slot.innerHTML=`<div class="sent">${ic('clock')}<div><b>Snoozed for 3 days</b><br><span style="color:var(--muted);font-size:13.5px">It comes back to the top of the queue on Monday with a fresh draft.</span> <button class="reset" type="button" id="unsnz">Undo</button></div></div>`;$('#unsnz').onclick=()=>{delete S.snz[l.id];renderQ();renderDraft(l)};return}
+ if(S.sent[l.id]){slot.innerHTML=`<div class="sent">${ic('check')}<div><b>Follow-up scheduled for ${E(S.sent[l.id])}</b><br><span style="color:var(--muted);font-size:13.5px">Logged in the CRM with a reminder in 3 days if there's no reply. Sample only, nothing is really sent.</span></div></div>`+(S.replied[l.id]?replyHtml(l):'');return}
+ const d=D(l);
+ slot.innerHTML=`<div class="draft"><div class="dtop">${ic('mail')}<b>Drafted follow-up</b><div class="tones" role="group" aria-label="Tone">${['friendly','direct','short'].map(t=>`<button type="button" data-t="${t}" aria-pressed="${S.tone===t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div></div>
+ <div class="dmeta"><span>To <b>${E(l.who)}</b> &lt;${E(l.email)}&gt;</span><span>Subject <b id="dsub">${E(d.sub)}</b></span></div>
+ <textarea class="dbody" id="dbody" aria-label="Email text">${E(d.body)}</textarea>
+ <div class="dfoot"><button class="btn blue sm" type="button" id="approve">${ic('send')}Approve and schedule</button><button class="btn line sm" type="button" id="snooze">${ic('clock')}Snooze 3 days</button><span class="when">${ic('clock')}Goes out tomorrow at 9:10 AM, when ${E(first(l.who))} usually opens email</span></div></div>`;
+ $$('.tones button').forEach(b=>b.onclick=()=>{S.tone=b.dataset.t;delete S.edited[l.id];ev('think','pen','Rewrote the draft in a '+S.tone+' tone','Same facts, different voice');renderDraft(l)});
+ $('#dbody').oninput=e=>{S.edited[l.id]={sub:$('#dsub').textContent,body:e.target.value}};
+ $('#approve').onclick=()=>approve(l);
+ $('#snooze').onclick=()=>{S.snz[l.id]=1;ev('wr','clock','Snoozed '+l.co,'Back in the queue in 3 days');toast('Snoozed for 3 days');renderQ();renderDraft(l)};
+}
+function replyHtml(l){return `<div class="reply"><div class="rh">${ic('inbox')}<b>${E(l.who)}</b> replied · just now</div><p>${E(S.replied[l.id])}</p><div class="rh">${ic('cal')}<span>The agent booked the meeting and moved the deal to Meeting booked.</span></div></div>`}
+async function approve(l,quiet){
+ S.sent[l.id]='tomorrow at 9:10 AM';
+ ev('wr','send','Scheduled the email to '+l.who,'Tomorrow 9:10 AM · sample, nothing is really sent');await sleep(200);
+ ev('tool','db','Logged the follow-up in the CRM','Task added: check for a reply in 3 days');
+ if(!quiet){renderQ();renderDraft(l);toast('Scheduled for tomorrow at 9:10 AM')}
+ renderBoard();
+ if(l.id===1||l.id===5){setTimeout(()=>simReply(l),quiet?3200:2600)}
+ 
+}
+async function simReply(l){
+ const msg=l.id===1?'Thanks Jordan, yes we still want the March start. Thursday at 2 works for a call.':'Hi Jordan, a site visit next week would be great. Tuesday morning is best for us.';
+ S.replied[l.id]=msg;S.meet++;l.stage='Meeting booked';
+ ev('tool','inbox','Reply from '+l.who,'"'+msg.slice(0,48)+'…"');await sleep(300);
+ ev('wr','cal','Booked the meeting',l.id===1?'Thursday 2:00 PM · invite sent to both':'Tuesday 10:00 AM site visit');
+ ev('guard','check','Moved '+l.co+' to Meeting booked','Pipeline updated');
+ renderQ();renderBoard();if(S.cur===l.id)renderDraft(l);
+ toast(first(l.who)+' replied and a meeting is booked');
+ const b=$('#n-new');if(document.body.dataset.view==='customer'){b.hidden=false;b.textContent=(+b.textContent||0)+1}
+}
+$('#sweep').onclick=async()=>{
+ const todo=L.filter(l=>!S.sent[l.id]&&!S.snz[l.id]);if(!todo.length){toast('Every lead already has a follow-up');return}
+ $('#sweep').disabled=true;ev('think','bolt','Started a follow-up sweep',todo.length+' leads with no reply');
+ for(const l of todo){await open(l.id,true);ev('tool','db','Read '+l.co,l.hist.length+' activities');await sleep(450);ev('think','pen','Drafted a follow-up for '+l.who,'Score '+l.score+' · '+(l.score<45?'polite check-in':'clear next step'));await sleep(450)}
+ $('#sweep').disabled=false;$('#sweep').innerHTML=ic('check')+'Drafts ready for review';
+ ev('guard','shield','Held all drafts for your approval','Nothing goes out without a person');toast(todo.length+' drafts ready. Approve each one.');open(todo[0].id,true)};
+function renderBoard(){
+ const deals=PIPE0.map(d=>({...d})).concat(L.map(l=>({co:l.co,val:l.val,stage:l.stage==='Meeting booked'?'Meeting booked':S.sent[l.id]?'Contacted':l.days>=3?'Follow-up due':'New lead',ai:!!S.sent[l.id]||l.stage==='Meeting booked',days:l.days})));
+ $('#board').innerHTML=STAGES.map(st=>{const ds=deals.filter(d=>d.stage===st);return `<div class="colm"><h4>${st}<span>${ds.length} · ${money(ds.reduce((a,d)=>a+d.val,0))}</span></h4>${ds.map(d=>`<div class="deal${d.ai&&st!=='Contacted'?' flash':''}"><b>${E(d.co)}</b><div class="r"><span class="v">${money(d.val)}</span>${d.ai?'<span class="ai">AI follow-up</span>':d.days?`<small>${d.days} days quiet</small>`:''}</div></div>`).join('')||'<small style="color:var(--muted);padding:4px">Nothing here yet</small>'}</div>`}).join('');
+ $('#p-open').textContent=money(deals.filter(d=>d.stage!=='Won').reduce((a,d)=>a+d.val,0));
+ $('#p-meet').textContent=deals.filter(d=>d.stage==='Meeting booked').length;
+ $('#p-stale').textContent=deals.filter(d=>d.stage==='Follow-up due').length;
+}
+K.initViews(v=>{if(v==='team'){const b=$('#n-new');b.hidden=true;b.textContent=''}});
+renderQ();renderBoard();open(1,true);
+ev('think','search','Checked the CRM for quiet leads','5 leads with no touch in 3 or more days');
+})();
+
+</script>
+</body>
+</html>
