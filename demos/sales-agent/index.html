@@ -537,7 +537,7 @@ const IND={
 const REG={midwest:['OH','IL','IN','MI','WI','MO','IA','MN'],'west coast':['CA','OR','WA'],northeast:['NY','MA','PA'],southwest:['TX','AZ'],southeast:['GA','FL'],south:['TX','GA','FL'],east:['NY','MA','PA','GA','FL','OH'],west:['CA','OR','WA','CO','AZ']};
 const CITY={austin:'TX',houston:'TX',dallas:'TX','san antonio':'TX','fort worth':'TX',chicago:'IL',columbus:'OH',toledo:'OH',milwaukee:'WI',indianapolis:'IN','st. louis':'MO','st louis':'MO',denver:'CO',boston:'MA',atlanta:'GA',portland:'OR',brooklyn:'NY','new york city':'NY',nyc:'NY',phoenix:'AZ',pittsburgh:'PA',minneapolis:'MN',tampa:'FL',oakland:'CA','san francisco':'CA','bay area':'CA','los angeles':'CA',seattle:'WA','des moines':'IA','grand rapids':'MI',peoria:'IL'};
 const BRIDGE={
- job:'When teams add billing staff, it\'s often because chasing payments is eating into the week.',
+ job:'When a team is growing like that, chasing payments often starts eating into the week.',
  exp:'More locations usually means more invoices and more payments to chase.',
  post:'That\'s exactly the problem we work on.',
  tech:'That usually means a lot of manual follow-up whenever someone pays late.',
@@ -618,6 +618,7 @@ document.getElementById('stepper').addEventListener('click',e=>{const b=e.target
 /* ---------- render ---------- */
 const P=()=>$('#pane');
 function centerStep(){const w=document.getElementById('stepper'),a=w&&w.querySelector('[aria-selected="true"]');if(a&&w.scrollWidth>w.clientWidth)w.scrollLeft=a.offsetLeft-(w.clientWidth-a.offsetWidth)/2}
+function lct(s){return s.split(' ').map(w=>/^[A-Z]{2,}$/.test(w)?w:w.toLowerCase()).join(' ')}
 function render(){stepper();setTimeout(centerStep,0);kpis();({1:r1,2:r2,3:r3,4:r4})[S.step]()}
 const PRE=['Dental clinics in Texas with 5 to 30 staff','Logistics companies in the Midwest, 50 to 200 staff','Marketing agencies hiring account managers'];
 function r1(){P().innerHTML=`<div class="ph2"><div><h3>Who should the agent look for?</h3><p>Describe your ideal customer in plain words. The agent searches a sample company directory, checks each company and drafts emails for you to review.</p></div></div>
@@ -664,7 +665,7 @@ function r2(){const L=S.leads;
   <td class="c3 sz">${l.staff} staff<small>${E(l.city)}, ${l.st}</small></td>
   <td class="c4"><span class="sig"><i class="${sc}">${sl}</i>${E(cap(s.hook.replace(/^you /,l.fn+' ')))}</span></td>
   <td class="c5"><div class="fit"><span class="bar"><span style="width:${l.fit}%"></span></span><b>${l.fit}</b></div></td></tr>
-  ${S.open===l.id?`<tr class="detail"><td colspan="6"><div class="dgrid"><div class="dbox"><h4>What the agent found</h4><ul class="srcs">${l.sig.map(x=>`<li>${E(cap(x.hook.replace(/^you /,l.fn+' ')))}<small>${E(x.src)} · ${fd(x.date)}</small></li>`).join('')}<li>Uses ${E(l.tool)} for billing today<small>Company website · ${fd(ago(rnd(20,60)))}</small></li><li>${E(l.cn)} is ${E(l.ct.toLowerCase())}<small>Team page · ${E(l.dom)}</small></li></ul></div><div class="dbox"><h4>Fit score ${l.fit}</h4><ul class="why">${l.why.map(w=>`<li><span>${E(w[0])}</span><b>+${w[1]}</b></li>`).join('')}</ul></div></div></td></tr>`:''}`}).join('')}
+  ${S.open===l.id?`<tr class="detail"><td colspan="6"><div class="dgrid"><div class="dbox"><h4>What the agent found</h4><ul class="srcs">${l.sig.map(x=>`<li>${E(cap(x.hook.replace(/^you /,l.fn+' ')))}<small>${E(x.src)} · ${fd(x.date)}</small></li>`).join('')}<li>Uses ${E(l.tool)} for billing today<small>Company website · ${fd(ago(rnd(20,60)))}</small></li><li>${E(l.cn)} is ${E(lct(l.ct))}<small>Team page · ${E(l.dom)}</small></li></ul></div><div class="dbox"><h4>Fit score ${l.fit}</h4><ul class="why">${l.why.map(w=>`<li><span>${E(w[0])}</span><b>+${w[1]}</b></li>`).join('')}</ul></div></div></td></tr>`:''}`}).join('')}
  </tbody></table>
  ${S.skipped.length?`<details class="skipped"><summary>${S.skipped.length} skipped by your rules</summary><ul>${S.skipped.map(([l,why])=>`<li>${E(l.co)}: ${E(why)}</li>`).join('')}</ul></details>`:''}
  <div class="barfoot"><small>${n} of ${L.length} selected</small><button class="btn blue" id="wr" ${n?'':'disabled'}>${ic('pen')}Write ${n} email${n===1?'':'s'}</button></div>`;
@@ -696,7 +697,7 @@ function editor(){const l=byId(S.cur),d=S.drafts[S.cur];const s=l.sig[0];
  $('#ed').innerHTML=`<div class="editor"><div class="ehead"><div class="erow"><span>To</span><div style="font-size:14px">${E(l.cn)} <span style="color:var(--muted)">&lt;${E(l.email)}&gt;</span></div></div><div class="erow"><span>Subject</span><input type="text" id="esub" value="${E(d.subj)}" aria-label="Subject"></div></div>
   <textarea id="ebody" aria-label="Email to ${E(l.cn)}">${E(d.body)}</textarea>
   <div class="etools"><div class="seg" role="group" aria-label="Tone">${['friendly','direct','formal'].map(t=>`<button type="button" data-t="${t}" aria-pressed="${!d.short&&d.tone===t}">${cap(t)}</button>`).join('')}</div><button type="button" class="tbtn" id="shorter" aria-pressed="${d.short}">${ic('short')}${d.short?'Longer':'Shorter'}</button>${d.edited?'<span class="pill blue" style="margin-left:auto">Edited by you</span>':''}</div></div>
-  <div class="side3"><div class="card"><p class="lab">What it used</p><ul class="pers"><li>${E(cap(s.hook.replace(/^you /,l.fn+' ')))}<small>${E(s.src)} · ${fd(s.date)}</small></li>${d.short||d.tone==='direct'?'':`<li>Uses ${E(l.tool)} for billing<small>Company website</small></li>`}<li>${E(l.cn)}, ${E(l.ct.toLowerCase())}<small>Team page · ${E(l.dom)}</small></li></ul></div>
+  <div class="side3"><div class="card"><p class="lab">What it used</p><ul class="pers"><li>${E(cap(s.hook.replace(/^you /,l.fn+' ')))}<small>${E(s.src)} · ${fd(s.date)}</small></li>${d.short||d.tone==='direct'?'':`<li>Uses ${E(l.tool)} for billing<small>Company website</small></li>`}<li>${E(l.cn)}, ${E(lct(l.ct))}<small>Team page · ${E(l.dom)}</small></li></ul></div>
   <div class="card"><p class="lab">Checks</p><ul class="checks" id="chk"></ul></div></div>
   <p class="lab" style="margin-top:18px">Follow-ups if there's no reply</p><div class="seq">${FU(l).map(([n,t])=>`<div class="seqi"><b>Day ${n}</b><p>${E(t)}</p></div>`).join('')}</div>
   <div class="eact">${d.status==='approved'?`<span class="done-line">${ic('check')}Approved</span><button class="btn line sm" id="undo">Undo</button>`:`<button class="btn line sm" id="skip">${d.status==='skipped'?'Restore':'Skip this lead'}</button>${d.status==='skipped'?'':`<button class="btn okb sm" id="appr"></button>`}`}</div>`;
