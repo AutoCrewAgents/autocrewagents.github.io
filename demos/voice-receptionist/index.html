@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI voice receptionist demo | AutoCrew Agents</title>
+<meta name="description" content="An interactive AI voice receptionist demo by AutoCrew Agents. It answers calls for a sample dental clinic, books appointments, handles urgent calls and sends the front desk a summary.">
+<link rel="icon" href="../../img/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css?v=1">
+<style>
+
+
+:root{--brand:#0f766e;--brandd:#0b5e57;--brandbg:#e8f5f3;--brandring:rgba(15,118,110,.14)}
+.btn.blue{background:var(--brand)}
+.vapp{display:grid;grid-template-columns:minmax(0,1fr) 340px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2);overflow:hidden}
+@media(max-width:1080px){.vapp{grid-template-columns:minmax(0,1fr)}.vapp .act{border-left:0;border-top:1px solid var(--line)}.vapp .feed{max-height:360px}}
+.call{display:flex;flex-direction:column;min-height:640px}
+.ctop{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cav{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#14b8a6,#0f766e);display:grid;place-items:center;color:#fff;flex:none}
+.cav .ic{width:22px;height:22px}
+.ctop b{display:block;font-family:Outfit,Geist,sans-serif;font-size:17px;letter-spacing:-.01em}
+.ctop small{display:block;font-size:12.5px;color:var(--muted)}
+.cstat{margin-left:auto;display:flex;align-items:center;gap:10px}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;color:var(--muted)}
+.wave{display:flex;align-items:center;gap:3px;height:22px}
+.wave i{width:3px;border-radius:2px;background:var(--brand);height:4px;transition:height .15s}
+.call.speaking .wave i{animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.1s!important}.wave i:nth-child(3){animation-delay:.2s!important}.wave i:nth-child(4){animation-delay:.3s!important}.wave i:nth-child(5){animation-delay:.4s!important}
+@keyframes wv{0%,100%{height:4px}50%{height:20px}}
+.tx{flex:1;overflow-y:auto;padding:22px 20px;display:flex;flex-direction:column;gap:12px;max-height:540px;background:linear-gradient(180deg,#fbfcfc,#fff 120px)}
+.ln{display:flex;gap:10px;max-width:84%;animation:swap .35s var(--ease)}
+.ln .who{font-size:11.5px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.ln .bub{padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.5}
+.ln.ai .bub{background:var(--brandbg);color:#0b3b37;border-top-left-radius:4px}
+.ln.me{align-self:flex-end;flex-direction:row-reverse}
+.ln.me .who{text-align:right}
+.ln.me .bub{background:#0f1115;color:#fff;border-top-right-radius:4px}
+.ln .mic{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--soft);color:var(--muted);margin-top:20px}
+.ln.ai .mic{background:var(--brand);color:#fff}
+.ln .mic .ic{width:15px;height:15px}
+.sys{align-self:center;font-size:12.5px;color:var(--muted);background:var(--alt);border:1px solid var(--line);border-radius:999px;padding:5px 12px;display:inline-flex;gap:6px;align-items:center}
+.sys .ic{width:14px;height:14px}
+.conf{align-self:stretch;border:1px solid #cde9e4;background:#f3fbf9;border-radius:16px;padding:14px 16px;display:grid;gap:8px;animation:swap .4s var(--ease)}
+.conf h4{font-size:14.5px;display:flex;gap:8px;align-items:center;color:#0b5e57}
+.conf .kv{font-size:13.5px}
+.sms{font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:12px 12px 12px 4px;padding:10px 12px;color:#2c3038}
+.sms small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}
+.cbot{border-top:1px solid var(--line);padding:14px 16px;display:grid;gap:12px;background:#fff}
+.say{display:flex;gap:10px}
+.say input{flex:1;font-size:15px}
+.say input:focus{border-color:var(--brand)!important}
+.start{display:grid;place-items:center;text-align:center;gap:14px;flex:1;padding:40px 20px}
+.ring{width:92px;height:92px;border-radius:50%;background:var(--brandbg);display:grid;place-items:center;position:relative}
+.ring::before,.ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--brand);opacity:.0}
+.ringing .ring::before{animation:rp 1.6s infinite}.ringing .ring::after{animation:rp 1.6s .5s infinite}
+@keyframes rp{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.6);opacity:0}}
+.ring .ic{width:36px;height:36px;color:var(--brand)}
+.start h3{font-size:22px;letter-spacing:-.02em}
+.start p{color:var(--muted);max-width:44ch}
+.voicet{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.sw{position:relative;width:36px;height:20px;border-radius:999px;background:var(--line2);border:0;padding:0;transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s var(--ease)}
+.sw[aria-checked=true]{background:var(--brand)}
+.sw[aria-checked=true]::after{transform:translateX(16px)}
+.endb{background:#fdeceb;color:#b42318;border:0}
+.endb:hover{background:#fbd9d6}
+/* front desk */
+.desk{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2);overflow:hidden}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+@media(max-width:980px){.dgrid{grid-template-columns:minmax(0,1fr)}.dcol+.dcol{border-left:0!important;border-top:1px solid var(--line)}}
+.dcol{padding:20px;min-width:0}
+.dcol+.dcol{border-left:1px solid var(--line);background:var(--alt)}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.dh h3{font-size:17px;letter-spacing:-.01em}
+.calls{display:grid;gap:10px}
+.cl{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px;background:#fff;animation:swap .35s var(--ease)}
+.cl.new{border-color:#9fd8cf;box-shadow:0 0 0 4px var(--brandring)}
+.clh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.clh b{font-size:14.5px}
+.clh small{color:var(--muted);font-size:12.5px}
+.clh .pill{margin-left:auto}
+.cl p{font-size:13.5px;color:#3b4049}
+.cl .out{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
+.cl .out .ic{width:14px;height:14px}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days button{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:550}
+.days button[aria-pressed=true]{background:#0f1115;color:#fff;border-color:#0f1115}
+.sched{display:grid;gap:6px;margin-top:12px}
+.slot{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13.5px}
+.slot .t{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:550}
+.slot.free{background:transparent;border-style:dashed;color:var(--muted)}
+.slot.ai{border-color:#9fd8cf;background:#f3fbf9}
+.slot.ai .pill{background:var(--brandbg);color:var(--brand)}
+.slot.em{border-color:#f5c9a8;background:#fff7f1}
+.tasks{display:grid;gap:8px;margin-top:18px}
+.task{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.task .ic{color:var(--warn);margin-top:1px}
+
+</style>
+</head>
+<body data-view="customer">
+<header class="nav" id="nav">
+  <div class="wrap navin">
+    <a class="logo" href="https://autocrewagents.github.io/"><img src="../../img/icon-256.png" alt="" width="24" height="24"><span>AutoCrew Agents</span></a>
+    <nav class="links" aria-label="Page sections"><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#features">What it does</a></nav>
+    <a class="btn pri sm" href="https://autocrewagents.github.io/#contact">Book a free call</a>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="h-hero">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap heroin">
+    <p class="eyebrow in" style="--d:0s"><span class="pulse"></span>Live product demo · AI voice receptionist</p>
+    <h1 id="h-hero" class="in" style="--d:.06s">A receptionist that picks up <em>every</em><br class="br"> call, even at 2 AM.</h1>
+    <p class="lede in" style="--d:.12s">We build AI phone agents that answer on the first ring, book and move appointments in your calendar, text confirmations and pass a clear summary to your team. Try the one below, set up for a sample dental clinic.</p>
+    <div class="ctas in" style="--d:.18s"><a class="btn pri" href="#demo">Try the live demo<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="btn ghost" href="https://autocrewagents.github.io/#contact">Talk to us about your business</a></div>
+    <ul class="caps in" style="--d:.24s" aria-label="What this agent does"><li><b>First ring</b><span>no caller waits on hold</span></li><li><b>Books itself</b><span>straight into your calendar</span></li><li><b>Urgent first</b><span>pain and emergencies go to the front</span></li><li><b>Summaries</b><span>your team sees every call</span></li></ul>
+  </div>
+</section>
+
+<div class="demohead wrap rv" id="demo">
+  <p class="kicker">Live demo</p>
+  <h2 class="sec">Call the clinic as a patient, then see the front desk.</h2>
+</div>
+<div class="vbar" id="vbar">
+  <div class="wrap vbarin">
+    <div class="vs" role="group" aria-label="Choose a view">
+      <button type="button" data-v="customer" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24">phone</svg>Caller view</button>
+      <button type="button" data-v="team" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24">list</svg>Front desk view<span class="n" id="n-new" hidden></span></button>
+    </div>
+    <p class="vhint"><span class="v1h">You're a patient calling Brightsmile Dental. Type what you would say.</span><span class="v2h">The call log and schedule your staff see.</span></p>
+  </div>
+</div>
+
+<main class="wrap stage cv" id="cust">
+  <div class="vapp">
+    <section class="call" id="call" aria-label="Phone call with the AI receptionist">
+      <div class="ctop">
+        <span class="cav"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+        <div><b>Brightsmile Dental</b><small id="csub">AI receptionist · answers every call, day and night</small></div>
+        <div class="cstat"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="timer" id="timer">00:00</span></div>
+      </div>
+      <div class="tx" id="tx" aria-live="polite">
+        <div class="start" id="start">
+          <div class="ring"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+          <h3>Call the front desk</h3>
+          <p>You're a patient calling a sample dental clinic. Type what you would say, and the AI receptionist answers out loud if you turn the voice on.</p>
+          <button class="btn blue" id="dial" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Start the call</button>
+          <span class="voicet">Read replies aloud <button class="sw" id="voice" role="switch" aria-checked="false" aria-label="Read replies aloud" type="button"></button></span>
+        </div>
+      </div>
+      <div class="cbot" id="cbot" hidden>
+        <div class="sugg" id="sugg"></div>
+        <form class="say" id="say"><input type="text" id="inp" autocomplete="off" placeholder="Type what you'd say on the phone" aria-label="What you say"><button class="btn blue sm" type="submit">Say it</button><button class="btn sm endb" type="button" id="end">End call</button></form>
+      </div>
+    </section>
+    <aside class="act" aria-label="Agent activity">
+      <div class="ah"><h3>What the agent is doing<span class="pill ok">Live</span></h3><p>Each check and action, newest first.</p></div>
+      <div class="feed" id="feed"><div class="aempty"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Waiting for a call</b><span>Start the call. Calendar checks, bookings and texts show up here.</span></div></div>
+    </aside>
+  </div>
+</main>
+
+<main class="wrap stage tv" id="team">
+  <div class="desk">
+    <div class="apptop">
+      <div class="brand"><span class="bm" style="background:var(--brand)"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>Brightsmile Dental · Front desk</b><small>Sample clinic · what your staff sees</small></div></div>
+      <div class="kpis"><div class="kpi"><b id="k-calls">0</b><span>Calls answered</span></div><div class="kpi hot"><b id="k-book">0</b><span>Booked by AI</span></div><div class="kpi"><b id="k-after">0</b><span>After hours</span></div><div class="kpi"><b id="k-cb">0</b><span>Callbacks for you</span></div></div>
+    </div>
+    <div class="dgrid">
+      <div class="dcol"><div class="dh"><h3>Today's calls</h3><span class="pill ok">Every call answered</span></div><div class="calls" id="calls"></div></div>
+      <div class="dcol"><div class="dh"><h3>Schedule</h3><div class="days" id="days"></div></div><div class="sched" id="sched"></div>
+        <div class="tasks" id="tasks"></div></div>
+    </div>
+  </div>
+</main>
+
+
+<section class="how wrap" id="how" aria-labelledby="h-how">
+  <div class="sechead rv"><p class="kicker">How it works</p><h2 class="sec" id="h-how">From the first ring to a booked visit.</h2></div>
+  <ol class="steps"><li class="step rv" style="--d:0.00s"><span class="num">01</span><h3>It answers every call</h3><p>Day, night and weekends. It knows your hours, services, prices and insurance rules, and speaks in your clinic's tone.</p><div class="mini"><span class="chip">Hours</span><span class="chip">Services</span><span class="chip">Insurance</span></div></li><li class="step rv" style="--d:0.08s"><span class="num">02</span><h3>It books and texts</h3><p>It checks your live calendar, holds a slot while the caller decides, books it and texts a confirmation.</p><div class="mini"><span class="chip ok">Calendar sync</span><span class="chip">Text confirmations</span></div></li><li class="step rv" style="--d:0.16s"><span class="num">03</span><h3>Your team gets the summary</h3><p>Every call lands in a log with the reason, the outcome and any callback your staff should make.</p><div class="mini"><span class="chip">Call summaries</span><span class="chip warn">Callbacks</span></div></li></ol>
+</section>
+
+<section class="feat wrap" id="features" aria-labelledby="h-feat">
+  <div class="sechead rv"><p class="kicker">What it does</p><h2 class="sec" id="h-feat">Every call answered, every booking right.</h2></div>
+  <div class="bento"><div class="f big rv" style="--d:0.00s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><h3>Never miss a new patient</h3><p>Missed calls go to voicemail, and most callers who reach voicemail call the next clinic instead. The agent answers every one, books it, and texts the patient straight away.</p><div class="fake"><div class="fb">"You're all set. I've booked you for Thursday at 11:30 AM and texted you a confirmation."</div><span class="fsrc">Booked during the call</span></div></div><div class="f  rv" style="--d:0.06s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><h3>Urgent calls go first</h3><p>Pain and emergencies get the same-day slot or a fast callback, with safety advice when it matters.</p></div><div class="f  rv" style="--d:0.12s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Works with your calendar</h3><p>Books, moves and cancels in the scheduling tool you already use, and fills freed slots from your waitlist.</p></div><div class="f  rv" style="--d:0.00s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/></svg></div><h3>Stays within your rules</h3><p>It only answers from your own information and hands anything else to a person.</p></div><div class="f  rv" style="--d:0.06s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Texts that patients read</h3><p>Confirmations, reminders, intake forms and map links go out by text the moment the call ends.</p></div><div class="f wide rv" style="--d:0.12s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"/><circle cx="12" cy="12" r="8"/></svg></div><h3>Fits the tools you have</h3><p>Connects to your phone line and the booking system you already run.</p><div class="mini"><span class="chip">Your phone number</span><span class="chip">Google Calendar</span><span class="chip">Practice software</span><span class="chip">SMS</span></div></div></div>
+</section>
+
+<section class="wrap" aria-labelledby="h-cta"><div class="ctaband rv">
+  <div class="glow g3" aria-hidden="true"></div>
+  <div><p class="kicker">Work with AutoCrew Agents</p><h2 class="sec" id="h-cta">Want a receptionist like this for your business?</h2><p>We set it up on your own phone line, hours, services and calendar, test it with your team, and keep a person one tap away on every call.</p></div>
+  <div class="ctas"><a class="btn pri" href="https://autocrewagents.github.io/#contact">Book a free call</a><a class="btn ghost" href="https://autocrewagents.github.io/#demos">See our other builds</a></div>
+</div></section>
+
+<footer class="wrap foot2"><a class="logo" href="https://autocrewagents.github.io/"><img src="../../img/icon-256.png" alt="" width="24" height="24"><span>AutoCrew Agents</span></a><span class="fm">AI agents for real business work</span><nav aria-label="Footer"><a href="https://autocrewagents.github.io/#services">Services</a><a href="https://autocrewagents.github.io/#demos">Demos</a><a href="https://autocrewagents.github.io/#contact">Contact</a></nav></footer>
+<script src="../_kit/kit.js?v=1"></script>
+<script>
+
+(()=>{
+const {$,E,sleep,ic,ev,toast}=K;
+const DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const today=new Date();today.setHours(9,0,0,0);
+const biz=[];{const d=new Date(today);while(biz.length<4){d.setDate(d.getDate()+1);if(d.getDay()>0&&d.getDay()<6)biz.push(new Date(d))}}
+const dname=d=>DAY[d.getDay()],dfull=d=>DAY[d.getDay()]+', '+MON[d.getMonth()]+' '+d.getDate();
+const TIMES=['8:30 AM','9:00 AM','10:00 AM','11:30 AM','1:00 PM','2:15 PM','3:40 PM','4:30 PM'];
+/* sample schedule: fictional patients */
+const PRE=[['Maria Gomez','Cleaning'],['Tom Becker','Filling'],['Aisha Khan','Checkup'],['Leo Park','Crown fitting'],['Nina Russo','Cleaning'],['Sam Ortiz','Whitening'],['Grace Hill','Cleaning'],['Owen Price','Checkup'],['Ivy Chen','Cleaning']];
+const SCH=biz.map((d,i)=>TIMES.map((t,j)=>{const k=(i*3+j)%PRE.length;const busy=[[0,2,4,5,7],[1,3,4,6],[0,1,3,5,7],[2,4,6]][i].includes(j);return{t,who:busy?PRE[k][0]:'',what:busy?PRE[k][1]:'',ai:false,em:false}}));
+const S={on:false,sec:0,phase:'idle',bk:{},voice:false,calls:[
+ {who:'Caller ending 4471',at:'7:42 AM',dur:'1:05',intent:'Hours',sum:'Asked if the clinic is open Saturday. Told them weekdays only and offered Friday morning.',out:'No booking needed',after:true},
+ {who:'Daniel Ruiz',at:'8:05 AM',dur:'2:31',intent:'Booked',sum:'New patient cleaning. Checked insurance plan is in network and texted a confirmation.',out:'Booked '+dname(biz[1])+' 11:30 AM',after:true},
+ {who:'Priya Shah',at:'8:47 AM',dur:'1:48',intent:'Rescheduled',sum:'Moved her checkup because of a work trip. Old slot released for others.',out:'Moved to '+dname(biz[2])+' 9:00 AM'}],tasks:[],booked:1,cbk:0,day:0};
+SCH[1][3]={t:'11:30 AM',who:'Daniel Ruiz',what:'Cleaning',ai:true};
+const tx=$('#tx'),sug=$('#sugg');
+function speak(t){if(!S.voice||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.04;speechSynthesis.speak(u)}catch(e){}}
+function line(who,txt){const d=document.createElement('div');d.className='ln '+(who==='ai'?'ai':'me');d.innerHTML=`<span class="mic">${ic(who==='ai'?'spark':'user')}</span><div><div class="who">${who==='ai'?'AI receptionist':'You'}</div><div class="bub">${E(txt)}</div></div>`;tx.appendChild(d);tx.scrollTop=tx.scrollHeight}
+function sys(html){const d=document.createElement('div');d.className='sys';d.innerHTML=html;tx.appendChild(d);tx.scrollTop=tx.scrollHeight}
+function block(html){const d=document.createElement('div');d.className='conf';d.innerHTML=html;tx.appendChild(d);tx.scrollTop=tx.scrollHeight}
+async function say(txt,sugs){const c=$('#call');const t=document.createElement('div');t.className='ln ai';t.innerHTML=`<span class="mic">${ic('spark')}</span><div><div class="who">AI receptionist</div><div class="bub"><span class="typing"><i></i><i></i><i></i></span></div></div>`;tx.appendChild(t);tx.scrollTop=tx.scrollHeight;sug.innerHTML='';await sleep(650+Math.min(900,txt.length*6));t.remove();c.classList.add('speaking');line('ai',txt);speak(txt);setSug(sugs||[]);setTimeout(()=>c.classList.remove('speaking'),Math.min(4200,900+txt.length*28))}
+function setSug(a){sug.innerHTML=a.slice(0,3).map(s=>`<button type="button">${E(s)}</button>`).join('');sug.querySelectorAll('button').forEach(b=>b.onclick=()=>hear(b.textContent))}
+function free(di){return SCH[di].filter(s=>!s.who).map(s=>s.t)}
+function tick(){if(!S.on)return;S.sec++;$('#timer').textContent=String(Math.floor(S.sec/60)).padStart(2,'0')+':'+String(S.sec%60).padStart(2,'0')}
+setInterval(tick,1000);
+$('#voice').onclick=e=>{S.voice=!S.voice;e.currentTarget.setAttribute('aria-checked',S.voice);if(!S.voice&&'speechSynthesis' in window)speechSynthesis.cancel()};
+$('#dial').onclick=async()=>{const st=$('#start');st.classList.add('ringing');$('#dial').disabled=true;$('#csub').textContent='Ringing…';ev('tool','phone','Incoming call','Caller ID: (555) 014-2290 · not a known patient');await sleep(1400);st.remove();S.on=true;S.phase='open';$('#cbot').hidden=false;$('#csub').textContent='Connected · AI receptionist';sys(ic('phone')+'Call connected on the first ring');ev('think','spark','Answered on the first ring','Loaded clinic hours, services and the schedule');await say("Thanks for calling Brightsmile Dental, this is the virtual receptionist. How can I help you today?",["I'd like to book a cleaning","I have a bad toothache","What are your hours?"]);$('#inp').focus()};
+$('#say').onsubmit=e=>{e.preventDefault();const v=$('#inp').value.trim();if(!v||!S.on)return;$('#inp').value='';hear(v)};
+$('#end').onclick=()=>endCall(true);
+const has=(t,re)=>re.test(t.toLowerCase());
+function dayFrom(t){t=t.toLowerCase();for(let i=0;i<biz.length;i++)if(t.includes(dname(biz[i]).toLowerCase()))return i;if(/tomorrow/.test(t))return 0;if(/next week|any|whenever|morning|afternoon|soon|earliest|first/.test(t))return 0;return -1}
+async function hear(t){if(!S.on)return;line('me',t);sug.innerHTML='';const p=S.phase;
+ if(has(t,/\b(bye|that's all|thats all|no thanks|nothing else|that is all|hang up)\b/)&&!['bk_name','bk_phone'].includes(p)){await say("Thanks for calling Brightsmile Dental. Have a great day!");return endCall(false)}
+ if(p==='bk_day'){let i=dayFrom(t);if(i<0){return say("I didn't catch the day. Which of these works for you?",biz.slice(0,3).map(dname))}S.bk.day=i;const f=free(i);const pm=/afternoon/.test(t.toLowerCase());const pick=(pm?f.filter(x=>/PM/.test(x)):f).slice(0,3);ev('tool','cal','Checked the schedule for '+dname(biz[i]),f.length+' open slots');S.phase='bk_time';return say(`On ${dfull(biz[i])} I have ${pick.join(', ').replace(/, ([^,]*)$/,' or $1')}. Which time works best?`,pick)}
+ if(p==='bk_time'){const f=free(S.bk.day);const m=f.find(x=>t.toLowerCase().replace(/\s/g,'').includes(x.toLowerCase().replace(/\s|:00/g,'').replace('am','').replace('pm',''))||t.toUpperCase().includes(x));if(!m)return say("Sorry, which of the open times would you like?",f.slice(0,3));S.bk.time=m;S.phase='bk_name';ev('guard','check','Held '+m+' for 5 minutes','So no one else books it during the call');return say("Got it. Can I have your first and last name?",["Jordan Lee"])}
+ if(p==='bk_name'){const n=t.replace(/^(it'?s|my name is|this is|i'?m)\s+/i,'').replace(/[.!]$/,'').trim();S.bk.name=n.split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');S.phase='bk_phone';ev('tool','user','Looked up '+S.bk.name,'New patient · will send the intake form by text');return say(`Thanks, ${S.bk.name.split(' ')[0]}. What's the best mobile number to text your confirmation to?`,['(555) 014-2290'])}
+ if(p==='bk_phone'){const d=t.replace(/[^0-9]/g,'');if(d.length<7)return say("Sorry, could you give me the full number?",['(555) 014-2290']);const ph=d.length>=10?`(${d.slice(-10,-7)}) ${d.slice(-7,-4)}-${d.slice(-4)}`:t;return book(ph)}
+ if(p==='em_offer'){if(has(t,/\b(yes|yeah|sure|ok|okay|book|please|that works|sounds good)\b/)){S.bk={day:-1,time:'3:40 PM',em:true};S.phase='bk_name';ev('guard','check','Held today\'s 3:40 PM emergency slot','With Dr. Patel');return say("Okay, I'm holding 3:40 PM today with Dr. Patel. Can I have your first and last name?",['Jordan Lee'])}
+   if(has(t,/person|someone|human|staff|talk/))return callback('Tooth pain, wants to talk to staff before booking',true);return say("No problem. Would you like me to book the 3:40 PM slot, or have someone from the front desk call you back?",['Book 3:40 PM today','Have someone call me'])}
+ if(p==='rs_phone'){S.phase='rs_what';ev('tool','search','Found the appointment by phone number','Maria Gomez · '+dfull(biz[0])+' 8:30 AM cleaning');return say(`I found Maria Gomez, cleaning on ${dfull(biz[0])} at 8:30 AM. Would you like to move it or cancel it?`,['Move it','Cancel it'])}
+ if(p==='rs_what'){if(has(t,/cancel/)){SCH[0][0].who='';SCH[0][0].what='';ev('wr','x','Cancelled the 8:30 AM cleaning','Slot opened for the waitlist');ev('tool','send','Texted a cancellation note','To the number on file');S.last={intent:'Cancelled',sum:'Cancelled Maria Gomez\'s cleaning and released the slot to the waitlist.',out:'Slot released'};S.phase='open';renderDesk();return say("Done. Your appointment is cancelled and I've texted you a note. Is there anything else I can help with?",["That's all, thanks","Book a new time instead"])}
+   S.bk={name:'Maria Gomez',move:true};S.phase='bk_day';return say("Sure. Which day would you like instead?",biz.slice(0,3).map(dname))}
+ /* open questions */
+ if(has(t,/tooth ?ache|pain|hurt|swell|broke|broken|chipped|emergenc|bleed/)){S.phase='em_offer';ev('warn','warn','Marked as urgent','Pain mentioned · offered the same-day slot first');return say("I'm sorry you're in pain. If you have swelling that's spreading or trouble breathing, please call 911 right away. For tooth pain we keep same-day slots, and the next one is today at 3:40 PM with Dr. Patel. Would you like it?",['Yes, book it','Have someone call me'])}
+ if(has(t,/reschedul|move my|change my|cancel/)){S.phase='rs_phone';return say("I can help with that. What's the phone number on the appointment?",['(555) 014-7781'])}
+ if(has(t,/book|appointment|cleaning|check ?up|exam|schedule|come in|whiten/)){S.bk={};const i=dayFrom(t);S.phase='bk_day';if(i>=0&&!/next week|any|soon|earliest|first/.test(t.toLowerCase()))return hear2(t);return say("Happy to book that. Which day works best for you? I have openings this week.",biz.slice(0,3).map(dname))}
+ if(has(t,/hour|open|close|saturday|sunday|weekend/)){ev('tool','clock','Read clinic hours','From the clinic settings');return say("We're open Monday to Thursday from 8 AM to 6 PM and Friday from 8 AM to 2 PM. We're closed on weekends. Would you like to book a visit?",["Book a cleaning","Where are you located?"])}
+ if(has(t,/where|address|located|parking|direction/)){ev('tool','doc','Read the location note','From the clinic settings');return say("We're at 210 Harbor Street, Suite 4, next to the pharmacy, with free parking behind the building. I can text you a map link if you like.",["Yes, text me the map","Book a cleaning"])}
+ if(has(t,/map/)){ev('tool','send','Texted a map link','To the caller\'s number');return say("Done, I've texted you a map link. Anything else I can help with?",["Book a cleaning","That's all, thanks"])}
+ if(has(t,/insurance|ppo|plan|cover/)){ev('tool','shield','Checked the insurance list','From the clinic settings');return say("We're in network with most major PPO plans, and we check your benefits before your visit so there are no surprises. Would you like to book a cleaning?",["Book a cleaning","How much is a cleaning?"])}
+ if(has(t,/cost|price|how much|charge|fee/)){ev('tool','doc','Read the price list','New patient cleaning and exam');return say("For new patients without insurance, a cleaning with an exam and X-rays is $145. With insurance it's often fully covered. Want me to find you a time?",["Book a cleaning","That's all, thanks"])}
+ if(has(t,/person|human|someone|staff|receptionist|real/))return callback('Asked to speak with the front desk',false);
+ if(has(t,/bring|need to bring|first visit|new patient/)){return say("Please bring a photo ID and your insurance card, and arrive ten minutes early. I'll text you a short form to fill in before your visit.",["That's all, thanks","Where are you located?"])}
+ if(p==='done'&&has(t,/book|new time/)){S.phase='bk_day';return say("Sure. Which day works best?",biz.slice(0,3).map(dname))}
+ return say("I can help you book or move an appointment, and answer questions about hours, insurance and costs. For anything else, I can have someone from the front desk call you back.",["Book a cleaning","Have someone call me"])}
+async function hear2(t){S.phase='bk_day';sug.innerHTML='';const i=dayFrom(t);S.bk.day=i;const f=free(i).slice(0,3);ev('tool','cal','Checked the schedule for '+dname(biz[i]),free(i).length+' open slots');S.phase='bk_time';return say(`On ${dfull(biz[i])} I have ${f.join(', ').replace(/, ([^,]*)$/,' or $1')}. Which time works best?`,f)}
+async function callback(why,urgent){S.cbk++;S.tasks.unshift({txt:`Call back (555) 014-2290 within the hour`,why,urgent});ev('wr','user','Created a callback task for the front desk',why);S.last={intent:'Callback',sum:why+'. Callback task created for the front desk.',out:'Callback within the hour'};S.phase='done';renderDesk();badge();return say("Of course. I've asked the front desk to call you back within the hour at the number you're calling from. Is there anything else I can help with?",["That's all, thanks"])}
+async function book(ph){const b=S.bk;let label;
+ if(b.em){S.em={t:'3:40 PM',who:b.name};label='Today, 3:40 PM'}else{const s=SCH[b.day].find(x=>x.t===b.time);
+  if(b.move){SCH[0][0].who='';SCH[0][0].what=''}s.who=b.name;s.what=b.move?'Cleaning':'Cleaning';s.ai=true;label=dfull(biz[b.day])+', '+b.time}
+ S.booked++;ev('guard','cal',(b.move?'Moved':'Booked')+' '+b.name,label+(b.em?' · Dr. Patel':''));await sleep(300);ev('tool','send','Texted a confirmation','To '+ph+' · reply C to confirm');
+ S.last={intent:b.em?'Urgent':(b.move?'Rescheduled':'Booked'),sum:(b.em?'Tooth pain. Booked the same-day emergency slot with Dr. Patel.':b.move?'Moved the appointment to a new time and released the old slot.':'New patient cleaning booked during the call.')+' Confirmation texted to '+ph+'.',out:(b.move?'Moved to ':'Booked ')+label,who:b.name};
+ S.phase='done';renderDesk();badge();
+ await say(`You're all set, ${b.name.split(' ')[0]}. I've ${b.move?'moved your appointment to':'booked you for'} ${label}${b.em?' with Dr. Patel':''}, and I've just texted you a confirmation. Is there anything else I can help with?`,["What should I bring?","That's all, thanks"]);
+ block(`<h4>${ic('check')}Appointment ${b.move?'moved':'booked'}</h4><dl class="kv"><dt>Patient</dt><dd>${E(b.name)}</dd><dt>When</dt><dd>${E(label)}</dd><dt>Visit</dt><dd>${b.em?'Emergency visit with Dr. Patel':'Cleaning and exam'}</dd></dl><div class="sms"><small>Text message sent to ${E(ph)} (sample, nothing is really sent)</small>Brightsmile Dental: You're booked for ${E(label)}. Reply C to confirm or R to reschedule.</div>`)}
+async function endCall(byUser){if(!S.on)return;S.on=false;if('speechSynthesis' in window)speechSynthesis.cancel();$('#cbot').hidden=true;const m=Math.floor(S.sec/60),s=String(S.sec%60).padStart(2,'0');sys(ic('phone')+`Call ended · ${m}:${s}`);
+ const L=S.last||{intent:'Question',sum:'Caller asked a general question. No booking needed.',out:'Answered'};S.calls.push({who:L.who||'Caller ending 2290',at:'Just now',dur:m+':'+s,intent:L.intent,sum:L.sum,out:L.out,fresh:true});ev('wr','doc','Wrote the call summary','Sent to the front desk');renderDesk();badge();
+ block(`<h4>${ic('doc')}Summary sent to the front desk</h4><p style="font-size:13.5px;color:#3b4049">${E(L.sum)}</p><div><button class="btn blue sm" type="button" id="seeDesk">See the front desk view${ic('arrow')}</button> <button class="reset" type="button" id="again">${ic('reset')}Call again</button></div>`);
+ $('#seeDesk').onclick=()=>$('.vs button[data-v=team]').click();$('#again').onclick=()=>restart()}
+function restart(){S.sec=0;S.phase='idle';S.bk={};S.last=null;$('#timer').textContent='00:00';tx.innerHTML=`<div class="start" id="start"><div class="ring">${ic('phone')}</div><h3>Call the front desk</h3><p>You're a patient calling a sample dental clinic. Type what you would say.</p><button class="btn blue" id="dial" type="button">${ic('phone')}Start the call</button></div>`;$('#dial').onclick=async()=>{$('#start').classList.add('ringing');$('#dial').disabled=true;ev('tool','phone','Incoming call','Caller ID: (555) 014-2290');await sleep(1200);$('#start').remove();S.on=true;S.phase='open';$('#cbot').hidden=false;sys(ic('phone')+'Call connected on the first ring');await say("Thanks for calling Brightsmile Dental, this is the virtual receptionist. How can I help you today?",["I'd like to book a cleaning","I have a bad toothache","What are your hours?"])}}
+let seen=0;function badge(){const n=S.calls.filter(c=>c.fresh).length;const b=$('#n-new');if(document.body.dataset.view==='customer'&&n>seen){b.hidden=false;b.textContent=n-seen}else b.hidden=true}
+const IP={Booked:'ok',Rescheduled:'blue',Hours:'',Urgent:'warn',Callback:'warn',Cancelled:'',Question:''};
+function renderDesk(){
+ $('#k-calls').textContent=S.calls.length;$('#k-book').textContent=S.booked;$('#k-after').textContent=S.calls.filter(c=>c.after).length;$('#k-cb').textContent=S.cbk;
+ $('#calls').innerHTML=S.calls.slice().reverse().map(c=>`<article class="cl${c.fresh?' new':''}"><div class="clh"><b>${E(c.who)}</b><small>${E(c.at)} · ${E(c.dur)}${c.after?' · before opening':''}</small><span class="pill ${IP[c.intent]||''}">${E(c.intent)}</span></div><p>${E(c.sum)}</p><span class="out">${ic('check')}${E(c.out)}</span></article>`).join('');
+ $('#days').innerHTML=['Today'].concat(biz.slice(0,3).map(dname)).map((n,i)=>`<button type="button" aria-pressed="${i===S.day}" data-d="${i}">${n}</button>`).join('');
+ $('#days').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.day=+b.dataset.d;renderDesk()});
+ let rows;if(S.day===0){rows=[{t:'1:00 PM',who:'Hannah Wells',what:'Checkup'},{t:'2:15 PM',who:'',what:''},{t:'3:40 PM',who:S.em?S.em.who:'',what:S.em?'Emergency · Dr. Patel':'Same-day slot',em:!!S.em,ai:!!S.em},{t:'4:30 PM',who:'Chris Doyle',what:'Cleaning'}]}else rows=SCH[S.day-1];
+ $('#sched').innerHTML=rows.map(s=>`<div class="slot${s.who?'':' free'}${s.ai?' ai':''}${s.em?' em':''}"><span class="t">${s.t}</span><span>${s.who?`<b>${E(s.who)}</b> · ${E(s.what)}`:E(s.what||'Open')}</span>${s.ai?'<span class="pill">Booked by AI</span>':''}</div>`).join('');
+ $('#tasks').innerHTML=S.tasks.length?`<p class="lab">Callbacks for you</p>`+S.tasks.map(t=>`<div class="task">${ic('phone')}<div><b>${E(t.txt)}</b><br><small style="color:var(--muted)">${E(t.why)}</small></div></div>`).join(''):'';
+}
+K.initViews(v=>{if(v==='team'){S.calls.forEach(c=>c.fresh=c.fresh);seen=S.calls.filter(c=>c.fresh).length;badge()}else badge()});
+renderDesk();
+})();
+
+</script>
+</body>
+</html>
