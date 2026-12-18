@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp chatbot demo | AutoCrew Agents</title>
+<meta name="description" content="An interactive chat assistant demo by AutoCrew Agents for WhatsApp Business. It takes pickup orders, books tables, answers questions and hands chats to a person, with orders going straight to the team.">
+<link rel="icon" href="../../img/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css?v=2">
+<style>
+
+
+:root{--brand:#7c3aed;--brandd:#6d28d9;--brandbg:#f3edff;--brandring:rgba(124,58,237,.14)}
+.btn.blue{background:var(--brand)}
+.cwrap{display:grid;grid-template-columns:minmax(0,1fr) 400px minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:1180px){.cwrap{grid-template-columns:400px minmax(0,1fr)}.cwrap .side.l{display:none}}
+@media(max-width:820px){.cwrap{grid-template-columns:minmax(0,1fr)}}
+.side{display:grid;gap:12px}
+.side .card2{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.side h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.side ul{display:grid;gap:8px;padding:0}
+.side li{list-style:none;display:flex;gap:9px;font-size:13.5px;align-items:flex-start}
+.side li .ic{width:16px;height:16px;color:var(--brand);flex:none;margin-top:2px}
+.side .act{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--alt)}
+.side .feed{max-height:430px}
+.phone{width:100%;max-width:400px;margin:0 auto;background:#0f1115;border-radius:44px;padding:10px;box-shadow:0 30px 60px -20px rgba(20,16,40,.35),0 0 0 1px rgba(0,0,0,.06)}
+.screen{background:#faf8ff;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;height:720px;position:relative}
+@media(max-width:560px){.phone{border-radius:34px;padding:7px}.screen{border-radius:28px;height:640px}}
+.sbar{display:flex;justify-content:space-between;padding:12px 26px 4px;font-size:12.5px;font-weight:600;color:#1b1530}
+.chead{display:flex;align-items:center;gap:11px;padding:8px 14px 12px;border-bottom:1px solid #ece6fb;background:#fff}
+.chead .av2{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ea580c);display:grid;place-items:center;color:#fff;font-weight:700;font-family:Outfit,Geist,sans-serif;font-size:15px;flex:none}
+.chead b{display:block;font-size:15px;line-height:1.2}
+.chead small{display:block;font-size:12px;color:#7a7391}
+.chead .vb{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--brand);color:#fff;vertical-align:-2px;margin-left:4px}
+.chead .vb .ic{width:10px;height:10px;stroke-width:3}
+.msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(120% 60% at 50% 0%,#f3edff 0,#faf8ff 60%)}
+.day0{align-self:center;font-size:11.5px;color:#7a7391;background:#fff;border:1px solid #ece6fb;border-radius:999px;padding:3px 10px}
+.b{max-width:82%;padding:9px 12px;border-radius:18px;font-size:14.5px;line-height:1.45;position:relative;animation:swap .3s var(--ease);box-shadow:0 1px 1px rgba(30,20,60,.05)}
+.b.bot{align-self:flex-start;background:#fff;border:1px solid #ece6fb;border-bottom-left-radius:6px;color:#1b1530}
+.b.me{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:6px}
+.b .tm{display:block;text-align:right;font-size:10.5px;opacity:.6;margin-top:3px}
+.b.me .tm::after{content:" ✓✓"}
+.menu{display:grid;gap:8px;margin-top:6px}
+.mi{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border:1px solid #ece6fb;border-radius:14px;background:#fdfcff}
+.mi .ph{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:21px}
+.mi b{display:block;font-size:13.5px}
+.mi small{display:block;font-size:12px;color:#7a7391}
+.mi button{border:1px solid var(--brand);color:var(--brand);background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:650}
+.mi button.added{background:var(--brand);color:#fff}
+.cart{margin-top:6px;border-top:1px dashed #e2daf7;padding-top:8px;display:grid;gap:4px;font-size:13.5px}
+.cart div{display:flex;justify-content:space-between;gap:10px}
+.cart .tot{font-weight:700;border-top:1px solid #ece6fb;padding-top:6px;margin-top:2px}
+.rcpt{display:grid;gap:4px;font-size:13.5px;margin-top:6px;padding:10px;border-radius:12px;background:#f7f3ff}
+.rcpt div{display:flex;justify-content:space-between;gap:10px}
+.qr{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px 0;background:#fff}
+.qr button{border:1px solid #d9cdfa;background:#fff;color:var(--brandd);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+.qr button:hover{background:var(--brandbg)}
+.cin{display:flex;gap:8px;padding:10px 12px 16px;background:#fff;align-items:center}
+.cin input{flex:1;border:1px solid #e2daf7;border-radius:999px;padding:11px 15px;font:inherit;font-size:14.5px;background:#faf8ff}
+.cin input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--brandring)}
+.cin button{width:44px;height:44px;border-radius:50%;border:0;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none}
+.typing2{align-self:flex-start;background:#fff;border:1px solid #ece6fb;border-radius:18px;border-bottom-left-radius:6px;padding:12px 14px}
+.handoff{align-self:center;font-size:12px;color:#5b5470;background:#fff7e6;border:1px solid #f5d29a;border-radius:12px;padding:6px 10px;text-align:center;max-width:90%}
+/* team inbox */
+.inbox{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2);overflow:hidden}
+.igrid{display:grid;grid-template-columns:340px minmax(0,1fr)}
+@media(max-width:900px){.igrid{grid-template-columns:minmax(0,1fr)}.convs{border-right:0!important;border-bottom:1px solid var(--line)}}
+.convs{border-right:1px solid var(--line);background:var(--alt);padding:12px;display:grid;gap:8px;align-content:start}
+.cv2{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border-radius:14px;background:#fff;border:1px solid var(--line);animation:swap .3s var(--ease)}
+.cv2.live{border-color:var(--brand);box-shadow:0 0 0 4px var(--brandring)}
+.cv2 .a{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:13px;color:#3b4049}
+.cv2 b{display:block;font-size:13.5px}
+.cv2 small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv2 .pill{font-size:11px}
+.kitchen{padding:16px;display:grid;gap:14px;align-content:start}
+.kh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.kh h3{font-size:17px}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.lanes{grid-template-columns:minmax(0,1fr)}}
+.lane{background:var(--alt);border:1px solid var(--line);border-radius:16px;padding:10px;display:grid;gap:8px;align-content:start;min-height:220px}
+.lane h4{font-size:13px;display:flex;justify-content:space-between}
+.lane h4 span{color:var(--muted);font-weight:500}
+.tk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:4px;font-size:13px;animation:swap .3s var(--ease)}
+.tk b{font-size:13.5px;display:flex;justify-content:space-between;gap:6px}
+.tk small{color:var(--muted)}
+.tk.new{border-color:var(--brand);box-shadow:0 0 0 4px var(--brandring)}
+.tk .mv{justify-self:start;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;margin-top:4px}
+.bk{display:grid;gap:8px}
+.bkr{display:flex;gap:10px;align-items:center;font-size:13.5px;padding:9px 12px;border:1px solid var(--line);border-radius:12px}
+.bkr .t{font-variant-numeric:tabular-nums;font-weight:600;min-width:72px}
+.bkr.new{border-color:var(--brand);background:#faf7ff}
+
+</style>
+</head>
+<body data-view="customer">
+<header class="nav" id="nav">
+  <div class="wrap navin">
+    <a class="logo" href="https://autocrewagents.github.io/"><img src="../../img/icon-256.png" alt="" width="24" height="24"><span>AutoCrew Agents</span></a>
+    <nav class="links" aria-label="Page sections"><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#features">What it does</a></nav>
+    <a class="btn pri sm" href="https://autocrewagents.github.io/#contact">Book a free call</a>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="h-hero">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap heroin">
+    <p class="eyebrow in" style="--d:0s"><span class="pulse"></span>Live product demo · Chat app assistant</p>
+    <h1 id="h-hero" class="in" style="--d:.06s">Your customers already chat. Let them <em>order</em> there too.</h1>
+    <p class="lede in" style="--d:.12s">We build chat assistants for WhatsApp Business and other messaging apps. They answer questions, take orders and bookings, and hand the chat to a person when needed, all in the app your customers already use. Try it below with a sample restaurant.</p>
+    <div class="ctas in" style="--d:.18s"><a class="btn pri" href="#demo">Try the live demo<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="btn ghost" href="https://autocrewagents.github.io/#contact">Talk to us about your business</a></div>
+    <ul class="caps in" style="--d:.24s" aria-label="What this agent does"><li><b>Orders in chat</b><span>menu, cart and pickup time</span></li><li><b>Bookings</b><span>tables and appointments</span></li><li><b>Instant answers</b><span>hours, menu, allergies</span></li><li><b>Human handoff</b><span>your team takes over anytime</span></li></ul>
+  </div>
+</section>
+
+<div class="demohead wrap rv" id="demo">
+  <p class="kicker">Live demo</p>
+  <h2 class="sec">Chat with the restaurant, then see the team inbox.</h2>
+</div>
+<div class="vbar" id="vbar">
+  <div class="wrap vbarin">
+    <div class="vs" role="group" aria-label="Choose a view">
+      <button type="button" data-v="customer" aria-pressed="true"><i data-ic="msg"></i>Customer chat</button>
+      <button type="button" data-v="team" aria-pressed="false"><i data-ic="inbox"></i>Team inbox<span class="n" id="n-new" hidden></span></button>
+    </div>
+    <p class="vhint"><span class="v1h">You are a customer messaging a sample restaurant.</span><span class="v2h">Chats, pickup orders and bookings your staff see.</span></p>
+  </div>
+</div>
+
+<main class="wrap stage cv" id="cust">
+  <div class="cwrap">
+    <div class="side l">
+      <div class="card2"><h4>What to try</h4><ul>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Order food for pickup from the menu</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Book a table for this weekend</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Ask about vegan dishes or allergies</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Ask for a person and see the handoff</span></li></ul></div>
+      <div class="card2"><h4>Sample only</h4><p style="font-size:13.5px;color:var(--muted)">This is a made-up restaurant. Nothing is ordered, booked or sent.</p></div>
+    </div>
+    <div class="phone" aria-label="Chat with the restaurant assistant">
+      <div class="screen">
+        <div class="sbar"><span id="clock">9:41</span><span>5G</span></div>
+        <div class="chead"><span class="av2">ST</span><div><b>Saffron Table<span class="vb"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></b><small id="cstat">Business account · replies instantly</small></div></div>
+        <div class="msgs" id="msgs" aria-live="polite"><span class="day0">Today</span></div>
+        <div class="qr" id="qr"></div>
+        <form class="cin" id="cin"><input id="inp" type="text" autocomplete="off" placeholder="Message" aria-label="Message"><button type="submit" aria-label="Send"><svg class="ic" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button></form>
+      </div>
+    </div>
+    <div class="side">
+      <aside class="act" aria-label="Agent activity">
+        <div class="ah"><h3>What the agent is doing<span class="pill ok">Live</span></h3><p>Each check and action, newest first.</p></div>
+        <div class="feed" id="feed"><div class="aempty"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Waiting for a message</b><span>Menu checks, orders and bookings show up here.</span></div></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<main class="wrap stage tv" id="team">
+  <div class="inbox">
+    <div class="apptop">
+      <div class="brand"><span class="bm"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><b>Saffron Table · Team inbox</b><small>Sample restaurant · what the staff sees</small></div></div>
+      <div class="kpis"><div class="kpi"><b id="k-chats">0</b><span>Chats today</span></div><div class="kpi hot"><b id="k-auto">0</b><span>Handled by the agent</span></div><div class="kpi"><b id="k-orders">0</b><span>Pickup orders</span></div><div class="kpi"><b id="k-human">0</b><span>Need a person</span></div></div>
+    </div>
+    <div class="igrid">
+      <div class="convs" id="convs"></div>
+      <div class="kitchen">
+        <div class="kh"><h3>Pickup orders</h3><span class="pill ok">Orders go straight to the kitchen</span></div>
+        <div class="lanes" id="lanes"></div>
+        <div class="kh"><h3>Table bookings</h3></div>
+        <div class="bk" id="bk"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+<section class="how wrap" id="how" aria-labelledby="h-how">
+  <div class="sechead rv"><p class="kicker">How it works</p><h2 class="sec" id="h-how">From a message to a finished order.</h2></div>
+  <ol class="steps"><li class="step rv" style="--d:0.00s"><span class="num">01</span><h3>Customers message you</h3><p>They use the chat app they already have. No new app, no website, no waiting on hold.</p><div class="mini"><span class="chip">WhatsApp Business</span><span class="chip">Instagram DMs</span><span class="chip">Website chat</span></div></li><li class="step rv" style="--d:0.08s"><span class="num">02</span><h3>The assistant handles it</h3><p>It shows the menu, builds the order, checks free tables and answers questions from your own information.</p><div class="mini"><span class="chip ok">Your menu</span><span class="chip">Your calendar</span></div></li><li class="step rv" style="--d:0.16s"><span class="num">03</span><h3>Your team sees everything</h3><p>Orders land in the kitchen queue, bookings in your calendar, and any chat can be handed to a person.</p><div class="mini"><span class="chip">Team inbox</span><span class="chip warn">Handoff</span></div></li></ol>
+</section>
+
+<section class="feat wrap" id="features" aria-labelledby="h-feat">
+  <div class="sechead rv"><p class="kicker">What it does</p><h2 class="sec" id="h-feat">Orders, bookings and answers, right in the chat.</h2></div>
+  <div class="bento"><div class="f big rv" style="--d:0.00s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Meet customers where they already are</h3><p>Most people would rather send a message than make a call. The assistant replies in seconds, day or night, and turns those messages into orders and bookings.</p><div class="fake"><div class="fb">"Thanks Sara! Your order is in. Pickup in 20 minutes, pay at pickup, $25."</div><span class="fsrc">Sample order confirmation</span></div></div><div class="f  rv" style="--d:0.06s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/></svg></div><h3>Careful with allergies</h3><p>It answers from your own allergen notes and points people to staff for serious allergies.</p></div><div class="f  rv" style="--d:0.12s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3>A person is one message away</h3><p>Anyone can ask for a person, and your team sees the whole chat before replying.</p></div><div class="f  rv" style="--d:0.00s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><h3>Straight to the kitchen</h3><p>Orders appear in your team queue, and customers get a message when food is ready.</p></div><div class="f  rv" style="--d:0.06s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Bookings that fill tables</h3><p>Checks free tables, holds one while the customer decides, and sends a reminder.</p></div><div class="f wide rv" style="--d:0.12s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"/><circle cx="12" cy="12" r="8"/></svg></div><h3>Works with your setup</h3><p>Connects to your messaging account, menu and booking tools.</p><div class="mini"><span class="chip">WhatsApp Business</span><span class="chip">Your POS</span><span class="chip">Booking calendar</span><span class="chip">Google Sheets</span></div></div></div>
+</section>
+
+<section class="wrap" aria-labelledby="h-cta"><div class="ctaband rv">
+  <div class="glow g3" aria-hidden="true"></div>
+  <div><p class="kicker">Work with AutoCrew Agents</p><h2 class="sec" id="h-cta">Want a chat assistant like this for your business?</h2><p>We set it up on your business messaging account, load your menu or services, and connect it to your team so nobody misses an order.</p></div>
+  <div class="ctas"><a class="btn pri" href="https://autocrewagents.github.io/#contact">Book a free call</a><a class="btn ghost" href="https://autocrewagents.github.io/#demos">See our other builds</a></div>
+</div></section>
+
+<footer class="wrap foot2"><a class="logo" href="https://autocrewagents.github.io/"><img src="../../img/icon-256.png" alt="" width="24" height="24"><span>AutoCrew Agents</span></a><span class="fm">AI agents for real business work</span><nav aria-label="Footer"><a href="https://autocrewagents.github.io/#services">Services</a><a href="https://autocrewagents.github.io/#demos">Demos</a><a href="https://autocrewagents.github.io/#contact">Contact</a></nav></footer>
+<script src="../kit/kit.js?v=3"></script>
+<script>
+
+(()=>{
+const {$,$$,E,sleep,ic,ev,toast}=K;
+const MENU=[
+ {id:'pz',n:'Margherita pizza',d:'Wood fired, fresh basil',p:14,e:'🍕',bg:'#fff1e6',veg:1},
+ {id:'wr',n:'Paneer tikka wrap',d:'Mint chutney, pickled onion',p:11,e:'🌯',bg:'#fff7e0',veg:1},
+ {id:'bw',n:'Chickpea power bowl',d:'Vegan, tahini dressing',p:13,e:'🥗',bg:'#eefbf1',veg:1,vegan:1},
+ {id:'fr',n:'Truffle fries',d:'Parmesan, herbs',p:7,e:'🍟',bg:'#fff8e6',veg:1},
+ {id:'tm',n:'Tiramisu',d:'Made in house',p:8,e:'🍰',bg:'#f6efe9',veg:1}];
+const S={cart:{},phase:'open',bk:{},orders:[
+ {no:'A-214',who:'Nora K.',items:'2 × Margherita pizza',lane:'prep'},{no:'A-213',who:'Sam P.',items:'Chickpea power bowl, Lemon iced tea',lane:'ready'},{no:'A-215',who:'Leo M.',items:'Paneer tikka wrap, Truffle fries',lane:'new'}],
+ books:[{t:'Fri 7:00 PM',who:'Priya, 4 people'},{t:'Sat 8:30 PM',who:'Tom, 2 people'}],
+ convs:[{a:'NK',who:'Nora K.',last:'Order A-214 placed',st:'Agent',c:'ok'},{a:'DR',who:'Dev R.',last:'Is there parking nearby?',st:'Agent',c:'ok'},{a:'MJ',who:'Maya J.',last:'Wants to talk about a large party',st:'Person',c:'warn'}],
+ n:0,auto:0,human:1,mine:null,name:''};
+const now=()=>{const d=new Date();return d.toTimeString().slice(0,5)};
+$('#clock').textContent=now();
+const msgs=$('#msgs');
+function bub(who,html){const d=document.createElement('div');d.className='b '+who;d.innerHTML=html+`<span class="tm">${now()}</span>`;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function qr(a){$('#qr').innerHTML=a.slice(0,3).map(x=>`<button type="button">${E(x)}</button>`).join('');$$('#qr button').forEach(b=>b.onclick=()=>hear(b.textContent))}
+async function bot(html,q){const t=document.createElement('div');t.className='typing2';t.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;$('#qr').innerHTML='';$('#cstat').textContent='typing…';await sleep(550+Math.min(700,html.length*3));t.remove();$('#cstat').textContent='Business account · replies instantly';const d=bub('bot',html);qr(q||[]);return d}
+const total=()=>Object.entries(S.cart).reduce((a,[k,q])=>a+MENU.find(m=>m.id===k).p*q,0);
+const cartTxt=()=>Object.entries(S.cart).map(([k,q])=>`${q} × ${MENU.find(m=>m.id===k).n}`).join(', ');
+function menuHtml(list){return `<div class="menu">${list.map(m=>`<div class="mi"><span class="ph" style="background:${m.bg}">${m.e}</span><div><b>${m.n}</b><small>$${m.p} · ${m.d}</small></div><button type="button" data-id="${m.id}" class="${S.cart[m.id]?'added':''}">${S.cart[m.id]?'Added '+S.cart[m.id]:'Add'}</button></div>`).join('')}</div>`}
+function wireMenu(d){d.querySelectorAll('.mi button').forEach(b=>b.onclick=()=>{const id=b.dataset.id;S.cart[id]=(S.cart[id]||0)+1;b.classList.add('added');b.textContent='Added '+S.cart[id];ev('tool','plus','Added to cart',MENU.find(m=>m.id===id).n+' · total $'+total());qr(['Check out','Add a drink','Clear my cart'])})}
+async function showMenu(veganOnly){S.phase='menu';ev('tool','list','Read today\'s menu',veganOnly?'Filtered to vegan dishes':'5 dishes available for pickup');
+ const d=await bot((veganOnly?'Our vegan pick today, and everything else is vegetarian:':'Here\'s today\'s pickup menu. Tap Add for anything you\'d like.')+menuHtml(veganOnly?MENU.filter(m=>m.vegan):MENU),['Check out','Book a table instead']);wireMenu(d)}
+async function hear(t){
+ if(!t.trim())return;bub('me',E(t));const l=t.toLowerCase();S.n++;
+ if(S.n===1){S.mine={a:'YO',who:'You (demo)',last:t,st:'Agent',c:'ok'};S.convs.unshift(S.mine);ev('tool','msg','New chat from a customer','Answered in under 2 seconds')}else S.mine.last=t;
+ renderTeam();
+ if(S.phase==='human'){await sleep(300);return}
+ if(S.phase==='name'){S.name=t.replace(/^(it'?s|my name is|i'?m|this is)\s+/i,'').split(' ')[0];S.name=S.name.charAt(0).toUpperCase()+S.name.slice(1);return place()}
+ if(S.phase==='bkname'){S.name=t.replace(/^(it'?s|my name is|i'?m|this is)\s+/i,'').split(' ')[0];S.name=S.name.charAt(0).toUpperCase()+S.name.slice(1);return booked()}
+ if(S.phase==='pickup'&&/(\d|asap|now|soon)/.test(l)){S.when=/asap|now|soon/.test(l)?'in 20 minutes':t;S.phase='name';ev('guard','clock','Checked kitchen capacity',S.when+' works');return bot('Great. What name should we put on the order?',[])}
+ if(S.phase==='bkparty'&&/\d|two|four|six/.test(l)){S.bk.n=(l.match(/\d+/)||[{two:'2',four:'4',six:'6'}[(l.match(/two|four|six/)||['two'])[0]]])[0];S.phase='bkday';return bot(`A table for ${S.bk.n}. Which day?`,['Friday','Saturday','Sunday'])}
+ if(S.phase==='bkday'&&/fri|sat|sun|tomorrow|tonight/.test(l)){S.bk.d=/fri/.test(l)?'Friday':/sat/.test(l)?'Saturday':/sun/.test(l)?'Sunday':/tomorrow/.test(l)?'tomorrow':'tonight';S.phase='bktime';ev('tool','cal','Checked free tables',S.bk.d+' · party of '+S.bk.n);return bot(`On ${S.bk.d} I have a table at 6:30 PM, 7:45 PM or 9:00 PM. Which works?`,['6:30 PM','7:45 PM','9:00 PM'])}
+ if(S.phase==='bktime'&&/\d/.test(l)){S.bk.t=(t.match(/\d{1,2}(:\d{2})?\s*(am|pm)?/i)||[t])[0].toUpperCase();if(!/M$/.test(S.bk.t))S.bk.t+=' PM';S.phase='bkname';ev('guard','check','Held the table for 5 minutes',S.bk.d+' '+S.bk.t);return bot('Perfect, I\'m holding it for you. What name is the booking under?',[])}
+ if(/human|person|someone|staff|manager|real|talk to/.test(l)){S.phase='human';S.human++;S.mine.st='Person';S.mine.c='warn';S.mine.last='Asked for a person';renderTeam();ev('warn','user','Handed the chat to a person','Shared the conversation so far with the team');await bot('Of course. I\'ve passed this chat to our team, and someone will reply here shortly. They can see everything we\'ve talked about.');const h=document.createElement('div');h.className='handoff';h.textContent='A team member has been added to this chat';msgs.appendChild(h);await sleep(1600);bub('bot','Hi, this is Anita from Saffron Table. How can I help? <br><small style="opacity:.7">(A person replies here in the real setup. This demo ends the handoff here.)</small>');qr(['Start over']);S.phase='done';return}
+ if(/start over|reset|restart/.test(l)){S.cart={};S.phase='open';S.bk={};return bot('No problem, let\'s start fresh. What can I do for you?',['See the menu','Book a table','Opening hours'])}
+ if(/clear/.test(l)&&/cart|order/.test(l)){S.cart={};ev('wr','x','Cleared the cart','');return bot('Your cart is empty again. Want to see the menu?',['See the menu','Book a table'])}
+ if(/check ?out|that'?s all|done|place|confirm/.test(l)&&Object.keys(S.cart).length){S.phase='pickup';ev('think','spark','Built the order',cartTxt()+' · $'+total());return bot(`Here's your order:<div class="cart">${Object.entries(S.cart).map(([k,q])=>{const m=MENU.find(x=>x.id===k);return `<div><span>${q} × ${m.n}</span><span>$${m.p*q}</span></div>`}).join('')}<div class="tot"><span>Total, pay at pickup</span><span>$${total()}</span></div></div>When would you like to pick it up?`,['As soon as possible','6:30 PM','7:00 PM'])}
+ if(/check ?out/.test(l))return bot('Your cart is empty. Want to see the menu?',['See the menu']);
+ if(/drink|tea|soda|juice|coffee/.test(l)){S.cart.it=(S.cart.it||0)+1;MENU.find(m=>m.id==='it')||MENU.push({id:'it',n:'Lemon iced tea',d:'House made',p:4,e:'🧋',bg:'#eef8ff'});ev('tool','plus','Added to cart','Lemon iced tea · total $'+total());return bot('I\'ve added a house lemon iced tea ($4). Anything else?',['Check out','See the menu'])}
+ if(/vegan|vegetarian|gluten|allerg|nut|dairy/.test(l)){ev('tool','shield','Checked the allergen sheet','From the restaurant\'s own menu notes');await bot('Everything on today\'s menu is vegetarian, and the chickpea power bowl is fully vegan. Our kitchen handles nuts and gluten, so if you have a serious allergy, please tell the team when you pick up.');return showMenu(/vegan/.test(l))}
+ if(/status|where is my|ready yet|how long/.test(l)&&S.order){ev('tool','box','Checked the order status','Order '+S.order+' · '+((S.orders.find(o=>o.no===S.order)||{}).lane==='ready'?'ready':'being prepared'));return bot((S.orders.find(o=>o.no===S.order)||{}).lane==='ready'?`Order ${S.order} is ready for pickup now. See you soon!`:`Order ${S.order} is being prepared now and will be ready ${E(S.when)}.`,['Thanks!'])}
+ if(/menu|order|food|eat|hungry|pizza|wrap|pickup|takeaway|take away/.test(l)){S.mine.last='Browsing the menu';return showMenu(false)}
+ if(/book|table|reserv/.test(l)){S.phase='bkparty';return bot('Happy to book a table. How many people?',['2 people','4 people','6 people'])}
+ if(/hour|open|close|when are you/.test(l)){ev('tool','clock','Read opening hours','From the restaurant settings');return bot('We\'re open Tuesday to Sunday, 12 to 10 PM, and closed on Mondays. The kitchen takes pickup orders until 9:30 PM.',['See the menu','Book a table'])}
+ if(/where|address|locat|parking|direction/.test(l)){ev('tool','link','Read the location','From the restaurant settings');return bot('We\'re at 42 Market Lane, next to the bookshop. There\'s street parking after 6 PM and a car park two minutes away.',['See the menu','Book a table'])}
+ if(/thank|great|perfect|awesome|cool/.test(l))return bot('You\'re welcome! Enjoy your meal. 😊',['Book a table','See the menu']);
+ if(/^(hi|hello|hey|hiya|good)/.test(l))return bot('Hi! Welcome to Saffron Table. I can take a pickup order, book a table or answer questions. What would you like?',['See the menu','Book a table','Opening hours']);
+ return bot('I can help with pickup orders, table bookings, opening hours and the menu. For anything else I can bring in a person from our team.',['See the menu','Book a table','Talk to a person'])}
+async function place(){S.order='A-2'+(16+S.orders.filter(o=>o.mine).length);S.orders.unshift({no:S.order,who:S.name+' (you)',items:cartTxt(),lane:'new',mine:1,when:S.when});S.mine.last='Order '+S.order+' placed';S.mine.who=S.name+' (demo)';S.mine.a=S.name.slice(0,2).toUpperCase();S.phase='open';S.auto++;
+ ev('wr','box','Sent order '+S.order+' to the kitchen',cartTxt());ev('tool','send','Sent the confirmation','Sample only, nothing is really ordered');renderTeam();
+ const its=Object.entries(S.cart).map(([k,q])=>{const m=MENU.find(x=>x.id===k);return `<div><span>${q} × ${m.n}</span><span>$${m.p*q}</span></div>`}).join('');
+ await bot(`Thanks ${E(S.name)}! Your order is in. 🎉<div class="rcpt"><div><b>Order ${S.order}</b><span>Pickup ${E(S.when)}</span></div>${its}<div><b>Pay at pickup</b><b>$${total()}</b></div></div>We'll message you here when it's ready.`,['Book a table','Opening hours']);S.cart={};badge();
+ setTimeout(()=>{const o=S.orders.find(x=>x.no===S.order);if(o&&o.lane==='new'){o.lane='prep';renderTeam()}},4000)}
+async function booked(){S.books.unshift({t:S.bk.d+' '+S.bk.t,who:S.name+', '+S.bk.n+' people',mine:1});S.mine.last='Table booked for '+S.bk.d;S.phase='open';S.auto++;ev('wr','cal','Booked the table',S.bk.d+' '+S.bk.t+' · '+S.bk.n+' people');renderTeam();badge();
+ return bot(`You're booked, ${E(S.name)}! A table for ${S.bk.n} on ${S.bk.d} at ${S.bk.t}. I'll send a reminder here on the day. If plans change, just message me.`,['See the menu','Opening hours'])}
+let seen=0;function badge(){const b=$('#n-new');if(document.body.dataset.view==='customer'){seen++;b.hidden=false;b.textContent=seen}}
+$('#cin').onsubmit=e=>{e.preventDefault();const v=$('#inp').value;$('#inp').value='';hear(v)};
+function renderTeam(){
+ $('#convs').innerHTML=S.convs.map(c=>`<div class="cv2${c===S.mine?' live':''}"><span class="a">${E(c.a)}</span><div><b>${E(c.who)}</b><small>${E(c.last)}</small></div><span class="pill ${c.c}">${c.st==='Agent'?'Agent':'Needs a person'}</span></div>`).join('');
+ const L={new:'New',prep:'Preparing',ready:'Ready for pickup'};
+ $('#lanes').innerHTML=Object.entries(L).map(([k,n])=>{const os=S.orders.filter(o=>o.lane===k);return `<div class="lane"><h4>${n}<span>${os.length}</span></h4>${os.map(o=>`<div class="tk${o.mine?' new':''}"><b><span>${o.no}</span><span style="font-weight:500;color:var(--muted)">${E(o.who)}</span></b><span>${E(o.items)}</span>${o.when?`<small>Pickup ${E(o.when)}</small>`:''}${k!=='ready'?`<button class="mv" type="button" data-no="${o.no}">${k==='new'?'Start preparing':'Mark ready'}</button>`:''}</div>`).join('')}</div>`}).join('');
+ $$('.mv').forEach(b=>b.onclick=()=>{const o=S.orders.find(x=>x.no===b.dataset.no);o.lane=o.lane==='new'?'prep':'ready';if(o.lane==='ready'&&o.mine){ev('tool','send','Told the customer the order is ready','In the same chat');bub('bot',`Good news, ${E(S.name)}! Order ${o.no} is ready for pickup. See you soon.`)}renderTeam();toast(o.lane==='ready'?'Marked ready. The customer gets a message.':'Moved to Preparing')});
+ $('#bk').innerHTML=S.books.map(b=>`<div class="bkr${b.mine?' new':''}"><span class="t">${E(b.t)}</span><span>${E(b.who)}</span>${b.mine?'<span class="pill blue" style="margin-left:auto">Booked by the agent</span>':''}</div>`).join('');
+ $('#k-chats').textContent=S.convs.length;$('#k-auto').textContent=S.convs.filter(c=>c.st==='Agent').length;$('#k-orders').textContent=S.orders.length;$('#k-human').textContent=S.convs.filter(c=>c.st!=='Agent').length}
+K.initViews(v=>{if(v==='team'){$('#n-new').hidden=true;seen=0}});
+renderTeam();
+(async()=>{await sleep(500);bub('bot','Hi! Welcome to Saffron Table. 👋 I can take a pickup order, book a table or answer questions. What would you like?');qr(['See the menu','Book a table','Opening hours'])})();
+})();
+
+</script>
+</body>
+</html>
