@@ -119,7 +119,7 @@
     const who = named ? esc(raw(r.name)) : `Verified ${pn} client`;
     const cc = String(r.cc || "").toLowerCase().replace(/[^a-z]/g, "");
     const flag = cc ? `<img class="flag" src="https://flagcdn.com/w40/${cc}.png" width="20" height="15" alt="" loading="lazy">` : "";
-    const where = r.country ? `<span>${flag}${esc(raw(r.country))}</span>` : `<span>Client on ${pn}</span>`;
+    const where = r.country ? `<span>${flag}${esc(raw(r.country))}</span>` : `<span>Completed contract on ${pn}</span>`;
     const av = named ? `<span class="av av-${i % 4}">${esc(raw(r.name).charAt(0).toUpperCase())}</span>` : `<span class="av av-anon">${person}</span>`;
     return `<figure class="review slide" role="group" aria-roledescription="slide" aria-label="Review ${i + 1} of ${reviews.length}">
         <div class="r-top"><span class="stars sm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="r-score">${esc(raw(r.score))}</span><span class="pf ${pc}">${pn}</span></div>
