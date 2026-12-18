@@ -152,7 +152,7 @@ body[data-view=customer] .tv:not(.vhint *),body[data-view=team] .cv:not(.vhint *
 .kpi span{font-size:11.5px;color:var(--muted)}
 .kpi.hot b{color:var(--ok)}
 @media(max-width:760px){.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin-left:0}.kpi{min-width:0}}
-.stepper{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--alt);overflow-x:auto;scrollbar-width:none}
+.stepper{position:relative;display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--alt);overflow-x:auto;scrollbar-width:none}
 .stepper::-webkit-scrollbar{display:none}
 .stepper button{flex:none;display:inline-flex;align-items:center;gap:9px;border:1px solid transparent;background:transparent;border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;font-weight:550;color:var(--muted)}
 .stepper button .nb{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line2);font-size:12.5px;font-weight:650;color:var(--muted)}
@@ -306,7 +306,7 @@ textarea:focus,input[type=text]:focus{outline:0;border-color:#1b3a8f;box-shadow:
 .pill.blue{background:var(--bluebg);color:var(--blue)}
 .pill.warn{background:var(--warnbg);color:var(--warn)}
 .pill.bad{background:var(--badbg);color:var(--bad)}
-@media(max-width:700px){.otable thead{display:none}.otable,.otable tbody,.otable tr,.otable td{display:block}.otable tr{padding:10px 0;border-bottom:1px solid var(--line)}.otable td{border:0;padding:2px 0}}
+@media(max-width:700px){.otable thead{display:none}.otable,.otable tbody,.otable tr,.otable td{display:block}.otable tr{padding:10px 0;border-bottom:1px solid var(--line)}.otable td{border:0;padding:2px 0}.otable td.fu{font-size:13.5px;color:var(--muted)}.otable td.fu::before{content:'Follow-ups: '}}
 .jump{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#f3f6fd,#fff);border:1px solid #dfe6f7}
 .jump p{font-size:14px;color:#3b4049;max-width:52ch}
 .replies{display:grid;gap:14px;margin-top:20px}
@@ -542,7 +542,7 @@ const BRIDGE={
  post:'That\'s exactly the problem we work on.',
  tech:'That usually means a lot of manual follow-up whenever someone pays late.',
  rev:'Billing confusion is often a sign that statements go out late or are hard to read.'};
-const SIGL={job:['Hiring',''],exp:['Growth','exp'],post:['Said','pst'],tech:['Process','tech'],rev:['Reviews','pst']};
+const SIGL={job:['Hiring',''],exp:['Growth','exp'],post:['Posted','pst'],tech:['Process','tech'],rev:['Reviews','pst']};
 
 /* ---------- state ---------- */
 let S;
@@ -617,7 +617,8 @@ document.getElementById('stepper').addEventListener('click',e=>{const b=e.target
 
 /* ---------- render ---------- */
 const P=()=>$('#pane');
-function render(){stepper();kpis();({1:r1,2:r2,3:r3,4:r4})[S.step]()}
+function centerStep(){const w=document.getElementById('stepper'),a=w&&w.querySelector('[aria-selected="true"]');if(a&&w.scrollWidth>w.clientWidth)w.scrollLeft=a.offsetLeft-(w.clientWidth-a.offsetWidth)/2}
+function render(){stepper();setTimeout(centerStep,0);kpis();({1:r1,2:r2,3:r3,4:r4})[S.step]()}
 const PRE=['Dental clinics in Texas with 5 to 30 staff','Logistics companies in the Midwest, 50 to 200 staff','Marketing agencies hiring account managers'];
 function r1(){P().innerHTML=`<div class="ph2"><div><h3>Who should the agent look for?</h3><p>Describe your ideal customer in plain words. The agent searches a sample company directory, checks each company and drafts emails for you to review.</p></div></div>
  <div class="t-grid"><div class="card"><label class="lab" for="icp">Your ideal customer</label><textarea id="icp" placeholder="For example: dental clinics in Texas with 5 to 30 staff">${E(S.icp)}</textarea>
@@ -661,9 +662,9 @@ function r2(){const L=S.leads;
   <td class="c1 co"><b>${E(l.co)}</b><small>${E(l.dom)}</small></td>
   <td class="c2 ct">${E(l.cn)} · ${E(l.ct)}<small>${ne?'<span style="color:var(--warn)">No work email found, needs a manual check</span>':E(l.email)}</small></td>
   <td class="c3 sz">${l.staff} staff<small>${E(l.city)}, ${l.st}</small></td>
-  <td class="c4"><span class="sig"><i class="${sc}">${sl}</i>${E(cap(s.hook.replace(/^you /,'They ')))}</span></td>
+  <td class="c4"><span class="sig"><i class="${sc}">${sl}</i>${E(cap(s.hook.replace(/^you /,l.fn+' ')))}</span></td>
   <td class="c5"><div class="fit"><span class="bar"><span style="width:${l.fit}%"></span></span><b>${l.fit}</b></div></td></tr>
-  ${S.open===l.id?`<tr class="detail"><td colspan="6"><div class="dgrid"><div class="dbox"><h4>What the agent found</h4><ul class="srcs">${l.sig.map(x=>`<li>${E(cap(x.hook))}<small>${E(x.src)} · ${fd(x.date)}</small></li>`).join('')}<li>Uses ${E(l.tool)} for billing today<small>Company website · ${fd(ago(rnd(20,60)))}</small></li><li>${E(l.cn)} is ${E(l.ct.toLowerCase())}<small>Team page · ${E(l.dom)}</small></li></ul></div><div class="dbox"><h4>Fit score ${l.fit}</h4><ul class="why">${l.why.map(w=>`<li><span>${E(w[0])}</span><b>+${w[1]}</b></li>`).join('')}</ul></div></div></td></tr>`:''}`}).join('')}
+  ${S.open===l.id?`<tr class="detail"><td colspan="6"><div class="dgrid"><div class="dbox"><h4>What the agent found</h4><ul class="srcs">${l.sig.map(x=>`<li>${E(cap(x.hook.replace(/^you /,l.fn+' ')))}<small>${E(x.src)} · ${fd(x.date)}</small></li>`).join('')}<li>Uses ${E(l.tool)} for billing today<small>Company website · ${fd(ago(rnd(20,60)))}</small></li><li>${E(l.cn)} is ${E(l.ct.toLowerCase())}<small>Team page · ${E(l.dom)}</small></li></ul></div><div class="dbox"><h4>Fit score ${l.fit}</h4><ul class="why">${l.why.map(w=>`<li><span>${E(w[0])}</span><b>+${w[1]}</b></li>`).join('')}</ul></div></div></td></tr>`:''}`}).join('')}
  </tbody></table>
  ${S.skipped.length?`<details class="skipped"><summary>${S.skipped.length} skipped by your rules</summary><ul>${S.skipped.map(([l,why])=>`<li>${E(l.co)}: ${E(why)}</li>`).join('')}</ul></details>`:''}
  <div class="barfoot"><small>${n} of ${L.length} selected</small><button class="btn blue" id="wr" ${n?'':'disabled'}>${ic('pen')}Write ${n} email${n===1?'':'s'}</button></div>`;
@@ -695,7 +696,7 @@ function editor(){const l=byId(S.cur),d=S.drafts[S.cur];const s=l.sig[0];
  $('#ed').innerHTML=`<div class="editor"><div class="ehead"><div class="erow"><span>To</span><div style="font-size:14px">${E(l.cn)} <span style="color:var(--muted)">&lt;${E(l.email)}&gt;</span></div></div><div class="erow"><span>Subject</span><input type="text" id="esub" value="${E(d.subj)}" aria-label="Subject"></div></div>
   <textarea id="ebody" aria-label="Email to ${E(l.cn)}">${E(d.body)}</textarea>
   <div class="etools"><div class="seg" role="group" aria-label="Tone">${['friendly','direct','formal'].map(t=>`<button type="button" data-t="${t}" aria-pressed="${!d.short&&d.tone===t}">${cap(t)}</button>`).join('')}</div><button type="button" class="tbtn" id="shorter" aria-pressed="${d.short}">${ic('short')}${d.short?'Longer':'Shorter'}</button>${d.edited?'<span class="pill blue" style="margin-left:auto">Edited by you</span>':''}</div></div>
-  <div class="side3"><div class="card"><p class="lab">What it used</p><ul class="pers"><li>${E(cap(s.hook))}<small>${E(s.src)} · ${fd(s.date)}</small></li>${d.short||d.tone==='direct'?'':`<li>Uses ${E(l.tool)} for billing<small>Company website</small></li>`}<li>${E(l.cn)}, ${E(l.ct.toLowerCase())}<small>Team page · ${E(l.dom)}</small></li></ul></div>
+  <div class="side3"><div class="card"><p class="lab">What it used</p><ul class="pers"><li>${E(cap(s.hook.replace(/^you /,l.fn+' ')))}<small>${E(s.src)} · ${fd(s.date)}</small></li>${d.short||d.tone==='direct'?'':`<li>Uses ${E(l.tool)} for billing<small>Company website</small></li>`}<li>${E(l.cn)}, ${E(l.ct.toLowerCase())}<small>Team page · ${E(l.dom)}</small></li></ul></div>
   <div class="card"><p class="lab">Checks</p><ul class="checks" id="chk"></ul></div></div>
   <p class="lab" style="margin-top:18px">Follow-ups if there's no reply</p><div class="seq">${FU(l).map(([n,t])=>`<div class="seqi"><b>Day ${n}</b><p>${E(t)}</p></div>`).join('')}</div>
   <div class="eact">${d.status==='approved'?`<span class="done-line">${ic('check')}Approved</span><button class="btn line sm" id="undo">Undo</button>`:`<button class="btn line sm" id="skip">${d.status==='skipped'?'Restore':'Skip this lead'}</button>${d.status==='skipped'?'':`<button class="btn okb sm" id="appr"></button>`}`}</div>`;
@@ -729,7 +730,7 @@ function r4(){if(!S.sent){P().innerHTML=`<div class="empty"><span class="ei">${i
   else if(r.type==='interested'&&r.state==='done')st='<span class="pill ok">Meeting booked</span>';
   else st={interested:'<span class="pill ok">Interested</span>',referral:'<span class="pill blue">Referred you</span>',notnow:'<span class="pill warn">Not now</span>',unsub:'<span class="pill bad">Unsubscribed</span>',ooo:'<span class="pill">Out of office</span>'}[r.type];
   const fu=!S.jumped||!r||r.type==='ooo'?(r&&r.type==='ooo'?'Moved to '+fd(r.back1)+' and '+fd(addBiz(r.back1,5)):fd(x.fu[0])+' and '+fd(x.fu[1])):'Stopped, they replied';
-  return`<tr><td><b>${E(l.cn)}</b><small>${E(l.co)}</small></td><td>${S.jumped?'Sent ':''}${fdd(x.day)} · ${tm(x.h,x.m)} ${x.tz}<small>${E(l.email)}</small></td><td>${fu}</td><td data-st="${x.id}">${st}</td></tr>`}).join('')}
+  return`<tr><td><b>${E(l.cn)}</b><small>${E(l.co)}</small></td><td>${S.jumped?'Sent ':''}${fdd(x.day)} · ${tm(x.h,x.m)} ${x.tz}<small>${E(l.email)}</small></td><td class="fu">${fu}</td><td data-st="${x.id}">${st}</td></tr>`}).join('')}
  </tbody></table>
  ${S.jumped?`<div class="replies" id="replies"></div>`:`<div class="jump"><p><b>Want to see how replies are handled?</b> Jump ahead three days. The agent reads each reply, works out what the person wants and drafts the next step.</p><button class="btn blue" id="jump">${ic('inbox')}Jump ahead 3 days</button></div>`}`;
  $('#again').onclick=()=>{S=fresh();$('#feed').innerHTML='';group('New campaign');ev('think','reset','Started a new campaign','Earlier leads and drafts cleared',null);go(1)};
