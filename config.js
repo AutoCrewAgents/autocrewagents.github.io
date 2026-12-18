@@ -82,7 +82,7 @@ window.SITE = {
     { title: "Content repurposing agent", problem: "Turns one Zoom call or video into a LinkedIn post, a newsletter, short captioned clips and a blog draft.", tags: ["Content", "Agent"], media: "demos/content-repurposing.svg", repo: "", live: "demos/content-repurposing/" },
     { title: "Multi-agent operations team", problem: "A manager agent splits an order between intake, stock, billing and update agents and checks each step until it is done.", tags: ["Multi-agent"], media: "demos/multi-agent-ops.svg", repo: "", live: "demos/multi-agent-ops/" },
     { title: "WhatsApp chatbot", problem: "Answers customers on WhatsApp day and night, books appointments in the chat and hands the conversation to your team when needed.", tags: ["Chatbot", "WhatsApp"], media: "demos/whatsapp-chatbot.svg?v=2", repo: "", live: "demos/whatsapp-chatbot/" },
-    { title: "Document and invoice processing", problem: "Reads invoices and documents as they arrive, pulls out the key fields, checks them against your orders and sends them to your accounting tool.", tags: ["Automation", "Documents"], media: "demos/invoice-processing.svg?v=2", repo: "", live: "" },
+    { title: "Document and invoice processing", problem: "Reads invoices and documents as they arrive, pulls out the key fields, checks them against your orders and sends them to your accounting tool.", tags: ["Automation", "Documents"], media: "demos/invoice-processing.svg?v=2", repo: "", live: "demos/invoice-processing/" },
     { title: "Proposal and quote generator", problem: "Turns call notes and your price list into a ready-to-send proposal with a clear quote, for you to check and approve.", tags: ["Sales", "Agent"], media: "demos/proposal-generator.svg?v=2", repo: "", live: "" },
   ],
 
