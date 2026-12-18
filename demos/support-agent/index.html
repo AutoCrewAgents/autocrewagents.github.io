@@ -1012,7 +1012,7 @@ function start(data){
   const syncConv=()=>{const c=$('convmsgs');c.innerHTML=msgs.innerHTML;c.querySelectorAll('button,input,textarea,select,a').forEach(e=>{e.setAttribute('tabindex','-1');e.setAttribute('aria-disabled','true')});c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));convState()};
   const badge=()=>{const n=Math.max(0,evCount()-seen),b=$('n-new');if(document.body.dataset.view==='team'){seen=evCount();b.hidden=true}else{b.textContent=n;b.hidden=!n}};
   new MutationObserver(()=>{syncConv();badge()}).observe(msgs,{childList:true,subtree:true,characterData:true});
-  window.setView=v=>{document.body.dataset.view=v;document.querySelectorAll('.vs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='team'){syncConv();seen=evCount()}badge();try{history.replaceState(null,'',v==='team'?'#team':location.pathname+location.search)}catch(e){}window.scrollTo({top:0})};
+  window.setView=v=>{document.body.dataset.view=v;document.querySelectorAll('.vs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='team'){syncConv();seen=evCount()}else{const m=$('msgs');if(m)requestAnimationFrame(()=>{m.scrollTop=m.scrollHeight})}badge();try{history.replaceState(null,'',v==='team'?'#team':location.pathname+location.search)}catch(e){}window.scrollTo({top:0})};
   document.querySelectorAll('.vs button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
   setView(location.hash==='#team'?'team':'customer');
   $('kbq').addEventListener('input',renderKB);
