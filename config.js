@@ -22,6 +22,9 @@ window.SITE = {
   // Short facts under the hero. Figures come from the founder's Upwork profile.
   heroFacts: ["100+ projects delivered", "100% Job Success Score", "6+ years in ML and AI"],
 
+  // Rating line next to the stars in the hero, from the Upwork profile.
+  heroRating: "4.8 average from 79 client reviews on Upwork",
+
   // Numbers in the "Track record" section, from the Upwork profile (Dec 2026).
   stats: [
     { value: "118", label: "completed Upwork contracts" },
@@ -74,7 +77,21 @@ window.SITE = {
     { title: "Proposal and quote generator", problem: "Turns call notes and your price list into a ready-to-send proposal with a clear quote, for you to check and approve.", tags: ["Sales", "Agent"], media: "demos/proposal-generator.svg?v=2", repo: "", live: "" },
   ],
 
-  // Client reviews. Paste only real reviews, word for word, from Upwork.
-  // While this list is empty, the site points visitors to the reviews on Upwork.
-  quotes: [],
+  // Client reviews, word for word from the founder's Upwork profile (feedback on completed contracts).
+  // project = the contract title as Upwork shows it. Upwork does not show the client's country here, so none is listed.
+  // Paste only real reviews; never edit the words.
+  reviews: [
+    { text: "He is a very smart professional who shows a great ability to work under pressure. He solved my task perfectly within the estimated timeframe, and even managed to deliver it ahead of schedule. I recommend him 100% for any computer vision work or project", project: "Computer Vision Engineer for Anomaly Detection (YOLOv10 + Autoencoders)", score: "5.0", year: "2026" },
+    { text: "Naga Raju did an outstanding job on our Data Analytics project. His professionalism and attention to detail exceeded our expectations, and he was incredibly cooperative and quick to respond whenever needed. Working with Naga Raju was a breeze – he truly went above and beyond!", project: "CNN Model development for table tennis stroke prediction", score: "5.0", year: "2025" },
+    { text: "I've made best decision by hiring Raju for this project. This is the second time I've hired him and he delivered everything as expected. I have already hired him for another project. This guy is knowledgeable, time efficient and responsive.", project: "Converting R Code to Python for Data Analysis", score: "5.0", year: "2025" },
+    { text: "Raju did an excellent job, delivering a well-explained and well-executed project that showcases his great skills in the field. He also provided valuable feedback on my initial ideas, which significantly improved the project's outcome. I highly recommend him 100%.", project: "Data Scientist Needed for Demand Forecasting Model Comparison", score: "4.7", year: "2024" },
+    { text: "It was good experience working with Raju - he quickly wrapped up our project as per the delivery schedule and stuck to the scope. We had provided a detailed document and his code fully met the project requirements. My team members and I already have another project lined up for him. We are looking forward to utilizing his coding expertise. Thank you for helping us.", project: "Advanced DSP Methods for EEG Signals", score: "5.0", year: "2024" },
+    { text: "Nagaraju exhibited outstanding quality of work in his recent classification project, showcasing strong problem-solving skills and a deep understanding of machine learning concepts. His communication was excellent, ensuring that project requirements were met. He maintained a high level of professionalism throughout the project, meeting deadlines and collaborating effectively with the team", project: "X-ray classification using machine learning and deep learning", score: "5.0", year: "2024" },
+    { text: "Great work! I tested out multiple freelancers for my project and I found Dasari to give the best results. Impressive work!", project: "Predict Weather Data Using Trained Model for Next 5 Years", score: "5.0", year: "2023" },
+    { text: "Raju delivered good work on this biomedical machine learning project and I enjoyed working with him. His communication was top-notch, he met all deadlines, and his skills were reasonably strong. I enjoyed working with Raju and will likely have additional jobs for him in the future.", project: "Machine Learning Expert for Blood and Cancer Cell Classification and Feature Analysis", score: "5.0", year: "2024" },
+    { text: "Nagaraju is very passionate about new projects and conducted thorough research to meet my request. He is highly skilled in Machine Learning and Deep Learning projects. I would definitely recommend him for such work, as he did a great job.", project: "Predictive Analysis on TQM Organization Performance using Machine Learning", score: "5.0", year: "2024" },
+    { text: "Working with Nagaraju was great. He was accessible and extremely collaborative on this project. He completed all milestones quickly and ahead of schedule. I will definitely go back to him for my next project.", project: "Aspect based Sentiment Analysis", score: "5.0", year: "2021" },
+    { text: "He did the job pretty fast and I did not have trouble understanding the code he wrote because it was pretty clean. I will work with him again in the future.", project: "VAE(Variational Autoencoder) Model Development and Implementation", score: "5.0", year: "2024" },
+    { text: "He has excellent ML skills. Even with the limited data, he has done his job perfectly on time.\nHe has good communications skills. I would highly appreciate his work and recommend Nagaraju.", project: "Historical Water Usage Data", score: "5.0", year: "2021" },
+  ],
 };

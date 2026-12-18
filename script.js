@@ -32,6 +32,7 @@
 
   // Hero facts
   set("hero-facts", (S.heroFacts || []).map((f) => `<li>${txt(f)}</li>`).join(""));
+  set("hero-rating", txt(S.heroRating || ""));
 
   // Services
   const icons = {
@@ -84,11 +85,23 @@
   set("stats", (S.stats || [])
     .map((s) => `<div class="stat"><strong>${txt(s.value)}</strong><span>${txt(s.label)}</span></div>`)
     .join(""));
-  const quotes = S.quotes || [];
-  set("quotes", quotes.length
-    ? quotes.map((q) => `<figure class="quote"><blockquote>${txt(q.text)}</blockquote><figcaption>${txt(q.who)}</figcaption></figure>`).join("")
-    : "");
-  document.getElementById("quotes")?.classList.toggle("is-empty", !quotes.length);
+  // Client reviews (word for word from Upwork)
+  const reviews = S.reviews || [];
+  set("reviews-grid", reviews
+    .map((r) => `<figure class="review">
+        <div class="r-top"><span class="stars sm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="r-score">${esc(raw(r.score))}</span></div>
+        <blockquote>${esc(raw(r.text)).replace(/\n/g, "<br>")}</blockquote>
+        <figcaption><span class="r-src">Upwork review · ${esc(raw(r.year))}</span><span class="r-proj">${esc(raw(r.project))}</span></figcaption>
+      </figure>`)
+    .join(""));
+  const rsec = document.getElementById("reviews");
+  if (rsec && !reviews.length) rsec.classList.add("no-reviews");
+  const rt = document.getElementById("reviews-toggle");
+  rt?.addEventListener("click", () => {
+    const open = rsec.classList.toggle("open");
+    rt.textContent = open ? "Show fewer reviews" : "Show all reviews";
+    if (!open) rsec.scrollIntoView({ block: "start" });
+  });
 
   // Placeholder links do nothing when clicked
   document.addEventListener("click", (e) => {
