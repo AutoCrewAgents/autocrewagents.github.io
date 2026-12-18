@@ -639,6 +639,9 @@ const KB0=[
  ['KB-503','Gift cards','Payments','Larkfield gift cards never expire, can be combined on one order and cannot be exchanged for cash. The balance is shown under Account > Gift cards.'],
  ['KB-601','International shipping','Shipping','We ship to Canada, the United Kingdom and the European Union. International orders take 7 to 12 business days. Duties and taxes are paid by the customer on delivery.'],
  ['KB-701','Support hours','Support','The AI agent answers 24/7 in chat and email. The support team works Monday to Friday, 8 am to 8 pm Eastern, and Saturday 10 am to 4 pm. High priority escalations are answered within 4 business hours, others within 1 business day.'],
+ ['KB-104','Package marked delivered but missing','Shipping','If tracking shows an order as delivered but it has not arrived, check with neighbours and around the property, as carriers sometimes leave parcels out of sight. If it still has not turned up after 24 hours, we open a claim with the carrier and send a replacement or refund.'],
+ ['KB-504','Discount codes','Payments','Discount codes are entered at checkout, one code per order. Codes cannot be added after an order is placed and do not apply to gift cards. Newsletter subscribers get 10% off their first order.'],
+ ['KB-703','Contacting support','Support','The quickest way to reach Larkfield Home is this chat, which answers 24/7. Customers can also email help@larkfieldhome.example, and the team replies within 1 business day. We do not offer phone support, but the team can call back on urgent cases.'],
  ['KB-702','Account and password','Support','Customers can reset their password from the sign-in page with Forgot password. For security, the agent cannot change account emails or passwords in chat.']
 ].map(([id,title,cat,text])=>({id,title,cat,text,used:0}));
 
@@ -665,8 +668,8 @@ const fresh=()=>({kb:KB0.map(a=>({...a})),chat:[],tickets:[],trace:[],ctx:{order
 let S=fresh(),busy=false,sample=null,mode='local',T=null;
 
 /* ================= retrieval ================= */
-const STOP=new Set('a an the and or of to in on for is are be my i me you your it this that with can do does how what when where why will would could from at by we our us if as was have has not no yes please hi hello thanks thank there any get got just about want need'.split(' '));
-const SYN={refund:'refund money',return:'return',cancel:'cancel change',broken:'damaged faulty',torn:'damaged',chipped:'damaged',cracked:'damaged',wrong:'wrong item',late:'late delayed',delay:'late delayed',arrive:'tracking delivery',ship:'shipping',uk:'international united kingdom',canada:'international canada',europe:'international european union',eu:'international european union',abroad:'international',pay:'payment',paypal:'payment paypal',klarna:'payment pay later',afterpay:'payment pay later',warranty:'warranty fault',password:'password account',login:'password account sign',hours:'support hours',open:'support hours',gift:'gift cards',track:'tracking',clean:'care wash',wash:'care wash',address:'address delivery',price:'price adjustment',cheaper:'price adjustment drop',sale:'price sale'};
+const STOP=new Set('a an the and or of to in on for is are be my i me you your it this that with can do does how what when where why will would could from at by we our us if as was have has not no yes please hi hello thanks thank there any get got just about want need work'.split(' '));
+const SYN={refund:'refund money',return:'return',cancel:'cancel change',broken:'damaged faulty',torn:'damaged',chipped:'damaged',cracked:'damaged',wrong:'wrong item',late:'late delayed',delay:'late delayed',arrive:'tracking delivery',ship:'shipping',uk:'international united kingdom',canada:'international canada',europe:'international european union',eu:'international european union',abroad:'international',pay:'payment',paypal:'payment paypal',klarna:'payment pay later',afterpay:'payment pay later',warranty:'warranty fault',password:'password account',login:'password account sign',hours:'support hours',open:'support hours',gift:'gift cards',track:'tracking',clean:'care wash',wash:'care wash',address:'address delivery',price:'price adjustment',discount:'discount code',promo:'discount code',coupon:'discount code',voucher:'discount code',phone:'contact support',email:'contact support',contact:'contact support',cheaper:'price adjustment drop',sale:'price sale'};
 const stem=w=>w.replace(/ies$/,'y').replace(/(ing|ed)$/,'').replace(/([^s])s$/,'$1').replace(/(.)\1$/,'$1')||w;
 const tok=s=>String(s).toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w)).map(stem);
 const expand=q=>tok(q.split(/\s+/).map(w=>SYN[w.toLowerCase().replace(/[^a-z]/g,'')]||'').join(' ')+' '+q);
@@ -763,18 +766,30 @@ function redact(q){
 /* ================= built-in engine ================= */
 function intentOf(ql){
   if(/^(hi|hey|hello|good (morning|afternoon|evening))\b[\s!.,]*$/.test(ql))return'greeting';
-  if(/^(thanks|thank you|thx|great|perfect|ok|okay|cool|awesome)\b/.test(ql)&&ql.length<40)return'thanks';
+  if(/^(bye|goodbye|see you|that'?s all|no thanks|nothing else|all good|i'?m good)\b/.test(ql)&&ql.length<40)return'bye';
+  if(/^(ok|okay|got it|sure|alright|cool|i see|right)[\s!.,]*$/.test(ql))return'ack';
+  if(/^(thanks|thank you|thx|great|perfect|cool|awesome)\b/.test(ql)&&/(that'?s all|that'?s it|nothing else|all set|bye)/.test(ql))return'bye';
+  if(/^(thanks|thank you|thx|great|perfect|cool|awesome)\b/.test(ql)&&ql.length<40)return'thanks';
+  if(/(what can you (do|help)|how can you help|what do you do|what are you able)/.test(ql))return'capabilities';
+  if(/(are you (a |an )?(bot|robot|ai|real|human|person)|am i (talking|chatting) (to|with))/.test(ql))return'bot';
   if(/(human|real person|a person|someone|representative|manager|speak to|talk to|live agent)/.test(ql))return'human';
   if(/(terrible|worst|ridiculous|furious|angry|unacceptable|scam|useless|disgusting|fed up|never again)/.test(ql))return'upset';
   if(/(password|log ?in|sign ?in|account email)/.test(ql))return'account';
-  if(/(damag|broken|torn|cracked|chipped|wrong item|missing item|defect|faulty|stopped working|doesn.?t work|not working|dent)/.test(ql))return'damaged';
+  if(/(phone|call you|ring you|email (you|address)|contact (you|support|the team)|reach (you|support))/.test(ql)&&!/(human|person|speak|talk)/.test(ql))return'contact';
+  if(/(says delivered|marked (as )?delivered|shows delivered|(not|never) (arrived|received|here|turned up|came)|didn.?t (get|receive|arrive)|hasn.?t (arrived|come)|stolen|lost (my )?(package|parcel|order))/.test(ql))return'missing';
+  if(/(discount|promo|coupon|voucher)/.test(ql))return'discount';
+  if(/(damag|broken|torn|cracked|chipped|wrong item|wrong (product|colou?r|size)|(item|order|it).{0,20}is wrong|(got|sent|received) (me )?the wrong|missing item|defect|faulty|stopped working|doesn.?t work|not working|dent)/.test(ql))return'damaged';
   if(/(cancel)/.test(ql))return'cancel';
   if(/how long will (it|this) take/.test(ql)&&S.tickets.some(t=>t.status==='Open'))return'wait';
   if(/(change (the |my )?address|wrong address|deliver to)/.test(ql))return'address';
+  if(/((change|modify|edit|update|add to|add an item|swap) (my |the |an |this )?(order|item|size|colou?r|quantity))/.test(ql))return'change';
+  if(/(return|refund)/.test(ql)&&!/lh\s*-?\s*\d{5}/.test(ql)&&/(policy|how (do|does|long)|work|rules|window|can (i|you) return|how many days|fee)/.test(ql))return'faq';
   if(/(how long|when).*(refund)|refund.*(take|arrive|show up)/.test(ql))return'faq';
   if(/(refund|money back|return|send (it )?back)/.test(ql))return'return';
   if(/(where|track|status|arriv|deliver|late|delay|eta|when will)/.test(ql)&&/(order|package|parcel|lh-?\s*\d|it\b|delivery)/.test(ql))return'track';
+  if(/(recommend|suggest|gift idea|good gift|present for|gift for|gift under|what should i (buy|get))/.test(ql))return'recommend';
   if(/(in stock|stock|available|restock|price of|how much|sell|do you have)/.test(ql))return'product';
+  if(findProducts(ql).length&&/(safe|dishwasher|induction|oven|microwave|material|made of|size|capacity|watt|how big|features?|details|what.?s the)/.test(ql))return'productinfo';
   return'faq';
 }
 function localAgent(q){
@@ -785,10 +800,10 @@ function localAgent(q){
   if(/\banother\b/.test(ql))S.ctx.order=null;
   if(m&&S.ctx.pending&&(intent==='faq'||ql.replace(/order|#|lh\s*-?\s*\d{5}|\s|\.|,/g,'')===''))intent=S.ctx.pending;
   S.ctx.pending=null;T.intent=intent;
-  const conf={wait:.95,greeting:.99,thanks:.99,human:.97,upset:.9,damaged:.93,cancel:.95,return:.94,track:.95,product:.9,address:.92,account:.95,faq:.8}[intent];
+  const conf={wait:.95,greeting:.99,thanks:.99,human:.97,upset:.9,damaged:.93,cancel:.95,return:.94,track:.95,product:.9,address:.92,account:.95,faq:.8,bye:.99,ack:.98,capabilities:.97,bot:.97,contact:.93,missing:.92,discount:.9,change:.93,recommend:.88,productinfo:.9}[intent]||.85;
   traceEv('think','Understood request','Intent: '+intent.replace('_',' ')+' · confidence '+Math.round(conf*100)+'%',Math.round(60+Math.random()*80));
   if(m)S.ctx.order=normNo(m[0]);
-  const needOrder=['damaged','cancel','return','track','address'].includes(intent);
+  const needOrder=['damaged','cancel','return','track','address','missing','change'].includes(intent);
   let o=null;
   if(needOrder&&S.ctx.order){o=runTool('lookup_order',{order_number:S.ctx.order});if(!o.found){S.ctx.order=null;out.text="I couldn't find order "+o.order_number+". Could you double-check the number? It's in your confirmation email and looks like LH-12345.";out.resolved=false;return out}out.cards.push({type:'order',o})}
   const kb=(query,ids)=>{const r=runTool('search_help_center',{query});const keep=r.length?r.filter(x=>!ids||ids.includes(x.id)):[];(keep.length?keep:r.length?[r[0]]:[]).forEach(x=>out.src.push(x.id));return Array.isArray(r)?r:[]};
@@ -798,6 +813,33 @@ function localAgent(q){
   switch(intent){
   case'greeting':out.text='Hi! I\'m the Larkfield Home assistant. I can track an order, start a return, cancel an order or answer questions about shipping, products and policies. What can I do for you?';return out;
   case'thanks':out.text='You\'re welcome! Is there anything else I can help with?';out.csat=true;return out;
+  case'bye':out.text='Thanks for chatting with Larkfield Home. Have a lovely day, and come back any time.';out.csat=!S.chat.some(c=>c.csatDone);out.sug='done';return out;
+  case'ack':out.text='Great. Is there anything else I can help with?';out.sug='done';return out;
+  case'capabilities':out.sug='start';out.text='I can track an order, start a return, cancel an order that hasn\'t shipped, check stock and prices, and answer questions about shipping, payments and warranties. For anything I can\'t solve, I pass you to our team with a summary so you don\'t repeat yourself. What would you like to do?';return out;
+  case'bot':out.text='Yes, I\'m Larkfield Home\'s AI assistant. I can solve most order questions straight away, and I can bring in a person from our team whenever you like. Just say "talk to a person".';return out;
+  case'contact':kb('contact support','KB-703'.split());out.text='You\'re in the right place: this chat answers 24/7, and I can bring in our team any time. You can also email help@larkfieldhome.example and the team replies within 1 business day. We don\'t offer phone support, but the team can call you back on urgent cases.';return out;
+  case'discount':kb('discount code','KB-504'.split());out.text='You can enter a discount code at checkout, one code per order. Codes can\'t be added after an order is placed and don\'t apply to gift cards. If you sign up for our newsletter, you\'ll get 10% off your first order.';return out;
+  case'recommend':{
+    const bm=ql.match(/\$\s?(\d{2,4})|(\d{2,4})\s?(dollars|usd)|under\s+(\d{2,4})/);const budget=bm?+(bm[1]||bm[2]||bm[4]):null;
+    let picks=PRODUCTS.filter(p=>p.sku!=='GC-50'&&p.stock>0&&(!budget||p.price<=budget)).sort((a,b)=>b.price-a.price).slice(0,3);
+    if(!picks.length){out.text='I couldn\'t find anything in stock'+(budget?' under '+money(budget):'')+', but a Larkfield gift card works for any amount from $25 and never expires.';return out}
+    picks.slice(0,2).forEach(p=>out.cards.push({type:'product',p:runTool('check_product',{query:p.name})[0]}));
+    out.text='A few popular picks'+(budget?' under '+money(budget):'')+': '+picks.map(p=>'the '+p.name.split(',')[0]+' ('+money(p.price)+')').join(', ').replace(/, ([^,]*)$/,' and $1')+'. If you\'re not sure, a Larkfield gift card from $25 never expires.';out.sug='product';return out}
+  case'productinfo':{
+    const r=runTool('check_product',{query:q});if(!Array.isArray(r)||!r.length){out.text='I couldn\'t find that product. Could you tell me its name?';return out}
+    const p=r[0];out.cards.push({type:'product',p});const d=p.details.replace(/\.$/,'');
+    const sq=ql.match(/(\w+)[ -]safe/);const yes=sq&&new RegExp(sq[1]+'[ -]?(and [a-z]+ )?safe','i').test(p.details);
+    out.text=(yes?'Yes. ':'')+'Here are the details for the '+p.name.split(',')[0]+': '+d.charAt(0).toLowerCase()+d.slice(1)+'. It\'s '+money(p.price)+' and '+(p.in_stock?'in stock':'out of stock right now')+'.';out.sug='product';return out}
+  case'missing':{
+    if(!o)return ask();
+    if(o.status==='Delivered'){kb('marked delivered missing package','KB-104'.split());const t=esc('Package missing','Order '+o.order_number+' shows delivered on '+o.delivered+' but the customer says it has not arrived. Tracking '+o.tracking_number+'.','high','Open a carrier claim and offer a replacement or refund.');out.text='I\'m sorry, that\'s worrying. Order '+o.order_number+' shows as delivered on '+o.delivered+'. Carriers sometimes leave parcels with a neighbour or out of sight, so it\'s worth a quick look. I\'ve also opened ticket '+t.ticket+' as high priority, so if it doesn\'t turn up our team will open a carrier claim and send a replacement or refund.';return out}
+    if(o.status==='Processing'){out.text='Order '+o.order_number+' hasn\'t shipped yet, so it\'s still with us. You\'ll get a tracking email as soon as it leaves our warehouse.';return out}
+    kb('tracking order','KB-102'.split());out.text='Order '+o.order_number+' is still on its way: it shipped on '+o.shipped+' and is due '+o.estimated_delivery+'. Tracking can take up to 24 hours to update. If it isn\'t there by then, message me and I\'ll open an investigation with the carrier. Tracking number: '+o.tracking_number+'.';return out}
+  case'change':{
+    if(!o)return ask();kb('cancel change order','KB-301'.split());
+    if(o.status==='Processing'){const mins=(now-O[o.order_number].placed)/MIN;if(mins<=120){const t=esc('Order change','Customer wants to change order '+o.order_number+' (placed '+Math.round(mins)+' min ago, still processing). Customer wrote: "'+q.slice(0,120)+'"','high','Confirm the change with the customer and update before packing.');out.text='Order '+o.order_number+' is still inside the 2 hour change window. I\'ve flagged it for our team as ticket '+t.ticket+', so just tell me what you\'d like to change and they\'ll update it before it\'s packed.';return out}
+      out.text='Order '+o.order_number+' was placed more than 2 hours ago, so it may already be packed and can\'t be changed. Once it arrives you can return anything you don\'t want within 30 days, and I can set that up for you.';return out}
+    out.text='Order '+o.order_number+' has already '+(o.status==='Delivered'?'been delivered':'shipped')+', so it can\'t be changed. You can return items within 30 days of delivery, and I can start that for you right here.';return out}
   case'account':kb('password account','KB-702'.split());out.text='You can reset your password from the sign-in page by choosing Forgot password. For your security I can\'t change account emails or passwords in chat.';return out;
   case'wait':{const t=S.tickets.find(x=>x.status==='Open');kb('support hours','KB-701'.split());out.text='Your case is ticket '+t.id+' and it\'s marked '+(t.priority==='high'?'high priority, so our team aims to reply within 4 business hours':'normal priority, so our team aims to reply within 1 business day')+'. You\'ll get the reply right here and by email, so there\'s no need to keep this window open.';out.resolved=false;out.sug='escalated';return out}
   case'human':case'upset':{
@@ -825,7 +867,10 @@ function localAgent(q){
     if(o.status==='Processing'){const t=esc('Address change','Customer wants to change the delivery address on '+o.order_number+' (still processing).','high','Confirm the new address with the customer and update before packing.');out.text='Order '+o.order_number+' hasn\'t shipped, so the address can still be changed. I\'ve flagged it for our fulfilment team as ticket '+t.ticket+'. Please reply with the new address and they\'ll update it before it\'s packed.';return out}
     out.text='Order '+o.order_number+' has already shipped, so we can\'t change the address now. The carrier may let you redirect it from the tracking page using tracking number '+(o.tracking_number||'in your shipping email')+'.';return out}
   case'damaged':{
+    if(/wrong/.test(ql))S.ctx.wrong=1;
     if(!o)return ask();
+    const W=S.ctx.wrong;S.ctx.wrong=0;
+    if(W){kb('damaged wrong item photo','KB-204'.split());const t=esc('Wrong item','Customer received the wrong item on '+o.order_number+' (delivered '+(o.delivered||'n/a')+').','high','Check the packing record and ship the correct item free.');out.sug='damaged';out.text='I\'m so sorry we sent the wrong item on order '+o.order_number+'. Could you send a photo of what arrived using the paperclip below? I\'ve opened ticket '+t.ticket+' as high priority, and our team will reply within 4 business hours to send the right item free. You won\'t pay return shipping.';return out}
     const it=o.items.find(i=>ql.includes(i.name.split(' ')[1]?.toLowerCase()||'#'))||o.items.find(i=>tok(i.name).some(w=>tok(ql).includes(w)))||o.items[0];
     if(o.days_since_delivery>7&&it.category==='Small appliances'){kb('warranty appliance fault','KB-401'.split());const t=esc('Warranty claim',it.name+' on '+o.order_number+' has a fault. Delivered '+o.delivered+', within the 2 year warranty.','normal','Request a short video of the fault, then send a replacement.');out.text='Your '+it.name.split(',')[0]+' is covered by our 2 year warranty. I\'ve opened warranty claim '+t.ticket+'. Our team will reply '+t.response_target+' and may ask for a short video of the fault.';return out}
     kb('damaged wrong item photo','KB-204'.split());
@@ -851,11 +896,15 @@ function localAgent(q){
     else out.text='Yes, the '+p.name.split(',')[0]+' is '+(p.stock_level==='In stock'?'in stock':'available, with '+p.stock_level.toLowerCase())+' at '+money(p.price)+'. '+p.details;
     return out}
   default:{
+    if(/final sale/.test(ql)){kb('final sale return','KB-201'.split());out.text='Items marked final sale can\'t be returned. If one arrived damaged or we sent the wrong item, tell me and our team will sort it out.';return out}
     const h=kb(q);
+    if((!h.length||h[0].score<1.4)&&(tok(q).length<2||!/[aeiou]/.test(ql))){out.sug='start';out.resolved=false;out.text='Sorry, I didn\'t quite catch that. I can track an order, start a return, check a product or answer questions about shipping and policies. Could you say it another way, or shall I bring in a person?';return out}
     if(!h.length||h[0].score<1.4){out.src=[];const t=esc('Not covered by the help center','Customer asked: "'+q.slice(0,160)+'"','normal','Answer the customer and consider adding a help article.');out.text='That\'s not something our help center covers, and I\'d rather not guess. I\'ve passed your question to our team as ticket '+t.ticket+', and they\'ll reply '+t.response_target+'.';return out}
     out.src=[h[0].id];const qw=new Set(expand(q));
     const sents=h[0].text.split(/(?<=\.)\s/);
-    out.text=sents.map((s,i)=>({s,i,sc:tok(s).filter(w=>qw.has(w)).length})).sort((a,b)=>b.sc-a.sc||a.i-b.i).slice(0,2).sort((a,b)=>a.i-b.i).map(x=>x.s).join(' ');
+    const sc=sents.map((s,i)=>({s,i,sc:tok(s).filter(w=>qw.has(w)).length}));const mx=Math.max(...sc.map(x=>x.sc));
+    let pick=mx>0?sc.filter(x=>x.sc===mx):[];if(pick.length<2)pick=sc.slice().sort((a,b)=>b.sc-a.sc||a.i-b.i).slice(0,pick.length?(pick[0].i===0?2:1):2);
+    out.text=pick.slice(0,2).sort((a,b)=>a.i-b.i).map(x=>x.s).join(' ');
     return out}
   }
 }
@@ -928,16 +977,16 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function seen(ub,uc){uc.seen=true;const m=ub.bub.querySelector('.meta');if(m)m.textContent=uc.at+' · Seen'}
 function statusFor(q){const ql=q.toLowerCase().trim(),i=intentOf(ql),m=q.match(/\bLH\s*-?\s*\d{5}\b/i),no=m?normNo(m[0]):S.ctx.order;
   if(m&&S.ctx.pending)return'Looking up order '+no;
-  return({track:no?'Looking up order '+no:'Reading your message',return:no?'Checking the return policy for '+no:'Reading your message',cancel:no?'Checking order '+no:'Reading your message',damaged:no?'Opening a case for our team':'Reading your message',address:no?'Checking order '+no:'Reading your message',product:'Checking stock',human:'Bringing in our team',upset:'Bringing in our team',wait:'Checking your ticket',account:'Searching the help center',faq:'Searching the help center'})[i]||'Typing'}
-const INAMES={track:'Order tracking',return:'Returns and refunds',cancel:'Cancellations',damaged:'Damaged items',product:'Product questions',faq:'Policy questions',human:'Asked for a person',upset:'Complaints',address:'Address changes',account:'Account help',wait:'Ticket follow-up',greeting:'Greetings',thanks:'Thanks',ai:'Handled by AI'};
+  return({track:no?'Looking up order '+no:'Reading your message',return:no?'Checking the return policy for '+no:'Reading your message',cancel:no?'Checking order '+no:'Reading your message',damaged:no?'Opening a case for our team':'Reading your message',address:no?'Checking order '+no:'Reading your message',product:'Checking stock',human:'Bringing in our team',upset:'Bringing in our team',wait:'Checking your ticket',account:'Searching the help center',faq:'Searching the help center',contact:'Searching the help center',discount:'Searching the help center',missing:no?'Looking up order '+no:'Reading your message',change:no?'Checking order '+no:'Reading your message',recommend:'Checking the catalogue',productinfo:'Checking the catalogue'})[i]||'Typing'}
+const INAMES={track:'Order tracking',return:'Returns and refunds',cancel:'Cancellations',damaged:'Damaged items',product:'Product questions',faq:'Policy questions',human:'Asked for a person',upset:'Complaints',address:'Address changes',account:'Account help',wait:'Ticket follow-up',greeting:'Greetings',thanks:'Thanks',ai:'Handled by AI',bye:'Goodbyes',ack:'Acknowledgements',capabilities:'What the agent does',bot:'Asked if AI',contact:'Contact details',missing:'Missing parcels',discount:'Discount codes',change:'Order changes',recommend:'Gift ideas',productinfo:'Product questions'};
 function sugKey(out){
   if(out.sug)return out.sug;const i=out.intent,cards=out.cards||[];
-  if(i==='product')return'product';
-  if(i==='thanks')return'done';
+  if(i==='product'||i==='productinfo'||i==='recommend')return'product';
+  if(i==='thanks'||i==='bye'||i==='ack')return'done';
   if(i==='return'&&cards.some(c=>c.type==='return'))return'returned';
   if(i==='cancel'&&cards.some(c=>c.type==='cancel'))return'cancelled';
   if(i==='human'||i==='upset'||(!out.resolved&&S.tickets.some(t=>t.status==='Open')))return'escalated';
-  if(['track','return','cancel','address','damaged'].includes(i)&&S.ctx.order&&O[S.ctx.order]){const v=orderView(O[S.ctx.order]);if(v.status==='Cancelled')return'cancelled';if(v.business_days_late)return'late';if(v.status==='Delivered')return'delivered';return'shipped'}
+  if(['track','return','cancel','address','damaged','missing','change'].includes(i)&&S.ctx.order&&O[S.ctx.order]){const v=orderView(O[S.ctx.order]);if(v.status==='Cancelled')return'cancelled';if(v.business_days_late)return'late';if(v.status==='Delivered')return'delivered';return'shipped'}
   if(i==='greeting')return'start';
   return'faq';
 }
@@ -988,7 +1037,7 @@ function renderCopilot(){
   const c=$('copilot');c.textContent='';const us=S.chat.filter(x=>x.role==='u');if(!us.length)return;
   const h=el('div','cph');h.innerHTML='<svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>';h.append(el('span',null,'AI summary'),el('span','small','Updated '+time()));c.append(h);
   const b=el('div','cpb');const ul=el('ul');const li=t=>ul.append(el('li',null,t));
-  const topics=Object.keys(S.stats.intents).filter(k=>!['greeting','thanks','wait'].includes(k)).map(k=>INAMES[k]||k);
+  const topics=Object.keys(S.stats.intents).filter(k=>!['greeting','thanks','wait','bye','ack'].includes(k)).map(k=>INAMES[k]||k);
   if(topics.length)li('Asked about: '+topics.join(', ').toLowerCase()+'.');
   const no=S.ctx.order;if(no&&O[no]){const v=orderView(O[no]);li('Order '+no+': '+(v.business_days_late?'delayed '+v.business_days_late+' business day'+(v.business_days_late>1?'s':''):v.status.toLowerCase())+(v.delivered?' on '+v.delivered:'')+' · '+v.items.map(i=>i.name.split(',')[0]).join(', ')+'.')}
   Object.values(S.returns).forEach(r=>li('AI started return '+r.rma+' for the '+r.item.split(',')[0].toLowerCase()+', refund '+money(r.refund_amount)+'.'));
@@ -1100,7 +1149,7 @@ async function send(raw){
   if(!out.src.length)src.forEach(i=>{const a=S.kb.find(k=>k.id===i);if(a)a.used++});
   S.chat.push({role:'a',text:b.b.textContent,src,cards:out.cards,csat:!!out.csat,at:time()});
   traceEv('reply','Replied to customer',(out.resolved?'Resolved in chat':'Handed to a person')+(src.length?' · cites '+src.join(', '):''),null);
-  const s=S.stats;if(!['greeting','thanks'].includes(out.intent)){s.turns++;if(out.resolved)s.resolved++;s.intents[out.intent]=(s.intents[out.intent]||0)+1}s.rt.push(performance.now()-T.t0);
+  const s=S.stats;if(!['greeting','thanks','bye','ack'].includes(out.intent)){s.turns++;if(out.resolved)s.resolved++;s.intents[out.intent]=(s.intents[out.intent]||0)+1}s.rt.push(performance.now()-T.t0);
   S.sug=sugKey(out);
   endTurn(out.resolved);renderIns();renderOrders();renderEsc();if(!$('p-kb').hidden)renderKB();renderQR();
 }
