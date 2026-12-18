@@ -211,7 +211,8 @@ body[data-view=customer] .tv,body[data-view=team] .cv{display:none!important}
 #convmsgs .csat,#convmsgs .excerpt{display:none}
 #p-conv{display:flex;flex-direction:column;padding-bottom:0}
 #p-conv[hidden]{display:none}
-#convmsgs{flex:1}
+#convmsgs{flex:1 0 auto}
+#p-conv>*{flex-shrink:0}
 .tdock{position:sticky;bottom:0;margin:14px -18px 0;padding:12px 18px 14px;background:var(--panel);border-top:1px solid var(--line)}
 .tidle{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);flex-wrap:wrap}
 .tidle .ic{color:var(--blue);flex:none}
@@ -716,7 +717,7 @@ function localAgent(q){
     kb('damaged wrong item photo','KB-204'.split());
     const t=esc('Damaged item',it.name+' on '+o.order_number+' arrived damaged (delivered '+(o.delivered||'n/a')+'). Customer wrote: "'+q.slice(0,120)+'"','high','Review the photo and ship a free replacement.');
     if(S.tickets[0].photo){out.sug='escalated';out.text='I\'m so sorry your '+it.name.split(',')[0]+' arrived damaged. I\'ve opened ticket '+t.ticket+' as high priority with your photo attached, so our team can see the damage straight away. They\'ll send a free replacement or a full refund, and you won\'t need to send it back unless they ask.';return out}
-    out.sug='damaged';out.text='I\'m so sorry your '+it.name.split(',')[0]+' arrived damaged. Could you send a photo of the damage using the paperclip below? I\'ve opened ticket '+t.ticket+' as high priority, and our team will send a free replacement or a full refund, usually within 1 business day. You won\'t need to send it back unless we ask.';return out}
+    out.sug='damaged';out.text='I\'m so sorry your '+it.name.split(',')[0]+' arrived damaged. Could you send a photo of the damage using the paperclip below? I\'ve opened ticket '+t.ticket+' as high priority, and our team will reply within 4 business hours with a free replacement or a full refund. You won\'t need to send it back unless we ask.';return out}
   case'return':{
     if(!o)return ask();
     if(o.status!=='Delivered'){kb('return policy','KB-201'.split());out.text='Order '+o.order_number+' hasn\'t been delivered yet. Once it arrives you\'ll have 30 days to return it, and I can set that up for you.'+(o.status==='Processing'?' Since it\'s still processing, I can also try to cancel it instead.':'');out.resolved=true;return out}
@@ -836,7 +837,7 @@ function renderQR(){
 function lock(on){busy=on;$('send').disabled=on;$('attach').disabled=on}
 function endTurn(resolved,team){T.done=true;T.resolved=resolved;T.team=!!team;T.dur=performance.now()-T.t0;S.trace.push(T);T=null;statusEl=null;renderTrace();renderKpis();renderCopilot();convState();lock(false)}
 async function sendPhoto(url,sample){
-  if(busy)return;lock(true);
+  if(busy)return;lock(true);$('qr').textContent='';
   T={q:sample?'Sent a sample photo':'Sent a photo',at:time(),ev:[],tools:[],t0:performance.now(),done:false};
   const uc={role:'u',text:'',img:url,sample:!!sample,at:time()};S.chat.push(uc);const ub=bubble('u','',{img:url,sample});
   traceEv('guard','Photo received','Kept inside this support chat and the ticket, nowhere else',3);
