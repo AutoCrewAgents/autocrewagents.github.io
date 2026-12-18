@@ -70,7 +70,7 @@
       const code = linkBtn(d.repo, "Code on GitHub", "btn-line");
       const live = linkBtn(d.live, "Try it live", "btn-accent");
       return `<article class="card demo">
-        <div class="media-wrap">${media(d.media, d.title)}</div>
+        <div class="media-wrap">${media(d.media, d.title)}${d.live && !isPh(d.live) ? '<span class="live-badge"><span class="live-dot"></span>Live demo</span>' : ""}</div>
         <div class="demo-body">
           <p class="tags">${(d.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</p>
           <h3>${txt(d.title)}</h3>
@@ -83,8 +83,32 @@
 
   // Proof
   set("stats", (S.stats || [])
-    .map((s) => `<div class="stat"><strong>${txt(s.value)}</strong><span>${txt(s.label)}</span></div>`)
+    .map((s) => `<div class="stat"><strong><span class="num" data-to="${esc(raw(s.value))}">${txt(s.value)}</span>${s.unit ? `<small>${esc(s.unit)}</small>` : ""}</strong><span>${txt(s.label)}</span></div>`)
     .join(""));
+  // Numbers count up once when the strip comes into view
+  const countUp = (el) => {
+    const t = el.dataset.to || "";
+    const m = t.match(/^([^\d]*)([\d,]*\.?\d+)(.*)$/);
+    if (!m) return;
+    const end = parseFloat(m[2].replace(/,/g, ""));
+    const dec = (m[2].split(".")[1] || "").length;
+    const comma = m[2].includes(",");
+    const fmt = (v) => (comma ? Math.round(v).toLocaleString("en-US") : v.toFixed(dec));
+    const t0 = performance.now(), dur = 1300;
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = m[1] + fmt(end * e) + m[3];
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const statsEl = document.getElementById("stats");
+  if (statsEl && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const so = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { statsEl.querySelectorAll(".num").forEach(countUp); so.disconnect(); }
+    }, { threshold: 0.4 });
+    so.observe(statsEl);
+  }
   // Client reviews (word for word from Upwork and Freelancer.com)
   const reviews = S.reviews || [];
   const PF = { upwork: ["pf-up", "Upwork"], freelancer: ["pf-fl", "Freelancer.com"] };
@@ -95,14 +119,31 @@
     const who = named ? esc(raw(r.name)) : `${pn} client`;
     const cc = String(r.cc || "").toLowerCase().replace(/[^a-z]/g, "");
     const flag = cc ? `<img class="flag" src="https://flagcdn.com/w40/${cc}.png" width="20" height="15" alt="" loading="lazy">` : "";
-    const where = r.country ? `${flag}${esc(raw(r.country))} · ${esc(raw(r.year))}` : `Review from ${esc(raw(r.year))}`;
+    const where = r.country ? `<span>${flag}${esc(raw(r.country))}</span>` : "";
     const av = named ? `<span class="av av-${(who.charCodeAt(0) || 0) % 4}">${esc(raw(r.name).charAt(0).toUpperCase())}</span>` : `<span class="av av-anon">${person}</span>`;
     return `<figure class="review" data-src="${esc(r.source || "upwork")}">
         <div class="r-top"><span class="stars sm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="r-score">${esc(raw(r.score))}</span><span class="pf ${pc}">${pn}</span></div>
         <blockquote>${esc(raw(r.text)).replace(/\n/g, "<br>")}</blockquote>
-        <figcaption class="r-who">${av}<span class="r-meta"><b>${who}</b><span>${where}</span></span></figcaption>
+        <figcaption class="r-who">${av}<span class="r-meta"><b>${who}</b>${where}</span></figcaption>
       </figure>`;
   };
+  // Featured review, shown large beside the rating summary
+  const feat = reviews.find((r) => r.featured);
+  const sumRow = (x) => {
+    const [pc, pn] = PF[x.source] || PF.upwork;
+    return `<li><span class="pf ${pc}">${pn}</span><span class="rs-score"><b>${esc(x.score)}</b><span class="stars sm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span><span class="rs-note">${esc(x.note)}</span></li>`;
+  };
+  if (feat) {
+    const [fpc, fpn] = PF[feat.source] || PF.upwork;
+    const fcc = String(feat.cc || "").toLowerCase().replace(/[^a-z]/g, "");
+    set("r-spot", `<figure class="spot-quote">
+        <span class="spot-mark" aria-hidden="true">“</span>
+        <blockquote>${esc(raw(feat.text)).replace(/\n/g, " ")}</blockquote>
+        <figcaption class="r-who">${feat.name ? `<span class="av av-0">${esc(raw(feat.name).charAt(0).toUpperCase())}</span>` : `<span class="av av-anon">${person}</span>`}<span class="r-meta"><b>${feat.name ? esc(raw(feat.name)) : `${fpn} client`}</b>${feat.country ? `<span>${fcc ? `<img class="flag" src="https://flagcdn.com/w40/${fcc}.png" width="20" height="15" alt="" loading="lazy">` : ""}${esc(raw(feat.country))}</span>` : ""}</span><span class="pf ${fpc}">${fpn}</span></figcaption>
+      </figure>
+      <aside class="spot-sum"><p class="spot-label">Client ratings</p><ul>${(S.reviewSummary || []).map(sumRow).join("")}</ul></aside>`);
+  } else document.getElementById("r-spot")?.remove();
+  const gridReviews = reviews.filter((r) => !r.featured);
   const count = (f) => reviews.filter((r) => f === "all" || r.source === f).length;
   ["all", "upwork", "freelancer"].forEach((f) => set(`n-${f}`, String(count(f))));
   const rgrid = document.getElementById("reviews-grid");
@@ -115,7 +156,7 @@
     const n = w > 1000 ? 3 : w > 640 ? 2 : 1;
     if (n === rcols && !force) return;
     rcols = n;
-    const list = reviews.filter((r) => rfilter === "all" || r.source === rfilter).map(card);
+    const list = gridReviews.filter((r) => rfilter === "all" || r.source === rfilter).map(card);
     const cols = Array.from({ length: n }, () => []);
     list.forEach((c, i) => cols[i % n].push(c));
     rgrid.innerHTML = cols.map((c) => `<div class="r-col">${c.join("")}</div>`).join("");

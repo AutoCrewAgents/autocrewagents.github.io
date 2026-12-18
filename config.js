@@ -21,14 +21,20 @@ window.SITE = {
   bookCall: "#contact",
 
   // Short facts under the hero. Figures come from the founder's profiles and his own numbers.
-  heroFacts: ["$80K+ worth of projects delivered", "100+ projects", "100% Job Success Score", "6+ years in ML and AI"],
+  heroFacts: ["80,000+ USD worth of projects delivered", "100+ projects", "100% Job Success Score", "6+ years in ML and AI"],
 
   // Rating line next to the stars in the hero, from the Upwork and Freelancer.com profiles.
   heroRating: "4.8 on Upwork and 4.9 on Freelancer.com, from 188 client reviews",
 
-  // Numbers in the proof strip under the hero, from the founder's profiles (Dec 2026).
+  // Rating summary beside the featured review, from the founder's profiles (Dec 2026).
+  reviewSummary: [
+    { source: "upwork", score: "4.8", note: "79 reviews and a 100% Job Success Score" },
+    { source: "freelancer", score: "4.9", note: "109 reviews" },
+  ],
+
+  // Numbers in the proof strip under the hero (unit shows small after the number), from the founder's profiles (Dec 2026).
   stats: [
-    { value: "$80K+", label: "worth of projects delivered" },
+    { value: "80,000+", unit: "USD", label: "worth of projects delivered" },
     { value: "188", label: "client reviews on Upwork and Freelancer.com" },
     { value: "4.8", label: "average rating on Upwork, from 79 reviews" },
     { value: "4.9", label: "average rating on Freelancer.com, from 109 reviews" },
@@ -81,31 +87,32 @@ window.SITE = {
 
   // Client reviews, word for word from the founder's profiles. Never edit the words.
   //   source: "upwork" or "freelancer"
+  //   featured: true shows that review large at the top of the section.
   //   name, country, cc (two-letter country code for the flag): only where the platform shows them publicly.
   //   Freelancer.com shows each client's username and country. Upwork's public reviews show neither,
   //   so Upwork reviews are labelled "Upwork client".
   reviews: [
-    {"text": "Nagaraju did a superb job and I am really impressed with his knowledge in ML,\nin addition, He clearly understood the problem.\nI will work with him again.", "name": "Shrikhar", "country": "United States", "cc": "us", "score": "5.0", "year": "2021", "source": "freelancer"},
-    {"text": "He is a very smart professional who shows a great ability to work under pressure. He solved my task perfectly within the estimated timeframe, and even managed to deliver it ahead of schedule. I recommend him 100% for any computer vision work or project", "score": "5.0", "year": "2026", "source": "upwork"},
-    {"text": "Nagaraju exhibited outstanding quality of work in his recent classification project, showcasing strong problem-solving skills and a deep understanding of machine learning concepts. His communication was excellent, ensuring that project requirements were met. He maintained a high level of professionalism throughout the project, meeting deadlines and collaborating effectively with the team.", "name": "estevampire1", "country": "United States", "cc": "us", "score": "5.0", "year": "2024", "source": "freelancer"},
-    {"text": "Naga Raju did an outstanding job on our Data Analytics project. His professionalism and attention to detail exceeded our expectations, and he was incredibly cooperative and quick to respond whenever needed. Working with Naga Raju was a breeze – he truly went above and beyond!", "score": "5.0", "year": "2025", "source": "upwork"},
-    {"text": "Very good freelancer, very intelligent and straight to the task. No time wasting with him, so definitely recommended.", "name": "rocknestltd", "country": "United Arab Emirates", "cc": "ae", "score": "5.0", "year": "2022", "source": "freelancer"},
-    {"text": "I've made best decision by hiring Raju for this project. This is the second time I've hired him and he delivered everything as expected. I have already hired him for another project. This guy is knowledgeable, time efficient and responsive.", "score": "5.0", "year": "2025", "source": "upwork"},
-    {"text": "Nagaraju completed the project before the given deadline and fulfilled all the requirements. He maintained proper communication throughout the project. Highly recommended.", "name": "thetestcase7", "country": "Cyprus", "cc": "cy", "score": "5.0", "year": "2023", "source": "freelancer"},
-    {"text": "Raju did an excellent job, delivering a well-explained and well-executed project that showcases his great skills in the field. He also provided valuable feedback on my initial ideas, which significantly improved the project's outcome. I highly recommend him 100%.", "score": "4.7", "year": "2024", "source": "upwork"},
-    {"text": "Good work, did what I asked. Good knowledge of R and data science", "name": "GunnersAFC", "country": "United Kingdom", "cc": "gb", "score": "5.0", "year": "2024", "source": "freelancer"},
-    {"text": "It was good experience working with Raju - he quickly wrapped up our project as per the delivery schedule and stuck to the scope. We had provided a detailed document and his code fully met the project requirements. My team members and I already have another project lined up for him. We are looking forward to utilizing his coding expertise. Thank you for helping us.", "score": "5.0", "year": "2024", "source": "upwork"},
-    {"text": "He knows his stuff. Very clear and well explained.", "name": "reiame", "country": "Germany", "cc": "de", "score": "5.0", "year": "2024", "source": "freelancer"},
-    {"text": "Great work! I tested out multiple freelancers for my project and I found Dasari to give the best results. Impressive work!", "score": "5.0", "year": "2023", "source": "upwork"},
-    {"text": "Very helpful and professional. I will work with him again", "name": "TutorYourNeed", "country": "United States", "cc": "us", "score": "5.0", "year": "2023", "source": "freelancer"},
-    {"text": "Raju delivered good work on this biomedical machine learning project and I enjoyed working with him. His communication was top-notch, he met all deadlines, and his skills were reasonably strong. I enjoyed working with Raju and will likely have additional jobs for him in the future.", "score": "5.0", "year": "2024", "source": "upwork"},
-    {"text": "top notch work. Definitely will hire him again.", "name": "awadk", "country": "Saudi Arabia", "cc": "sa", "score": "5.0", "year": "2023", "source": "freelancer"},
-    {"text": "Nagaraju is very passionate about new projects and conducted thorough research to meet my request. He is highly skilled in Machine Learning and Deep Learning projects. I would definitely recommend him for such work, as he did a great job.", "score": "5.0", "year": "2024", "source": "upwork"},
-    {"text": "Great experience and good support after delivery. Recomended!", "name": "humammajeed2009", "country": "Romania", "cc": "ro", "score": "5.0", "year": "2022", "source": "freelancer"},
-    {"text": "Working with Nagaraju was great. He was accessible and extremely collaborative on this project. He completed all milestones quickly and ahead of schedule. I will definitely go back to him for my next project.", "score": "5.0", "year": "2021", "source": "upwork"},
-    {"text": "He delivered it on time and with all the requirements that were given. I will recommend others who want projects in Machine Learning to give it to him.", "name": "yaswanthvarma08", "country": "India", "cc": "in", "score": "5.0", "year": "2021", "source": "freelancer"},
-    {"text": "He did the job pretty fast and I did not have trouble understanding the code he wrote because it was pretty clean. I will work with him again in the future.", "score": "5.0", "year": "2024", "source": "upwork"},
-    {"text": "Nagaraju was able to provide a detailed model in Machine learning and implemented the model via coding in Python.", "name": "omike95", "country": "Vietnam", "cc": "vn", "score": "5.0", "year": "2023", "source": "freelancer"},
-    {"text": "He has excellent ML skills. Even with the limited data, he has done his job perfectly on time.\nHe has good communications skills. I would highly appreciate his work and recommend Nagaraju.", "score": "5.0", "year": "2021", "source": "upwork"},
+    {"text": "Nagaraju did a superb job and I am really impressed with his knowledge in ML,\nin addition, He clearly understood the problem.\nI will work with him again.", "name": "Shrikhar", "country": "United States", "cc": "us", "score": "5.0", "source": "freelancer", "featured": true},
+    {"text": "He is a very smart professional who shows a great ability to work under pressure. He solved my task perfectly within the estimated timeframe, and even managed to deliver it ahead of schedule. I recommend him 100% for any computer vision work or project", "score": "5.0", "source": "upwork"},
+    {"text": "Nagaraju exhibited outstanding quality of work in his recent classification project, showcasing strong problem-solving skills and a deep understanding of machine learning concepts. His communication was excellent, ensuring that project requirements were met. He maintained a high level of professionalism throughout the project, meeting deadlines and collaborating effectively with the team.", "name": "estevampire1", "country": "United States", "cc": "us", "score": "5.0", "source": "freelancer"},
+    {"text": "Naga Raju did an outstanding job on our Data Analytics project. His professionalism and attention to detail exceeded our expectations, and he was incredibly cooperative and quick to respond whenever needed. Working with Naga Raju was a breeze – he truly went above and beyond!", "score": "5.0", "source": "upwork"},
+    {"text": "Very good freelancer, very intelligent and straight to the task. No time wasting with him, so definitely recommended.", "name": "rocknestltd", "country": "United Arab Emirates", "cc": "ae", "score": "5.0", "source": "freelancer"},
+    {"text": "I've made best decision by hiring Raju for this project. This is the second time I've hired him and he delivered everything as expected. I have already hired him for another project. This guy is knowledgeable, time efficient and responsive.", "score": "5.0", "source": "upwork"},
+    {"text": "Nagaraju completed the project before the given deadline and fulfilled all the requirements. He maintained proper communication throughout the project. Highly recommended.", "name": "thetestcase7", "country": "Cyprus", "cc": "cy", "score": "5.0", "source": "freelancer"},
+    {"text": "Raju did an excellent job, delivering a well-explained and well-executed project that showcases his great skills in the field. He also provided valuable feedback on my initial ideas, which significantly improved the project's outcome. I highly recommend him 100%.", "score": "4.7", "source": "upwork"},
+    {"text": "Good work, did what I asked. Good knowledge of R and data science", "name": "GunnersAFC", "country": "United Kingdom", "cc": "gb", "score": "5.0", "source": "freelancer"},
+    {"text": "It was good experience working with Raju - he quickly wrapped up our project as per the delivery schedule and stuck to the scope. We had provided a detailed document and his code fully met the project requirements. My team members and I already have another project lined up for him. We are looking forward to utilizing his coding expertise. Thank you for helping us.", "score": "5.0", "source": "upwork"},
+    {"text": "He knows his stuff. Very clear and well explained.", "name": "reiame", "country": "Germany", "cc": "de", "score": "5.0", "source": "freelancer"},
+    {"text": "Great work! I tested out multiple freelancers for my project and I found Dasari to give the best results. Impressive work!", "score": "5.0", "source": "upwork"},
+    {"text": "Very helpful and professional. I will work with him again", "name": "TutorYourNeed", "country": "United States", "cc": "us", "score": "5.0", "source": "freelancer"},
+    {"text": "Raju delivered good work on this biomedical machine learning project and I enjoyed working with him. His communication was top-notch, he met all deadlines, and his skills were reasonably strong. I enjoyed working with Raju and will likely have additional jobs for him in the future.", "score": "5.0", "source": "upwork"},
+    {"text": "top notch work. Definitely will hire him again.", "name": "awadk", "country": "Saudi Arabia", "cc": "sa", "score": "5.0", "source": "freelancer"},
+    {"text": "Nagaraju is very passionate about new projects and conducted thorough research to meet my request. He is highly skilled in Machine Learning and Deep Learning projects. I would definitely recommend him for such work, as he did a great job.", "score": "5.0", "source": "upwork"},
+    {"text": "Great experience and good support after delivery. Recomended!", "name": "humammajeed2009", "country": "Romania", "cc": "ro", "score": "5.0", "source": "freelancer"},
+    {"text": "Working with Nagaraju was great. He was accessible and extremely collaborative on this project. He completed all milestones quickly and ahead of schedule. I will definitely go back to him for my next project.", "score": "5.0", "source": "upwork"},
+    {"text": "He delivered it on time and with all the requirements that were given. I will recommend others who want projects in Machine Learning to give it to him.", "name": "yaswanthvarma08", "country": "India", "cc": "in", "score": "5.0", "source": "freelancer"},
+    {"text": "He did the job pretty fast and I did not have trouble understanding the code he wrote because it was pretty clean. I will work with him again in the future.", "score": "5.0", "source": "upwork"},
+    {"text": "Nagaraju was able to provide a detailed model in Machine learning and implemented the model via coding in Python.", "name": "omike95", "country": "Vietnam", "cc": "vn", "score": "5.0", "source": "freelancer"},
+    {"text": "He has excellent ML skills. Even with the limited data, he has done his job perfectly on time.\nHe has good communications skills. I would highly appreciate his work and recommend Nagaraju.", "score": "5.0", "source": "upwork"},
   ],
 };
