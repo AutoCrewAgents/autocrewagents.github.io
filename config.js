@@ -21,7 +21,7 @@ window.SITE = {
   bookCall: "#contact",
 
   // Short facts under the hero. Figures come from the founder's profiles and his own numbers.
-  heroFacts: ["80,000+ USD worth of projects delivered", "100+ projects", "100% Job Success Score", "6+ years in ML and AI"],
+  heroFacts: ["80,000+ USD worth of projects delivered", "190+ projects completed", "100% Job Success Score", "6+ years in ML and AI"],
 
   // Rating line next to the stars in the hero, from the Upwork and Freelancer.com profiles.
   heroRating: "4.8 on Upwork and 4.9 on Freelancer.com, from 188 client reviews",
@@ -32,13 +32,18 @@ window.SITE = {
     { source: "freelancer", score: "4.9", note: "109 reviews" },
   ],
 
-  // Numbers in the proof strip under the hero (unit shows small after the number), from the founder's profiles (Dec 2026).
+  // Numbers in the proof strip under the hero (unit shows small after the number).
+  //   190+: 118 completed Upwork contracts plus the 80+ projects his Freelancer.com profile states.
+  //   100+: reviews scored 4.5 or higher, counted from Upwork's 75-contract work history (62)
+  //         and the 50 newest Freelancer.com reviews (38); older Freelancer.com reviews not counted.
+  //   4.8: the 4.8 (79 reviews) and 4.9 (109 reviews) platform averages combined, rounded down.
+  //   95% and 80,000+ USD: the founder's own figures., from the founder's profiles (Dec 2026).
   stats: [
     { value: "80,000+", unit: "USD", label: "worth of projects delivered" },
-    { value: "188", label: "client reviews on Upwork and Freelancer.com" },
-    { value: "4.8", label: "average rating on Upwork, from 79 reviews" },
-    { value: "4.9", label: "average rating on Freelancer.com, from 109 reviews" },
-    { value: "100%", label: "Upwork Job Success Score" },
+    { value: "190+", label: "projects completed on Upwork and Freelancer.com" },
+    { value: "100+", label: "client reviews rated 4.5 stars or higher" },
+    { value: "4.8", label: "average client rating, from 188 reviews" },
+    { value: "95%", label: "project completion rate" },
   ],
 
   // Services. icon: chat | agent | flow | model
