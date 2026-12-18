@@ -85,30 +85,50 @@
   set("stats", (S.stats || [])
     .map((s) => `<div class="stat"><strong>${txt(s.value)}</strong><span>${txt(s.label)}</span></div>`)
     .join(""));
-  // Client reviews (word for word from Upwork)
+  // Client reviews (word for word from Upwork and Freelancer.com)
   const reviews = S.reviews || [];
-  const cards = reviews.map((r) => `<figure class="review">
-        <div class="r-top"><span class="stars sm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="r-score">${esc(raw(r.score))}</span></div>
+  const PF = { upwork: ["pf-up", "Upwork"], freelancer: ["pf-fl", "Freelancer.com"] };
+  const person = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.5c1.3-3.3 4-5 7.2-5s5.9 1.7 7.2 5"/></svg>';
+  const card = (r) => {
+    const [pc, pn] = PF[r.source] || PF.upwork;
+    const named = !!r.name;
+    const who = named ? esc(raw(r.name)) : `${pn} client`;
+    const cc = String(r.cc || "").toLowerCase().replace(/[^a-z]/g, "");
+    const flag = cc ? `<img class="flag" src="https://flagcdn.com/w40/${cc}.png" width="20" height="15" alt="" loading="lazy">` : "";
+    const where = r.country ? `${flag}${esc(raw(r.country))} · ${esc(raw(r.year))}` : `Review from ${esc(raw(r.year))}`;
+    const av = named ? `<span class="av av-${(who.charCodeAt(0) || 0) % 4}">${esc(raw(r.name).charAt(0).toUpperCase())}</span>` : `<span class="av av-anon">${person}</span>`;
+    return `<figure class="review" data-src="${esc(r.source || "upwork")}">
+        <div class="r-top"><span class="stars sm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="r-score">${esc(raw(r.score))}</span><span class="pf ${pc}">${pn}</span></div>
         <blockquote>${esc(raw(r.text)).replace(/\n/g, "<br>")}</blockquote>
-        <figcaption><span class="r-src">Upwork review · ${esc(raw(r.year))}</span><span class="r-proj">${esc(raw(r.project))}</span></figcaption>
-      </figure>`);
-  // Fixed columns, filled left to right, so cards never jump when the list opens
+        <figcaption class="r-who">${av}<span class="r-meta"><b>${who}</b><span>${where}</span></span></figcaption>
+      </figure>`;
+  };
+  const count = (f) => reviews.filter((r) => f === "all" || r.source === f).length;
+  ["all", "upwork", "freelancer"].forEach((f) => set(`n-${f}`, String(count(f))));
   const rgrid = document.getElementById("reviews-grid");
-  let rcols = 0;
-  const layoutReviews = () => {
-    if (!rgrid || !cards.length) return;
+  const rsec = document.getElementById("reviews");
+  let rfilter = "all", rcols = 0;
+  // Fixed columns, filled left to right, so cards never jump when the list opens
+  const layoutReviews = (force) => {
+    if (!rgrid || !reviews.length) return;
     const w = window.innerWidth;
     const n = w > 1000 ? 3 : w > 640 ? 2 : 1;
-    if (n === rcols) return;
+    if (n === rcols && !force) return;
     rcols = n;
+    const list = reviews.filter((r) => rfilter === "all" || r.source === rfilter).map(card);
     const cols = Array.from({ length: n }, () => []);
-    cards.forEach((c, i) => cols[i % n].push(c));
+    list.forEach((c, i) => cols[i % n].push(c));
     rgrid.innerHTML = cols.map((c) => `<div class="r-col">${c.join("")}</div>`).join("");
   };
-  layoutReviews();
-  window.addEventListener("resize", layoutReviews);
-  const rsec = document.getElementById("reviews");
+  layoutReviews(true);
+  window.addEventListener("resize", () => layoutReviews(false));
   if (rsec && !reviews.length) rsec.classList.add("no-reviews");
+  document.querySelectorAll(".r-tab").forEach((b) =>
+    b.addEventListener("click", () => {
+      rfilter = b.dataset.f;
+      document.querySelectorAll(".r-tab").forEach((x) => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); });
+      layoutReviews(true);
+    }));
   const rt = document.getElementById("reviews-toggle");
   rt?.addEventListener("click", () => {
     const open = rsec.classList.toggle("open");

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoCrew Agents</title>
-<meta name="claude:search" content="A one-page portfolio website for AutoCrew Agents, a small AI services agency on GitHub Pages. Visitors see three services (chatbots, AI agents and workflow automation) with fixed-quote pricing, nine agent and automation demo builds with designed thumbnails (two live to try), the founder&#39;s real Upwork track record with twelve client reviews quoted word for word, a three-step process and an Upwork contact panel. Light design with an orange accent; the hero shows a centered headline over an example AI agent console.">
+<meta name="claude:search" content="A one-page portfolio website for AutoCrew Agents, a small AI services agency on GitHub Pages. Visitors see three services (chatbots, AI agents and workflow automation) with fixed-quote pricing, nine agent and automation demo builds with designed thumbnails (two live to try), a proof strip with the founder&#39;s real figures ($80K+ of projects, 188 reviews, 4.8 on Upwork, 4.9 on Freelancer.com), twenty-two client reviews from Upwork and Freelancer.com quoted word for word with filter tabs, client handle and country flag where the platform shows them, a three-step process and an Upwork contact panel. Light design with an orange accent; the hero shows a centered headline over an example AI agent console.">
 <meta name="description" content="AI chatbots, agents, RAG, workflow automation and machine learning models for small businesses.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -86,6 +86,13 @@
     </div>
   </section>
 
+  <section class="proof" aria-label="Track record">
+    <div class="wrap">
+      <p class="proof-title">Rated by clients on <span class="pf pf-up">Upwork</span> and <span class="pf pf-fl">Freelancer.com</span></p>
+      <div class="stats reveal" id="stats"></div>
+    </div>
+  </section>
+
   <section id="services" class="band band-alt">
     <div class="wrap">
       <div class="head head-split reveal">
@@ -118,12 +125,19 @@
       <div class="head head-center reveal">
         <p class="kicker">Client reviews</p>
         <h2>Clients come back <em>for more</em></h2>
-        <p class="sub">Word for word from the founder's Upwork profile, where every review and figure can be checked.</p>
+        <p class="sub">Word for word from the founder's Upwork and Freelancer.com profiles, where every review can be checked.</p>
       </div>
-      <div class="stats reveal" id="stats"></div>
+      <div class="r-tabs reveal" role="group" aria-label="Show reviews from">
+        <button type="button" class="r-tab on" data-f="all" aria-pressed="true">All <span id="n-all"></span></button>
+        <button type="button" class="r-tab" data-f="upwork" aria-pressed="false"><i class="pf-dot up"></i>Upwork <span id="n-upwork"></span></button>
+        <button type="button" class="r-tab" data-f="freelancer" aria-pressed="false"><i class="pf-dot fl"></i>Freelancer.com <span id="n-freelancer"></span></button>
+      </div>
       <div class="reviews" id="reviews-grid"></div>
       <div class="reviews-more"><button class="btn btn-line" type="button" id="reviews-toggle">Show all reviews</button></div>
-      <p class="reviews-foot"><a class="btn btn-dark" data-link="upwork">Read all reviews on Upwork <span class="arr" aria-hidden="true">→</span></a></p>
+      <p class="reviews-foot row">
+        <a class="btn btn-dark" data-link="upwork">Read all on Upwork <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-line" data-link="freelancer">Read all on Freelancer.com <span class="arr" aria-hidden="true">→</span></a>
+      </p>
     </div>
   </section>
 
@@ -133,7 +147,7 @@
         <p class="kicker">Process</p>
         <h2>From first call to working AI in <em>three steps</em></h2>
       </div>
-      <ol class="steps reveal">
+      <ol class="steps timeline reveal">
         <li><span class="dot">1</span><h3>Free call</h3><p>We talk through the problem and say honestly whether AI is the right fit. Then you get a fixed quote.</p></li>
         <li><span class="dot">2</span><h3>Build</h3><p>You see a working version early, then we refine it with your feedback.</p></li>
         <li><span class="dot">3</span><h3>Deliver</h3><p>You get the code, setup docs and a short walkthrough video.</p></li>
@@ -152,6 +166,7 @@
             <ul class="contact-list">
               <li class="if-email">Email: <a data-link="email" data-mailto></a></li>
               <li>Upwork: <a data-link="upwork">message us on Upwork</a></li>
+              <li>Freelancer.com: <a data-link="freelancer">see our profile</a></li>
               <li>GitHub: <a data-link="github">see our code</a></li>
             </ul>
           </div>
@@ -185,13 +200,13 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <a class="brand" href="#top"><img class="mark" src="img/icon-256.png" alt="" width="28" height="28"><span data-name></span></a>
-    <span class="row foot-links"><a href="#services">Services</a><a href="#demos">Demos</a><a href="#reviews">Reviews</a><a data-link="github">GitHub</a><a data-link="upwork">Upwork</a><a class="if-email" data-link="email" data-mailto>Email</a></span>
+    <span class="row foot-links"><a href="#services">Services</a><a href="#demos">Demos</a><a href="#reviews">Reviews</a><a data-link="github">GitHub</a><a data-link="upwork">Upwork</a><a data-link="freelancer">Freelancer.com</a><a class="if-email" data-link="email" data-mailto>Email</a></span>
     <span class="foot-copy">© <span id="year"></span> <span data-name></span></span>
   </div>
 </footer>
 
-<script src="config.js?v=6"></script>
-<script src="script.js?v=6"></script>
+<script src="config.js?v=8"></script>
+<script src="script.js?v=8"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
