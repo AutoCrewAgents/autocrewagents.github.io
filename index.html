@@ -8,8 +8,8 @@
 <meta name="description" content="AI chatbots, agents, RAG, workflow automation and machine learning models for small businesses.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -30,17 +30,20 @@
 <main id="top">
 
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span></div>
     <div class="wrap hero-in">
       <div class="hero-text">
-        <h1>An AI crew that handles the busywork for your team.</h1>
+        <p class="eyebrow"><span class="live-dot"></span>AI agents, chatbots and workflow automation</p>
+        <h1>An AI crew that handles the <em>busywork</em> for your team.</h1>
         <p class="lead" data-field="tagline"></p>
-        <div class="row">
-          <a class="btn btn-accent" data-link="bookCall">Get a free quote</a>
-          <a class="btn btn-line" href="#demos">See the demos</a>
+        <div class="row hero-cta">
+          <a class="btn btn-accent btn-lg" data-link="bookCall">Get a free quote <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-line btn-lg" href="#demos">See the demos</a>
         </div>
         <ul class="facts" id="hero-facts"></ul>
       </div>
       <figure class="hero-art" aria-label="Diagram: emails, documents and forms flow into an AI agent, which updates the CRM, drafts replies and sends reports">
+        <div class="art-bar"><span class="dots"><i></i><i></i><i></i></span><span class="art-title">Your workflow</span><span class="art-pill"><span class="live-dot"></span>Running</span></div>
         <svg viewBox="0 0 540 400" role="img">
           <g class="flow">
             <path d="M150 80 C215 80 215 200 250 200"/>
@@ -68,72 +71,89 @@
 
   <section id="services" class="band band-alt">
     <div class="wrap">
-      <h2>What we build</h2>
-      <p class="sub">Three kinds of work, each scoped with you on a free call and quoted before anything starts.</p>
-      <div class="grid g4" id="services-grid"></div>
-      <div class="tools"><span class="tools-label">Built with</span><div class="tool-list" id="tools"></div></div>
+      <div class="head reveal">
+        <p class="kicker">Services</p>
+        <h2>What we <em>build</em></h2>
+        <p class="sub">Three kinds of work, each scoped with you on a free call and quoted before anything starts.</p>
+      </div>
+      <div class="grid g4 reveal" id="services-grid"></div>
+      <div class="tools reveal"><span class="tools-label">Built with</span><div class="tool-list" id="tools"></div></div>
     </div>
   </section>
 
   <section id="demos" class="band">
     <div class="wrap">
-      <h2>Demo builds</h2>
-      <p class="sub">Example projects that show the kind of work we deliver. Open a live demo to try it yourself; the others are on the way.</p>
-      <div class="grid g-demo" id="demos-grid"></div>
+      <div class="head reveal">
+        <p class="kicker">Demos</p>
+        <h2>Demo <em>builds</em></h2>
+        <p class="sub">Example projects that show the kind of work we deliver. Open a live demo to try it yourself; the others are on the way.</p>
+      </div>
+      <div class="grid g-demo reveal" id="demos-grid"></div>
     </div>
   </section>
 
   <section id="proof" class="band band-dark">
     <div class="wrap">
-      <h2>A track record you can check</h2>
-      <p class="sub">The founder has delivered machine learning and AI work on Upwork for 6+ years. Every figure below can be checked on the public Upwork profile.</p>
-      <div class="stats" id="stats"></div>
+      <div class="head reveal">
+        <p class="kicker">Track record</p>
+        <h2>A track record you can <em>check</em></h2>
+        <p class="sub">The founder has delivered machine learning and AI work on Upwork for 6+ years. Every figure below can be checked on the public Upwork profile.</p>
+      </div>
+      <div class="stats reveal" id="stats"></div>
       <div class="grid g3" id="quotes"></div>
-      <a class="btn btn-accent" data-link="upwork">Read the reviews on Upwork</a>
+      <a class="btn btn-dark" data-link="upwork">Read the reviews on Upwork <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </section>
 
   <section id="process" class="band band-alt">
     <div class="wrap">
-      <h2>From first call to working AI in three steps</h2>
-      <ol class="steps">
-        <li><span class="dot"></span><h3>Free call</h3><p>We talk through the problem and say honestly whether AI is the right fit. Then you get a fixed quote.</p></li>
-        <li><span class="dot"></span><h3>Build</h3><p>You see a working version early, then we refine it with your feedback.</p></li>
-        <li><span class="dot"></span><h3>Deliver</h3><p>You get the code, setup docs and a short walkthrough video.</p></li>
+      <div class="head reveal">
+        <p class="kicker">Process</p>
+        <h2>From first call to working AI in <em>three steps</em></h2>
+      </div>
+      <ol class="steps reveal">
+        <li><span class="dot">1</span><h3>Free call</h3><p>We talk through the problem and say honestly whether AI is the right fit. Then you get a fixed quote.</p></li>
+        <li><span class="dot">2</span><h3>Build</h3><p>You see a working version early, then we refine it with your feedback.</p></li>
+        <li><span class="dot">3</span><h3>Deliver</h3><p>You get the code, setup docs and a short walkthrough video.</p></li>
       </ol>
     </div>
   </section>
 
-  <section id="contact" class="band band-accent">
-    <div class="wrap contact-in">
-      <div>
-        <h2>Tell us what is slowing your team down.</h2>
-        <p>Share the task you would hand to an extra pair of hands. We will reply with how we would automate it and a fixed quote.</p>
-        <ul class="contact-list">
-          <li class="if-email">Email: <a data-link="email" data-mailto></a></li>
-          <li>Upwork: <a data-link="upwork">message us on Upwork</a></li>
-          <li>GitHub: <a data-link="github">see our code</a></li>
-        </ul>
-      </div>
-      <form id="contact-form" class="if-email" novalidate>
-        <label for="f-name">Your name</label>
-        <input id="f-name" name="name" autocomplete="name" required>
-        <label for="f-email">Your email</label>
-        <input id="f-email" name="email" type="email" autocomplete="email" required>
-        <label for="f-msg">What do you need?</label>
-        <textarea id="f-msg" name="message" rows="5" required></textarea>
-        <button class="btn btn-dark" type="submit">Write the email</button>
-        <p class="form-note" id="form-note" role="status">This opens your email app with the message filled in.</p>
-      </form>
-      <div class="cta-card if-no-email">
-        <h3>Start on Upwork</h3>
-        <p>Send a message on Upwork with a short description of the task. Payment runs through Upwork's protection, and you only pay for work you approve.</p>
-        <ol class="mini-steps">
-          <li>Open the profile and click Contact</li>
-          <li>Describe the task in a few lines</li>
-          <li>Get a plan and a fixed quote back</li>
-        </ol>
-        <a class="btn btn-accent" data-link="upwork">Message us on Upwork</a>
+  <section id="contact" class="band">
+    <div class="wrap">
+      <div class="contact-panel reveal">
+        <div class="contact-in">
+          <div>
+            <p class="kicker kicker-ink">Contact</p>
+            <h2>Tell us what is slowing your team down.</h2>
+            <p>Share the task you would hand to an extra pair of hands. We will reply with how we would automate it and a fixed quote.</p>
+            <ul class="contact-list">
+              <li class="if-email">Email: <a data-link="email" data-mailto></a></li>
+              <li>Upwork: <a data-link="upwork">message us on Upwork</a></li>
+              <li>GitHub: <a data-link="github">see our code</a></li>
+            </ul>
+          </div>
+          <form id="contact-form" class="if-email" novalidate>
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" autocomplete="name" required>
+            <label for="f-email">Your email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <label for="f-msg">What do you need?</label>
+            <textarea id="f-msg" name="message" rows="5" required></textarea>
+            <button class="btn btn-dark" type="submit">Write the email</button>
+            <p class="form-note" id="form-note" role="status">This opens your email app with the message filled in.</p>
+          </form>
+          <div class="cta-card if-no-email">
+            <h3>Start on Upwork</h3>
+            <p>Send a message on Upwork with a short description of the task. Payment runs through Upwork's protection, and you only pay for work you approve.</p>
+            <ol class="mini-steps">
+              <li>Open the profile and click Contact</li>
+              <li>Describe the task in a few lines</li>
+              <li>Get a plan and a fixed quote back</li>
+            </ol>
+            <a class="btn btn-accent" data-link="upwork">Message us on Upwork <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -142,13 +162,14 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>© <span id="year"></span> <span data-name></span></span>
-    <span class="row"><a data-link="github">GitHub</a><a data-link="upwork">Upwork</a><a class="if-email" data-link="email" data-mailto>Email</a></span>
+    <a class="brand" href="#top"><img class="mark" src="img/icon-256.png" alt="" width="28" height="28"><span data-name></span></a>
+    <span class="row foot-links"><a href="#services">Services</a><a href="#demos">Demos</a><a data-link="github">GitHub</a><a data-link="upwork">Upwork</a><a class="if-email" data-link="email" data-mailto>Email</a></span>
+    <span class="foot-copy">© <span id="year"></span> <span data-name></span></span>
   </div>
 </footer>
 
-<script src="config.js?v=4"></script>
-<script src="script.js?v=3"></script>
+<script src="config.js?v=5"></script>
+<script src="script.js?v=4"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

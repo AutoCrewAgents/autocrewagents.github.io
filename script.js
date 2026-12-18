@@ -117,4 +117,20 @@
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Sections fade in as they scroll into view
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("js-reveal");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    reveals.forEach((el) => io.observe(el));
+  }
+
+  // Nav gets a soft edge once the page scrolls
+  const nav = document.querySelector(".nav");
+  const onScroll = () => nav?.classList.toggle("scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 }
