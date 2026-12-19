@@ -439,3 +439,4 @@ form,.cta-card{--muted:#565b63;--ink:#0f1115}
 .r-rev{margin-top:2px}
 .r-rev .r-track{animation-direction:reverse}
 @media(max-width:640px){.r-rev{margin-top:0}}
+.r-marquee .r-set{align-items:stretch}

@@ -144,8 +144,12 @@
   };
   if (track && reviews.length) {
     if (track2 && reviews.length >= 8) {
-      // Two rows sliding in opposite directions, reviews shared out in turn so each row mixes platforms
-      const a = reviews.filter((_, i) => i % 2 === 0), b = reviews.filter((_, i) => i % 2 === 1);
+      // Two rows sliding in opposite directions: the longer half of the reviews in one row and the shorter
+      // half in the other, so the cards in each row are close in height; each row keeps the mixed platform order
+      const len = (r) => String(r.text || r.quote || r.body || "").length;
+      const cut = [...reviews].map(len).sort((x, y) => y - x)[Math.floor(reviews.length / 2) - 1];
+      let a = reviews.filter((r) => len(r) >= cut), b = reviews.filter((r) => len(r) < cut);
+      if (Math.abs(a.length - b.length) > 2) { a = reviews.filter((_, i) => i % 2 === 0); b = reviews.filter((_, i) => i % 2 === 1); }
       fill(track, a, a.length * 7);
       fill(track2, b, Math.round(b.length * 7.6));
     } else {
