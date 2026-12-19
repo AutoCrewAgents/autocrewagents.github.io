@@ -284,3 +284,6 @@ body.pastdemo .vbar{transform:translateY(-100%);opacity:0;visibility:hidden;poin
 .g3{width:420px;height:320px;background:#ffc6a3;right:-120px;bottom:-160px;opacity:.5}
 @media(prefers-reduced-motion:reduce){.in,.rv{opacity:1!important;transform:none!important}html{scroll-behavior:auto}}
 .kpi span{display:block;line-height:1.3}
+
+/* Logo: AC monogram with stacked name (Dec 19) */
+.wm{display:inline-grid;line-height:1;text-align:left}.wm b{font-weight:800;letter-spacing:-.02em}.wm small{font-size:.52em;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#6b7078;margin-top:.24em}

@@ -450,3 +450,6 @@ form,.cta-card{--muted:#565b63;--ink:#0f1115}
   .r-profiles .pcard{flex:0 0 84%;scroll-snap-align:center}
 }
 @media(max-width:430px){.eb-link{display:none}.eyebrow{padding-right:14px}}
+
+/* Logo: AC monogram with stacked name (Dec 19) */
+.wm{display:inline-grid;line-height:1;text-align:left}.wm b{font-weight:800;letter-spacing:-.02em}.wm small{font-size:.52em;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#6b7078;margin-top:.24em}
