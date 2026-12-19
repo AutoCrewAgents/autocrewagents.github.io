@@ -70,9 +70,9 @@
       const code = linkBtn(d.repo, "Code on GitHub", "btn-line");
       const live = linkBtn(d.live, 'Try it live <span class="arr" aria-hidden="true">→</span>', "btn-live");
       return `<article class="card demo">
-        <div class="media-wrap">${media(d.media, d.title)}${d.live && !isPh(d.live) ? '<span class="live-badge"><span class="live-dot"></span>Live demo</span>' : ""}</div>
+        <div class="media-wrap">${media(d.media, d.title)}</div>
         <div class="demo-body">
-          <p class="tags">${(d.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</p>
+          <p class="tags">${(d.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}${d.live && !isPh(d.live) ? '<span class="live-badge"><span class="live-dot"></span>Live demo</span>' : ""}</p>
           <h3>${txt(d.title)}</h3>
           <p>${txt(d.problem)}</p>
           <p class="row">${code}${live}${code || live ? "" : '<span class="soon">Code coming soon</span>'}</p>

@@ -429,3 +429,8 @@ form,.cta-card{--muted:#565b63;--ink:#0f1115}
 @media(max-width:640px){.band{padding:36px 0}.head{margin-bottom:22px}}
 #process{padding-bottom:clamp(28px,3.2vw,44px)}
 .band-tight{padding-top:clamp(8px,1.5vw,16px)}
+
+/* live badge sits in the tag row so it never covers the preview (Dec 19 polish) */
+.tags{align-items:center}
+.tags .live-badge{position:static;margin-left:auto;padding:3px 10px 3px 9px;font-size:12px;background:#ecfbf2;color:#15803d;border:1px solid #c9f0d8;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.tags .live-dot{padding:0;background:var(--green);border-radius:50%}
