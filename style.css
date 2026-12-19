@@ -456,7 +456,7 @@ form,.cta-card{--muted:#565b63;--ink:#0f1115}
 
 /* Dec 19 changes from Raju: step highlight follows the cursor, tighter blocks, centered footer line */
 .steps:has(li:hover) li .dot,.steps:has(li:focus-within) li .dot{background:var(--ink);color:#fff}
-.steps li:hover .dot,.steps li:focus-within .dot{background:var(--accent);color:#111}
+.steps:has(li:hover) li:hover .dot,.steps:has(li:focus-within) li:focus-within .dot{background:var(--accent);color:#111}
 .steps .dot{transition:background-color .2s ease,color .2s ease}
 .steps li:hover{border-color:rgba(255,79,0,.35)}
 .band{padding:clamp(32px,3.6vw,50px) 0}
