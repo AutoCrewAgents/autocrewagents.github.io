@@ -11,7 +11,7 @@ const w=()=>f.contentWindow,d=()=>f.contentDocument,q=s=>d().querySelector(s),qa
 const sl=ms=>new Promise(r=>setTimeout(r,ms));
 function sc(el){if(typeof el==='string')el=q(el);if(el)el.scrollIntoView({block:'start'});w().scrollBy(0,-70)}
 function click(s){const e=typeof s==='string'?q(s):s;if(e)e.click();return e}
-async function sayIn(inp,form,t,ms){const i=q(inp);i.value=t;i.dispatchEvent(new w().Event('input',{bubbles:true}));q(form).dispatchEvent(new (w().Event)('submit',{cancelable:true,bubbles:true}));await sl(ms||2200)}
+async function sayIn(inp,form,t,ms){const i=q(inp),Ev=w().Event;i.value=t;i.dispatchEvent(new Ev('input',{bubbles:true}));q(form).dispatchEvent(new Ev('submit',{cancelable:true,bubbles:true}));await sl(ms||2200)}
 const FLOWS={
  'voice-receptionist':async()=>{click('#dial');await sl(2600);for(const t of ['do you see kids?','Book a checkup for my child','Monday','9:00 AM','Mia Lee','(555) 014-2290',"That's all, thanks"])await sayIn('#inp','#say',t,2400);click('.vs button[data-v=team]');await sl(400);const dd=q('.cl.new details');if(dd)dd.open=true;sc('.cl.new')},
  'crm-followup':async()=>{click('.qi[data-id="3"]');await sl(600);click('#approve');await sl(4500);sc('#detail .reply')},
@@ -27,9 +27,9 @@ const H=async e=>{if(busy)return;if(e.target&&/INPUT|TEXTAREA/.test(e.target.tag
  else if(k==='w'){W=W===390?1280:390;load()}
  else if(k==='d')sc('#demo');
  else if(k==='t'){const b=q('.vs button[aria-pressed=false]');if(b)b.click()}
- else if(k==='r'&&FLOWS[slugs[si]]){busy=true;upd('running…');try{await FLOWS[slugs[si]]()}catch(x){upd('ERR '+x.message)}busy=false;upd('done')}
+ else if(k==='r'&&FLOWS[slugs[si]]){busy=true;upd('running…');let er='';try{await FLOWS[slugs[si]]()}catch(x){er='ERR '+x.message}busy=false;upd(er||'done')}
  else if(k==='a'){const D=d();const bad=[...D.querySelectorAll('body *')].filter(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.right>D.documentElement.clientWidth+1&&!x.closest('[class*=marquee],[style*=overflow]')&&getComputedStyle(x).position!=='fixed'}).slice(0,6).map(x=>x.tagName+'.'+x.className);upd('overflow: '+(bad.join(' ')||'none'))}
 };addEventListener('keydown',H);f.addEventListener('load',()=>{try{w().addEventListener('keydown',H)}catch(x){}});
 load();
-if(P.get('run')){f.addEventListener('load',async()=>{if(busy||f.dataset.ran)return;f.dataset.ran=1;await sl(1500);busy=true;upd('running…');try{await FLOWS[slugs[si]]()}catch(x){upd('ERR '+x.message)}busy=false;upd('done')})}
+if(P.get('run')){f.addEventListener('load',async()=>{if(busy||f.dataset.ran)return;f.dataset.ran=1;await sl(1500);busy=true;upd('running…');let er='';try{await FLOWS[slugs[si]]()}catch(x){er='ERR '+x.message}busy=false;upd(er||'done')})}
 </script></body></html>
