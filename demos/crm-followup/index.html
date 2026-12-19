@@ -241,7 +241,7 @@ async function open(id,auto){
  S.cur=id;const l=L.find(x=>x.id===id);renderQ();
  const det=$('#detail');
  det.innerHTML=`<div class="dhd"><span class="dav">${l.who.split(' ').map(w=>w[0]).join('')}</span><div><h3>${E(l.co)}</h3><p>${E(l.who)}, ${E(l.role)} · ${E(l.src)} · ${money(l.val)}</p></div><div class="pills"><span class="pill blue">${E(l.stage)}</span><span class="pill ${l.days>=10?'bad':l.days>=5?'warn':'ok'}">Last touch ${l.days} days ago</span></div></div>
- <div class="cols"><div class="box"><h4>History from the CRM</h4><ul class="tl">${l.hist.map(h=>`<li class="${h[2]?'hot':''}"><i></i><div>${E(h[0])}<small>${h[1]} days ago</small></div></li>`).join('')}</ul></div>
+ <div class="cols"><div class="box"><h4>History from the CRM</h4><ul class="tl">${l.hist.map(h=>`<li class="${h[2]?'hot':''}"><i></i><div>${E(h[0])}<small>${h[1]===1?"Yesterday":h[1]+" days ago"}</small></div></li>`).join('')}</ul></div>
  <div class="box"><h4>How likely to buy</h4><div class="score"><div class="gauge" style="--p:${l.score}"><span>${l.score}</span></div><div class="sig">${l.sig.map(s=>`<div>${ic('check')}<span>${E(s)}</span></div>`).join('')}</div></div></div></div>
  <div id="dslot"></div>`;
  if(!auto){ev('tool','db','Read '+l.co+' from the CRM',l.hist.length+' activities · '+l.stage);await sleep(350);ev('think','spark','Scored the lead '+l.score+' out of 100',l.sig[0])}
