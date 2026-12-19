@@ -326,6 +326,7 @@ textarea:focus,input[type=text]:focus{outline:0;border-color:#1b3a8f;box-shadow:
 .rdraft{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;white-space:pre-line;background:var(--alt)}
 .rdraft .lab{margin-bottom:6px}
 .rdraft .rta{display:block;width:100%;min-height:9.5em;border:0;padding:0;margin:0;background:transparent;font:inherit;color:inherit;line-height:1.55;resize:vertical;field-sizing:content;outline:none}
+.rdraft .rta[readonly]{color:var(--muted);cursor:default}
 .rdraft:focus-within{border-color:#1b3a8f;box-shadow:0 0 0 3px rgba(27,58,143,.12);background:#fff}
 .rdraft .lab em{font-style:normal;color:var(--muted);font-weight:500;margin-left:6px;text-transform:none;letter-spacing:0}
 .ract{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -779,9 +780,9 @@ function r4(){if(!S.sent){P().innerHTML=`<div class="empty"><span class="ei">${i
  if(S.jumped)replies();else $('#jump').onclick=jump}
 const REFS=[['Dana','Ruiz','finance lead'],['Tom','Becker','controller'],['Nadia','Petrov','head of finance'],['Chris','Adeyemi','billing manager']];
 async function jump(){if(S.busy)return;S.busy=true;stepper();const b=$('#jump');b.disabled=true;b.innerHTML=ic('spark')+'Reading replies…';
- const types=['interested','referral','question','notnow','unsub','ooo'];
- S.replies=S.sched.slice(0,6).map((x,i)=>{const l=byId(x.id);const t=types[i];const at=addBiz(x.day,i%2?2:1);const r={id:x.id,type:t,at,h:9+((i*3)%8),m:(i*17)%60};
-  if(t==='referral'){const rf=REFS.find(f=>(f[0]+' '+f[1])!==l.cn&&f[2]!==l.ct.toLowerCase());r.ref={fn:rf[0],ln:rf[1],t:rf[2],email:(rf[0]+'.'+rf[1]).toLowerCase()+'@'+l.dom}}
+ const types=['interested','question','unsub','referral','notnow','ooo'];const nr=Math.min(6,S.sched.length>=4?S.sched.length-1:S.sched.length);const used=S.sched.map(x=>byId(x.id).fn);
+ S.replies=S.sched.slice(0,nr).map((x,i)=>{const l=byId(x.id);const t=types[i];const at=addBiz(x.day,i%2?2:1);const r={id:x.id,type:t,at,h:9+((i*3)%8),m:(i*17)%60};
+  if(t==='referral'){const rf=REFS.find(f=>!used.includes(f[0])&&f[2]!==l.ct.toLowerCase())||REFS.find(f=>(f[0]+' '+f[1])!==l.cn);r.ref={fn:rf[0],ln:rf[1],t:rf[2],email:(rf[0]+'.'+rf[1]).toLowerCase()+'@'+l.dom}}
   if(t==='ooo'){r.back=addBiz(at,6);r.back1=addBiz(r.back,1)}
   if(t==='notnow'){const m=new Date(NOW);m.setMonth(m.getMonth()+3,1);while(m.getDay()!==1||!isBiz(m))m.setDate(m.getDate()+1);r.when=m}
   if(t==='interested'){const d1=addBiz(at,1),d2=addBiz(at,2);r.slots=[[d1,10,0],[d1,14,30],[d2,11,0]];r.pick=null}
@@ -806,11 +807,11 @@ function rmsg(r,l){return({
  notnow:()=>`Appreciate it, but we're in the middle of switching systems. Could you try me again in ${MONL[r.when.getMonth()]}?\n\n${l.fn}`,
  unsub:()=>'Please take me off your list.',
  ooo:()=>`I'm out of the office until ${fdd(r.back)} with limited access to email. I'll reply when I'm back.`})[r.type]()}
-function rdraft(r,l){if(r.type==='interested'){const s=r.pick!=null?r.slots[r.pick]:null;return`Hi ${l.fn},\n\nGreat to hear. ${s?`Does ${fdd(s[0])} at ${tm(s[1],s[2])} ${TZ[l.st]} work? I'll send a calendar invite with a video link.`:'[Pick a time below and the agent fills it in.]'}\n\nTalk soon,\nMaya`}
+function rdraft(r,l){if(r.type==='interested'){const s=r.pick!=null?r.slots[r.pick]:null;return`Hi ${l.fn},\n\nGreat to hear. ${s?`Does ${fdd(s[0])} at ${tm(s[1],s[2])} ${TZ[l.st]} work? I'll send a calendar invite with a video link.`:'[Pick one of the times above and the agent fills it in.]'}\n\nTalk soon,\nMaya`}
  if(r.type==='referral')return`To: ${r.ref.fn} ${r.ref.ln} <${r.ref.email}>\nSubject: ${l.fn} suggested I reach out\n\nHi ${r.ref.fn},\n\n${l.fn} mentioned you look after billing at ${l.cs}. ${IND[l.ind].vs} Would a 15 minute call next week be useful?\n\nBest,\nMaya`;
  if(r.type==='question')return`Hi ${l.fn},\n\nGood questions. ${/spreadsheet|paper|check/.test(l.tool)?'Tallyfold would take the place of '+l.tool+': invoices go out on their own, and you see who has paid in one place.':'Tallyfold works alongside '+l.tool+' and syncs both ways, so your books stay where they are and Tallyfold handles the sending and follow-ups.'} Setup usually takes about a week, and we move your open invoices over for you.\n\nPricing depends on how many invoices you send each month, so I'd rather give you a real number than a guess. Would 15 minutes later this week work? I can show it with ${l.cs}'s own numbers.\n\nMaya`;
  if(r.type==='notnow')return`Hi ${l.fn},\n\nCompletely understand. I'll check back in ${MONL[r.when.getMonth()]}. Good luck with the switch.\n\nMaya`;return''}
-const TA=(r,l,i)=>`<textarea class="rta" data-r="${i}" aria-label="Draft reply to ${E(l.cn)}">${E(r.edit!=null&&(r.type!=='interested'||r.editPick===r.pick)?r.edit:rdraft(r,l))}</textarea>`;
+const TA=(r,l,i)=>`<textarea class="rta" data-r="${i}"${r.type==='interested'&&r.pick==null?' readonly':''} aria-label="Draft reply to ${E(l.cn)}">${E(r.edit!=null&&(r.type!=='interested'||r.editPick===r.pick)?r.edit:rdraft(r,l))}</textarea>`;
 function replies(){const box=$('#replies');
  box.innerHTML=S.replies.map((r,i)=>{const l=byId(r.id);const ini=l.fn[0]+l.ln[0];
   const pill={interested:'<span class="pill ok">Interested</span>',referral:'<span class="pill blue">Referred you</span>',question:'<span class="pill blue">Has a question</span>',notnow:'<span class="pill warn">Not now</span>',unsub:'<span class="pill bad">Unsubscribed</span>',ooo:'<span class="pill">Out of office</span>'}[r.type];
@@ -823,7 +824,7 @@ function replies(){const box=$('#replies');
   else if(r.type==='unsub')agent=`<div class="what">${ic('ban')}<span>Added ${E(l.cn)} to your do-not-contact list and cancelled every follow-up. No reply is sent, so there's nothing for you to do.</span></div>`;
   else agent=`<div class="what">${ic('clock')}<span>Auto-reply. Follow-up 1 now goes out ${fdd(r.back1)}, the day after ${E(l.fn)} is back. Nothing for you to do.</span></div>`;
   return`<article class="rc"><div class="rch"><span class="av">${E(ini)}</span><div><b>${E(l.cn)}</b><small>${E(l.co)} · ${fdd(r.at)}, ${tm(r.h,r.m)}</small></div>${pill}</div><div class="rmsg">${E(rmsg(r,l))}</div><div class="ragent">${agent}</div></article>`}).join('')+
-  (S.sched.length>6?`<p class="quiet">${S.sched.length-6} more lead${S.sched.length-6===1?' hasn\'t':'s haven\'t'} replied yet. Their follow-ups go out as planned.</p>`:'');
+  (S.sched.length>S.replies.length?`<p class="quiet">${S.sched.length-S.replies.length} more lead${S.sched.length-S.replies.length===1?' hasn\'t':'s haven\'t'} replied yet. Their follow-ups go out as planned.</p>`:'');
  box.querySelectorAll('.slots button').forEach(b=>b.onclick=()=>{S.replies[+b.dataset.r].pick=+b.dataset.j;replies()});
  box.querySelectorAll('.rta').forEach(t=>t.addEventListener('input',()=>{const r=S.replies[+t.dataset.r];r.edit=t.value;r.editPick=r.pick;r.edited=true}));
  box.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{const r=S.replies[+b.dataset.send],l=byId(r.id);r.state='done';group('Replies');
