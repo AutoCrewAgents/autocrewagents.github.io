@@ -703,6 +703,7 @@ const SUG={
   shipped:['Cancel this order','Change my address','Thanks, that\'s all'],
   delivered:['Start a return','Something arrived damaged','Thanks, that\'s all'],
   late:['Talk to a person','Track another order','Thanks, that\'s all'],
+  exchanged:['When will the new one ship?','Track another order','Thanks, that\'s all'],
   returned:['How long do refunds take?','Return another order','Thanks, that\'s all'],
   cancelled:['How long do refunds take?','Track another order','Thanks, that\'s all'],
   damaged:[{label:'Send a sample photo',act:'photo'},'How long will it take?','Thanks, that\'s all'],
@@ -981,6 +982,7 @@ function localAgent(q){
      const cc=cm?cm[1].replace(/^the\s+/,''):'';
      if(cm&&ok.test(cc)&&!/\b(usa|us|united states|america)\b/.test(cc)){kb('international shipping','KB-601'.split());out.text='Yes, we ship to '+(/^(uk|england|scotland|wales|britain)$/.test(cc)?'the United Kingdom':/^(eu|europe)$/.test(cc)?'the European Union':cc.replace(/\b\w/g,x=>x.toUpperCase()))+'. International orders take 7 to 12 business days, and any duties or taxes are paid on delivery.';return out}
      if(cm&&!/^(my|your|this|that|a|an|me|you|it|them|us|home|house|address|door)\b/.test(cc)){kb('international shipping','KB-601'.split());const c=cc.replace(/\b\w/g,x=>x.toUpperCase());out.text='Sorry, we don\'t ship to '+(/^the\s/.test(cm[1])?'the ':'')+c+' yet. Right now we deliver across the United States, plus Canada, the United Kingdom and the European Union, where orders take 7 to 12 business days. A Larkfield gift card can be sent by email to anyone, anywhere.';return out}}
+    {const ex=Object.entries(S.returns).find(([,r])=>r.refund_amount===0&&/scans/.test(r.label));if(ex&&/(new (one|item|colou?r|size)|replacement|exchange).*(ship|arriv|send|come)|when.*(new one|replacement)/.test(ql)){kb('exchange','KB-204b'.split());out.text='We ship the new '+ex[1].item.split(',')[0]+' the moment the carrier scans your return parcel, so it usually leaves our warehouse the same day you drop it off. You\'ll get a tracking email straight away, and standard delivery takes 3 to 5 business days.';return out}}
     if(/(klarna|afterpay|affirm|pay later|instal?lment|pay in (3|4|three|four))/.test(ql)){kb('payment methods','KB-501'.split());out.text='We don\'t offer pay later plans like that, sorry. At checkout you can pay with Visa, Mastercard, American Express, Apple Pay, PayPal or a Larkfield gift card.';return out}
     if(/final sale/.test(ql)){kb('final sale return','KB-201'.split());out.text='Items marked final sale can\'t be returned. If one arrived damaged or we sent the wrong item, tell me and our team will sort it out.';return out}
     const h=kb(q);
@@ -1063,12 +1065,13 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function seen(ub,uc){uc.seen=true;const m=ub.bub.querySelector('.meta');if(m)m.textContent=uc.at+' · Seen'}
 function statusFor(q){const ql=q.toLowerCase().trim(),i=intentOf(ql),m=q.match(/\bLH\s*-?\s*\d{5}\b/i),no=m?normNo(m[0]):S.ctx.order;
   if(m&&S.ctx.pending)return'Looking up order '+no;
-  return({track:no?'Looking up order '+no:'Reading your message',return:no?'Checking the return policy for '+no:'Reading your message',cancel:no?'Checking order '+no:'Reading your message',damaged:no?'Opening a case for our team':'Reading your message',address:no?'Checking order '+no:'Reading your message',product:'Checking stock',human:'Bringing in our team',upset:'Bringing in our team',wait:'Checking your ticket',account:'Searching the help center',faq:'Searching the help center',contact:'Searching the help center',discount:'Searching the help center',missing:no?'Looking up order '+no:'Reading your message',change:no?'Checking order '+no:'Reading your message',recommend:'Checking the catalogue',productinfo:'Checking the catalogue'})[i]||'Typing'}
+  return({exchange:no?'Setting up an exchange on '+no:'Reading your message',refundstatus:no?'Checking refunds on '+no:'Reading your message',fault:no?'Checking the warranty on '+no:'Reading your message',billing:'Checking your payments',stores:'Searching the help center',track:no?'Looking up order '+no:'Reading your message',return:no?'Checking the return policy for '+no:'Reading your message',cancel:no?'Checking order '+no:'Reading your message',damaged:no?'Opening a case for our team':'Reading your message',address:no?'Checking order '+no:'Reading your message',product:'Checking stock',human:'Bringing in our team',upset:'Bringing in our team',wait:'Checking your ticket',account:'Searching the help center',faq:'Searching the help center',contact:'Searching the help center',discount:'Searching the help center',missing:no?'Looking up order '+no:'Reading your message',change:no?'Checking order '+no:'Reading your message',recommend:'Checking the catalogue',productinfo:'Checking the catalogue'})[i]||'Typing'}
 const INAMES={billing:'Billing questions',exchange:'Exchanges',stores:'Store questions',refundstatus:'Refund status',fault:'Warranty and faults',track:'Order tracking',return:'Returns and refunds',cancel:'Cancellations',damaged:'Damaged items',product:'Product questions',faq:'Policy questions',human:'Asked for a person',upset:'Complaints',address:'Address changes',account:'Account help',wait:'Ticket follow-up',greeting:'Greetings',thanks:'Thanks',ai:'Handled by AI',bye:'Goodbyes',ack:'Acknowledgements',capabilities:'What the agent does',bot:'Asked if AI',contact:'Contact details',missing:'Missing parcels',discount:'Discount codes',change:'Order changes',recommend:'Gift ideas',productinfo:'Product questions'};
 function sugKey(out){
   if(out.sug)return out.sug;const i=out.intent,cards=out.cards||[];
   if(i==='product'||i==='productinfo'||i==='recommend')return'product';
   if(i==='thanks'||i==='bye'||i==='ack')return'done';
+  if(i==='exchange'&&cards.some(c=>c.type==='return'))return'exchanged';
   if(i==='return'&&cards.some(c=>c.type==='return'))return'returned';
   if(i==='cancel'&&cards.some(c=>c.type==='cancel'))return'cancelled';
   if(i==='human'||i==='upset'||(!out.resolved&&S.tickets.some(t=>t.status==='Open')))return'escalated';
