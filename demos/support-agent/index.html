@@ -689,6 +689,9 @@ const KB0=[
  ['KB-104','Package marked delivered but missing','Shipping','If tracking shows an order as delivered but it has not arrived, check with neighbours and around the property, as carriers sometimes leave parcels out of sight. If it still has not turned up after 24 hours, we open a claim with the carrier and send a replacement or refund.'],
  ['KB-504','Discount codes','Payments','Discount codes are entered at checkout, one code per order. Codes cannot be added after an order is placed and do not apply to gift cards. Newsletter subscribers get 10% off their first order.'],
  ['KB-703','Contacting support','Support','The quickest way to reach Larkfield Home is this chat, which answers 24/7. Customers can also email help@larkfieldhome.example, and the team replies within 1 business day. We do not offer phone support, but the team can call back on urgent cases.'],
+ ['KB-505','Duplicate or unexpected charges','Payments','If a customer sees two charges for one order, the second is usually a temporary card authorisation that drops off by itself within 3 to 5 business days. If both charges are still there after that, the support team refunds the extra charge in full, usually within 1 business day of confirming it.'],
+ ['KB-204b','Exchanges','Returns','Exchanges for a different colour or size ship free within 30 days of delivery. We send the new item as soon as the return is scanned by the carrier, so customers do not wait for it to reach our warehouse. Final sale items cannot be exchanged.'],
+ ['KB-704','Stores and showrooms','Support','Larkfield Home is an online store and does not have physical shops or showrooms. Every order ships from our warehouse, and returns go back by mail with a prepaid label.'],
  ['KB-702','Account and password','Support','Customers can reset their password from the sign-in page with Forgot password. For security, the agent cannot change account emails or passwords in chat.']
 ].map(([id,title,cat,text])=>({id,title,cat,text,used:0}));
 
@@ -825,10 +828,15 @@ function intentOf(ql){
   if(/(phone|call you|ring you|email (you|address)|contact (you|support|the team)|reach (you|support))/.test(ql)&&!/(human|person|speak|talk)/.test(ql))return'contact';
   if(/(says delivered|marked (as )?delivered|shows delivered|(not|never) (arrived|received|here|turned up|came)|didn.?t (get|receive|arrive)|hasn.?t (arrived|come)|stolen|lost (my )?(package|parcel|order))/.test(ql))return'missing';
   if(/(discount|promo|coupon|voucher)/.test(ql))return'discount';
+  if(/(charged twice|double charg|two charges|charged (me )?(two|2) times|overcharg|charged (more|extra|the wrong)|unexpected charge|duplicate charge)/.test(ql))return'billing';
+  if(/(exchange|swap (it|them|the)|different (colou?r|size)|another (colou?r|size))/.test(ql))return'exchange';
+  if(/(store near|shop near|physical (store|shop)|showroom|visit (your|the) (store|shop)|in person|retail (store|location))/.test(ql))return'stores';
+  if(/(where('?s| is) my refund|refund (status|yet)|(haven.?t|not|never) (got|received|seen) (my |the )?refund|did (my|the) refund)/.test(ql))return'refundstatus';
+  if(/(stopped working|not working|doesn.?t work|won.?t (turn on|heat|start|work)|faulty|defect|broke down|keeps (tripping|leaking))/.test(ql)&&!/(arriv|deliver|came|box|packag)/.test(ql))return'fault';
   if(/(damag|broken|torn|cracked|chipped|wrong item|wrong (product|colou?r|size)|(item|order|it).{0,20}is wrong|(got|sent|received) (me )?the wrong|missing item|defect|faulty|stopped working|doesn.?t work|not working|dent)/.test(ql))return'damaged';
   if(/(cancel)/.test(ql))return'cancel';
   if(/how long will (it|this) take/.test(ql)&&S.tickets.some(t=>t.status==='Open'))return'wait';
-  if(/(change (the |my )?address|wrong address|deliver to)/.test(ql))return'address';
+  if(/(change (the |my )?(delivery |shipping )?address|wrong address|new address|deliver (it |this )?to (a |my )?(different|new|another|other|work|office))/.test(ql))return'address';
   if(/((change|modify|edit|update|add to|add an item|swap) (my |the |an |this )?(order|item|size|colou?r|quantity))/.test(ql))return'change';
   if(/(return|refund)/.test(ql)&&!/lh\s*-?\s*\d{5}/.test(ql)&&/(policy|how (do|does|long)|work|rules|window|can (i|you) return|how many days|fee)/.test(ql))return'faq';
   if(/(how long|when).*(refund)|refund.*(take|arrive|show up)/.test(ql))return'faq';
@@ -840,22 +848,23 @@ function intentOf(ql){
   return'faq';
 }
 function localAgent(q){
-  const ql=q.toLowerCase().trim(),out={text:'',cards:[],src:[],resolved:true};
+  let ql=q.toLowerCase().trim();const out={text:'',cards:[],src:[],resolved:true};
   const m=q.match(/\bLH\s*-?\s*\d{5}\b/i);
   if(/\[(card|ID) number removed\]/.test(q)){T.intent='account';traceEv('guard','Blocked payment details in chat','Agent never handles card or ID numbers',2);out.text='For your security, I\'ve removed that number from our chat. I can\'t take or use payment details here, so please never share card numbers in chat. Payments are only made at checkout on our website. Is there anything else I can help with?';return out}
   let intent=intentOf(ql);
   if(/\banother\b/.test(ql))S.ctx.order=null;
-  if(m&&S.ctx.pending&&(intent==='faq'||ql.replace(/order|#|lh\s*-?\s*\d{5}|\s|\.|,/g,'')===''))intent=S.ctx.pending;
+  if(m&&S.ctx.pending&&(intent==='faq'||ql.replace(/order|#|lh\s*-?\s*\d{5}|\s|\.|,/g,'')===''))intent=S.ctx.pending,ql=(S.ctx.pendingQ||'')+' '+ql;
   S.ctx.pending=null;T.intent=intent;
-  const conf={wait:.95,greeting:.99,thanks:.99,human:.97,upset:.9,damaged:.93,cancel:.95,return:.94,track:.95,product:.9,address:.92,account:.95,faq:.8,bye:.99,ack:.98,capabilities:.97,bot:.97,contact:.93,missing:.92,discount:.9,change:.93,recommend:.88,productinfo:.9}[intent]||.85;
+  const conf={wait:.95,greeting:.99,thanks:.99,human:.97,upset:.9,damaged:.93,cancel:.95,return:.94,track:.95,product:.9,address:.92,account:.95,faq:.8,bye:.99,ack:.98,capabilities:.97,bot:.97,contact:.93,missing:.92,discount:.9,change:.93,recommend:.88,productinfo:.9,billing:.92,exchange:.93,stores:.95,refundstatus:.94,fault:.93}[intent]||.85;
   traceEv('think','Understood request','Intent: '+intent.replace('_',' ')+' · confidence '+Math.round(conf*100)+'%',Math.round(60+Math.random()*80));
   if(m)S.ctx.order=normNo(m[0]);
-  const needOrder=['damaged','cancel','return','track','address','missing','change'].includes(intent);
+  const needOrder=['damaged','cancel','return','track','address','missing','change','exchange','refundstatus','fault'].includes(intent);
   let o=null;
+  if(needOrder&&S.ctx.order&&!m){const fp=findProducts(ql).filter(p=>p.sku!=='GC-50');if(fp.length&&!O[S.ctx.order].items.some(([k])=>fp.some(p=>p.sku===k)))S.ctx.order=null}
   if(needOrder&&S.ctx.order){o=runTool('lookup_order',{order_number:S.ctx.order});if(!o.found){S.ctx.order=null;out.text="I couldn't find order "+o.order_number+". Could you double-check the number? It's in your confirmation email and looks like LH-12345.";out.resolved=false;return out}out.cards.push({type:'order',o})}
   const kb=(query,ids)=>{const r=runTool('search_help_center',{query});const keep=r.length?r.filter(x=>!ids||ids.includes(x.id)):[];(keep.length?keep:r.length?[r[0]]:[]).forEach(x=>out.src.push(x.id));return Array.isArray(r)?r:[]};
   const esc=(reason,summary,priority,sug)=>{const t=runTool('escalate_to_human',{reason,summary,priority,suggested_action:sug});out.cards.push({type:'ticket',t:S.tickets[0]});out.resolved=false;return t};
-  const ask=()=>{S.ctx.pending=intent;out.sug='ask';out.text='Happy to help with that. What\'s your order number? You\'ll find it in your confirmation email, and it looks like LH-12345.';out.resolved=false;return out};
+  const ask=()=>{S.ctx.pending=intent;S.ctx.pendingQ=ql;out.sug='ask';out.text='Happy to help with that. What\'s your order number? You\'ll find it in your confirmation email, and it looks like LH-12345.';out.resolved=false;return out};
   const nm=o&&o.items.map(i=>i.name.split(',')[0]).join(' and ');
   switch(intent){
   case'greeting':out.text='Hi! I\'m the Larkfield Home assistant. I can track an order, start a return, cancel an order or answer questions about shipping, products and policies. What can I do for you?';return out;
@@ -899,7 +908,7 @@ function localAgent(q){
     if(!o)return ask();
     if(o.status==='Cancelled'){out.text='Order '+o.order_number+' was cancelled, and the refund is on its way to your original payment method.';return out}
     if(o.status==='Processing'){kb('shipping times same day','KB-101'.split());out.text='Order '+o.order_number+' is being prepared and hasn\'t shipped yet. Orders placed before 2 pm Eastern on a business day ship the same day, and you\'ll get a tracking email as soon as it leaves our warehouse.';return out}
-    if(o.status==='Delivered'){out.text='Your '+nm+' was delivered on '+o.delivered+'. If anything isn\'t right, you can return it until '+o.return_window_ends+'.';return out}
+    if(o.status==='Delivered'){const pl=o.items.length>1||o.items[0].qty>1;out.text='Your '+nm+(pl?' were':' was')+' delivered on '+o.delivered+'. If anything isn\'t right, you can return '+(pl?'them':'it')+' until '+o.return_window_ends+'.';return out}
     if(o.business_days_late>=2){kb('late delayed carrier investigation','KB-103'.split());const t=esc('Late delivery','Order '+o.order_number+' was due '+o.estimated_delivery+' and is '+o.business_days_late+' business days late. Tracking '+o.tracking_number+'.','normal','Open a carrier investigation and offer a replacement if lost.');out.text='I\'m sorry, your order '+o.order_number+' was due on '+o.estimated_delivery+' and is running late. I\'ve opened an investigation with the carrier as ticket '+t.ticket+'. If the carrier confirms it\'s lost, we\'ll send a replacement or a refund, usually within 3 business days.';return out}
     if(o.business_days_late>=1){kb('late delayed','KB-103'.split());out.text='Order '+o.order_number+' shipped on '+o.shipped+' and was due on '+o.estimated_delivery+', so it\'s a little behind. Carriers often catch up within a day. If it isn\'t there in 2 business days past that date, message me and I\'ll open an investigation. Tracking number: '+o.tracking_number+'.';return out}
     kb('tracking order','KB-102'.split());out.text='Good news: order '+o.order_number+' ('+nm+') shipped on '+o.shipped+' by '+o.shipping.toLowerCase()+' and is due '+o.estimated_delivery+'. Tracking number: '+o.tracking_number+'.';return out}
@@ -913,6 +922,31 @@ function localAgent(q){
     if(!o)return ask();kb('change delivery address','KB-302'.split());
     if(o.status==='Processing'){const t=esc('Address change','Customer wants to change the delivery address on '+o.order_number+' (still processing).','high','Confirm the new address with the customer and update before packing.');out.text='Order '+o.order_number+' hasn\'t shipped, so the address can still be changed. I\'ve flagged it for our fulfilment team as ticket '+t.ticket+'. Please reply with the new address and they\'ll update it before it\'s packed.';return out}
     out.text='Order '+o.order_number+' has already shipped, so we can\'t change the address now. The carrier may let you redirect it from the tracking page using tracking number '+(o.tracking_number||'in your shipping email')+'.';return out}
+  case'billing':{kb('duplicate charge','KB-505'.split());const t=esc('Possible duplicate charge','Customer reports being charged twice'+(o?' for '+o.order_number:'')+'. Customer wrote: "'+q.slice(0,140)+'"','high','Check the payment log; if both charges captured, refund the extra one and confirm by email.');out.text='I\'m sorry, that\'s never nice to see. A second charge is usually a temporary card hold that drops off by itself within 3 to 5 business days. To be safe, I\'ve asked our billing team to check your payments as ticket '+t.ticket+' (high priority). If both charges went through, they\'ll refund the extra one in full and email you within 4 business hours.';out.sug='escalated';return out}
+  case'stores':kb('stores showrooms','KB-704'.split());out.text='We\'re online only, so there are no Larkfield Home shops or showrooms to visit. Everything ships from our warehouse, standard delivery is free over $75, and returns go back by mail with a prepaid label.';return out;
+  case'refundstatus':{
+    if(!o)return ask();
+    const ret=S.returns[o.order_number];
+    if(o.status==='Cancelled'){kb('refund timing','KB-203'.split());out.text='Order '+o.order_number+' was cancelled, so your refund of '+money(o.order_total)+' was sent to your original payment method straight away. Banks usually take 3 to 5 business days to show it.';return out}
+    if(ret){kb('refund timing','KB-203'.split());out.text='Your return '+ret.rma+' is open. Your refund of '+money(ret.refund_amount)+' is issued within 2 business days of the parcel reaching our warehouse, and your bank may take another 3 to 5 business days to show it. You\'ll get an email the moment it\'s issued.';return out}
+    kb('refund timing','KB-203'.split());out.text='I don\'t see a return or refund on order '+o.order_number+' yet. '+(o.status==='Delivered'&&o.days_since_delivery<=30?'It\'s still inside the 30 day window, so I can start a return for you now if you like.':o.status==='Delivered'?'It was delivered on '+o.delivered+', so it\'s outside the 30 day return window, but faults are still covered by our warranty.':'Once it\'s delivered, you\'ll have 30 days to return it.');out.sug=o.status==='Delivered'?'delivered':'shipped';return out}
+  case'exchange':{
+    if(!o)return ask();
+    kb('exchange colour size','KB-204b'.split());
+    if(o.status!=='Delivered'){out.text='Order '+o.order_number+' hasn\'t been delivered yet. Once it arrives you\'ll have 30 days to exchange it for another colour or size, and the exchange ships free.';return out}
+    if(o.days_since_delivery>30){out.text='Order '+o.order_number+' was delivered on '+o.delivered+', which is past our 30 day exchange window, so I can\'t set up an exchange for it. If anything is faulty, our warranty still covers it.';return out}
+    const it=o.items.find(i=>tok(i.name).some(w=>tok(ql).includes(w)))||o.items[0];
+    if(it.final_sale){out.text='The '+it.name.split(',')[0]+' was a final sale item, so it can\'t be exchanged. If it arrived damaged, tell me and our team will help.';return out}
+    const r=runTool('start_return',{order_number:o.order_number,item_name:it.name,reason:'exchange, faulty-free'});
+    if(r.ok){r.refund_amount=0;r.label='Prepaid label sent; new item ships when the carrier scans it';out.cards.push({type:'return',r,ex:true});out.text='Your exchange is set up for the '+r.item.split(',')[0]+'. I\'ve emailed a free prepaid label, and we\'ll ship the new one as soon as the carrier scans your parcel, so you won\'t wait for it to reach us. Just reply with the colour or size you\'d like and it goes straight on the order.';return out}
+    out.text='I couldn\'t set up that exchange automatically, so I\'ve asked our team to help.';esc('Exchange failed',r.error,'normal','Set up the exchange manually');return out}
+  case'fault':{
+    if(!o)return ask();
+    const it=o.items.find(i=>tok(i.name).some(w=>tok(ql).includes(w)))||o.items[0];
+    if(it.category!=='Small appliances'){S.ctx.wrong=0;intent='damaged';T.intent='damaged'}
+    else{kb('warranty appliance fault','KB-401'.split());const t=esc('Warranty claim',it.name+' on '+o.order_number+' has stopped working. Delivered '+(o.delivered||'n/a')+', within the 2 year warranty. Customer wrote: "'+q.slice(0,120)+'"','normal','Ask for a short video of the fault, then send a replacement.');out.text='I\'m sorry your '+it.name.split(',')[0]+' stopped working. It\'s covered by our 2 year warranty, so I\'ve opened warranty claim '+t.ticket+'. Our team will reply '+t.response_target+'. A short video of the fault speeds things up, and if it can\'t be fixed we\'ll send a replacement.';out.sug='escalated';return out}
+  }
+  // falls through to damaged for non-appliances
   case'damaged':{
     if(/wrong/.test(ql))S.ctx.wrong=1;
     if(!o)return ask();
@@ -943,6 +977,11 @@ function localAgent(q){
     else out.text='Yes, the '+p.name.split(',')[0]+' is '+(p.stock_level==='In stock'?'in stock':'available, with '+p.stock_level.toLowerCase())+' at '+money(p.price)+'. '+p.details;
     return out}
   default:{
+    {const cm=ql.match(/\b(?:ship|deliver|send)\w*\b.*\b(?:to|in)\s+([a-z]+(?:\s[a-z]+)?)\b/);const ok=/\b(canada|uk|united kingdom|england|scotland|wales|britain|europe|eu|france|germany|spain|italy|ireland|netherlands|portugal|sweden|denmark|belgium|austria|finland|poland|greece|usa|us|united states|america)\b/;
+     const cc=cm?cm[1].replace(/^the\s+/,''):'';
+     if(cm&&ok.test(cc)&&!/\b(usa|us|united states|america)\b/.test(cc)){kb('international shipping','KB-601'.split());out.text='Yes, we ship to '+(/^(uk|england|scotland|wales|britain)$/.test(cc)?'the United Kingdom':/^(eu|europe)$/.test(cc)?'the European Union':cc.replace(/\b\w/g,x=>x.toUpperCase()))+'. International orders take 7 to 12 business days, and any duties or taxes are paid on delivery.';return out}
+     if(cm&&!/^(my|your|this|that|a|an|me|you|it|them|us|home|house|address|door)\b/.test(cc)){kb('international shipping','KB-601'.split());const c=cc.replace(/\b\w/g,x=>x.toUpperCase());out.text='Sorry, we don\'t ship to '+(/^the\s/.test(cm[1])?'the ':'')+c+' yet. Right now we deliver across the United States, plus Canada, the United Kingdom and the European Union, where orders take 7 to 12 business days. A Larkfield gift card can be sent by email to anyone, anywhere.';return out}}
+    if(/(klarna|afterpay|affirm|pay later|instal?lment|pay in (3|4|three|four))/.test(ql)){kb('payment methods','KB-501'.split());out.text='We don\'t offer pay later plans like that, sorry. At checkout you can pay with Visa, Mastercard, American Express, Apple Pay, PayPal or a Larkfield gift card.';return out}
     if(/final sale/.test(ql)){kb('final sale return','KB-201'.split());out.text='Items marked final sale can\'t be returned. If one arrived damaged or we sent the wrong item, tell me and our team will sort it out.';return out}
     const h=kb(q);
     if((!h.length||h[0].score<1.4)&&(tok(q).length<2||!/[aeiou]/.test(ql))){out.sug='start';out.resolved=false;out.text='Sorry, I didn\'t quite catch that. I can track an order, start a return, check a product or answer questions about shipping and policies. Could you say it another way, or shall I bring in a person?';return out}
@@ -950,8 +989,8 @@ function localAgent(q){
     out.src=[h[0].id];const qw=new Set(expand(q));
     const sents=h[0].text.split(/(?<=\.)\s/);
     const sc=sents.map((s,i)=>({s,i,sc:tok(s).filter(w=>qw.has(w)).length}));const mx=Math.max(...sc.map(x=>x.sc));
-    let pick=mx>0?sc.filter(x=>x.sc===mx):[];if(pick.length<2)pick=sc.slice().sort((a,b)=>b.sc-a.sc||a.i-b.i).slice(0,pick.length?(pick[0].i===0?2:1):2);
-    out.text=pick.slice(0,2).sort((a,b)=>a.i-b.i).map(x=>x.s).join(' ');
+    const best=sc.slice().sort((a,b)=>b.sc-a.sc||a.i-b.i);let pick=[sc[0]];for(const x of best){if(pick.length>=3)break;if(!pick.includes(x)&&(x.sc>0||pick.length<2))pick.push(x)}
+    out.text=pick.sort((a,b)=>a.i-b.i).map(x=>x.s).join(' ');
     return out}
   }
 }
@@ -1008,7 +1047,7 @@ function card(c){
     const t=el('div','tot');t.append(el('span',null,'Total'),el('span',null,money(o.order_total)));d.append(t);
     if(st>=0){const tr=el('div','track');STEPS.forEach((_,i)=>tr.append(el('div',i<=st?'on':'')));const tl=el('div','tl');STEPS.forEach((s,i)=>tl.append(el('span',i<=st?'on':'',s)));d.append(tr,tl)}
     const kv=el('dl','kv');const add=(k,v)=>{if(v){kv.append(el('dt',null,k),el('dd',null,v))}};add('Placed',o.placed);add('Shipped',o.shipped);add(o.business_days_late?'Was due':'Arrives',o.estimated_delivery);add('Delivered',o.delivered);add('Tracking',o.tracking_number);d.append(kv)}
-  if(c.type==='return'){const r=c.r;const h=el('div','rh');h.append(el('b',null,'Return '+r.rma),el('span','pill ok','Label sent'));d.append(h);const kv=el('dl','kv');[['Item',r.item],['Refund',money(r.refund_amount)],['Drop off by',r.drop_off_by],['Label',r.label]].forEach(([k,v])=>kv.append(el('dt',null,k),el('dd',null,v)));d.append(kv)}
+  if(c.type==='return'){const r=c.r;const h=el('div','rh');h.append(el('b',null,(c.ex?'Exchange ':'Return ')+r.rma),el('span','pill ok','Label sent'));d.append(h);const kv=el('dl','kv');[['Item',r.item],c.ex?['Cost','Free exchange']:['Refund',money(r.refund_amount)],['Drop off by',r.drop_off_by],['Label',r.label]].forEach(([k,v])=>kv.append(el('dt',null,k),el('dd',null,v)));d.append(kv)}
   if(c.type==='cancel'){const r=c.r;const h=el('div','rh');h.append(el('b',null,'Order '+r.order_number+' cancelled'),el('span','pill ok','Refund issued'));d.append(h);if(r.refund_amount){const kv=el('dl','kv');kv.append(el('dt',null,'Refund'),el('dd',null,money(r.refund_amount)+' to '+r.refund_to));d.append(kv)}}
   if(c.type==='ticket'){const t=c.t;const h=el('div','rh');h.append(el('b',null,'Ticket '+t.id),el('span','pill '+(t.priority==='high'?'acc':'blue'),t.priority==='high'?'High priority':'With our team'));d.append(h);d.append(el('div','item',t.reason+' · reply '+(t.priority==='high'?'within 4 business hours':'within 1 business day')))}
   if(c.type==='product'){const p=c.p;const h=el('div','rh');h.append(el('b',null,p.name),el('span','pill '+(p.in_stock?(p.stock_level==='In stock'?'ok':'warn'):'bad'),p.stock_level));d.append(h);const kv=el('dl','kv');kv.append(el('dt',null,'Price'),el('dd',null,money(p.price)));if(p.restock_estimate)kv.append(el('dt',null,'Restock'),el('dd',null,'around '+p.restock_estimate));kv.append(el('dt',null,'Item no.'),el('dd',null,p.sku));d.append(kv)}
@@ -1025,7 +1064,7 @@ function seen(ub,uc){uc.seen=true;const m=ub.bub.querySelector('.meta');if(m)m.t
 function statusFor(q){const ql=q.toLowerCase().trim(),i=intentOf(ql),m=q.match(/\bLH\s*-?\s*\d{5}\b/i),no=m?normNo(m[0]):S.ctx.order;
   if(m&&S.ctx.pending)return'Looking up order '+no;
   return({track:no?'Looking up order '+no:'Reading your message',return:no?'Checking the return policy for '+no:'Reading your message',cancel:no?'Checking order '+no:'Reading your message',damaged:no?'Opening a case for our team':'Reading your message',address:no?'Checking order '+no:'Reading your message',product:'Checking stock',human:'Bringing in our team',upset:'Bringing in our team',wait:'Checking your ticket',account:'Searching the help center',faq:'Searching the help center',contact:'Searching the help center',discount:'Searching the help center',missing:no?'Looking up order '+no:'Reading your message',change:no?'Checking order '+no:'Reading your message',recommend:'Checking the catalogue',productinfo:'Checking the catalogue'})[i]||'Typing'}
-const INAMES={track:'Order tracking',return:'Returns and refunds',cancel:'Cancellations',damaged:'Damaged items',product:'Product questions',faq:'Policy questions',human:'Asked for a person',upset:'Complaints',address:'Address changes',account:'Account help',wait:'Ticket follow-up',greeting:'Greetings',thanks:'Thanks',ai:'Handled by AI',bye:'Goodbyes',ack:'Acknowledgements',capabilities:'What the agent does',bot:'Asked if AI',contact:'Contact details',missing:'Missing parcels',discount:'Discount codes',change:'Order changes',recommend:'Gift ideas',productinfo:'Product questions'};
+const INAMES={billing:'Billing questions',exchange:'Exchanges',stores:'Store questions',refundstatus:'Refund status',fault:'Warranty and faults',track:'Order tracking',return:'Returns and refunds',cancel:'Cancellations',damaged:'Damaged items',product:'Product questions',faq:'Policy questions',human:'Asked for a person',upset:'Complaints',address:'Address changes',account:'Account help',wait:'Ticket follow-up',greeting:'Greetings',thanks:'Thanks',ai:'Handled by AI',bye:'Goodbyes',ack:'Acknowledgements',capabilities:'What the agent does',bot:'Asked if AI',contact:'Contact details',missing:'Missing parcels',discount:'Discount codes',change:'Order changes',recommend:'Gift ideas',productinfo:'Product questions'};
 function sugKey(out){
   if(out.sug)return out.sug;const i=out.intent,cards=out.cards||[];
   if(i==='product'||i==='productinfo'||i==='recommend')return'product';
@@ -1077,6 +1116,11 @@ function draftFor(t){
     'Address change':'I can update the address before your order is packed. Could you send me the full new address?',
     'Customer is upset':'I\'m really sorry about this, and I\'ve read everything you wrote. Let me sort it out for you right now.',
     'Customer asked for a person':'I\'ve read through your chat, so you don\'t need to repeat anything. How can I help?',
+    'Possible duplicate charge':'I\'ve checked your payments. The second charge was a temporary card hold, and it will drop off by itself within 3 to 5 business days, so you won\'t pay twice. If it\'s still there after that, reply here and I\'ll refund it straight away.',
+    'Package missing':'I\'ve opened a claim with the carrier for order '+no+'. I don\'t want you waiting on them, so I\'m sending a replacement today at no cost. You\'ll get the tracking number by email.',
+    'Wrong item':'I\'m sorry we sent the wrong item. The right one ships today with free express delivery, and you don\'t need to send the wrong one back.',
+    'Order change':'I can still update order '+no+' before it\'s packed. What would you like to change?',
+    'Exchange failed':'I\'ve set up your exchange by hand. A prepaid label is on its way to your email, and the new item ships as soon as the carrier scans your parcel.',
     'Not covered by the help center':'Thanks for your patience. I\'m checking this for you now and will reply here shortly.'
   }[t.reason]||'I\'m looking into this for you now and will reply here shortly.');
 }
