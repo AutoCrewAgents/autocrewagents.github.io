@@ -51,6 +51,12 @@ K.initViews=cb=>K.$$('.vs button').forEach(b=>b.addEventListener('click',()=>{
 }));
 /* named icons placed by the page builder */
 K.$$('[data-ic]').forEach(e=>{e.outerHTML=K.ic(e.dataset.ic)});
+
+/* phone: tables in the team view stack into cards; labels come from the header */
+K.stackTables=()=>K.$$('.tv table').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());if(!h.length)return;t.classList.add('stk');
+  const lab=()=>t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((td,i)=>{if(!td.hasAttribute('data-l'))td.setAttribute('data-l',h[i]||'')}));
+  lab();if(!t._mo){t._mo=new MutationObserver(lab);t._mo.observe(t,{childList:true,subtree:true})}});
+document.addEventListener('DOMContentLoaded',()=>K.stackTables());
 /* nav edge and reveal on scroll */
 document.addEventListener('DOMContentLoaded',()=>{
   const nav=K.$('#nav');if(nav){const onS=()=>nav.classList.toggle('sc',scrollY>8);addEventListener('scroll',onS,{passive:true});onS()}

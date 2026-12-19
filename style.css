@@ -349,3 +349,14 @@ form,.cta-card{--muted:#565b63;--ink:#0f1115}
   .demo,.service,.media img,.btn,.btn .arr{transition:none}
   .demo:hover,.service:hover,.demo:hover .media img{transform:none}
 }
+
+/* phone layout fixes (Dec 19) */
+@media(max-width:480px){
+  .nav-in{gap:0 8px;padding:8px 6px 4px 10px}
+  .brand{gap:8px;font-size:15px;white-space:nowrap}
+  .mark{width:28px;height:28px}
+  .nav .btn{min-height:38px;padding:0 14px;font-size:14px;gap:6px}
+  .links{justify-content:space-between;margin:4px -2px 0}
+  .links a{padding:8px 6px;font-size:14px}
+  .eyebrow{font-size:12.5px;gap:8px;line-height:1.35}
+}

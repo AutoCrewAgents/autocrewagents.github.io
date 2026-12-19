@@ -230,3 +230,36 @@ textarea:focus,input[type=text]:focus{outline:0;border-color:var(--brand,#1b3a8f
 body:not([data-view]) .vhint{display:none}
 body[data-view=customer] .vhint .v2h,body[data-view=team] .vhint .v1h{visibility:hidden}
 @media(max-width:640px){.apptop .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));width:100%}.apptop .kpi{min-width:0}}
+
+/* phone layout fixes (Dec 19) */
+@media(max-width:640px){
+ .vbar{padding-block:8px}
+ .vhint{display:none!important}
+ .vbarin{gap:0}
+ .vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;max-width:360px}
+ .vs button{min-width:0;padding:0 8px;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+ .vs button .ic{display:none}
+}
+@media(max-width:480px){
+ .navin{gap:10px}
+ .logo{font-size:15px;white-space:nowrap;min-width:0;flex:none}
+ .navin .btn{min-height:36px;padding:0 14px;font-size:13px;white-space:nowrap;flex:none}
+ .eyebrow{font-size:12px;gap:8px;padding:5px 12px 5px 9px;max-width:100%;line-height:1.35}
+ .caps li{padding:14px 12px}
+ .caps b{font-size:18px;line-height:1.25}
+ .caps span{font-size:12.5px}
+ .ctas .btn{width:100%;max-width:320px}
+}
+@media(max-width:640px){
+ .apptop{padding:12px 14px;gap:10px}
+ .apptop .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .apptop .kpis:has(.kpi:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .apptop .kpi{padding:6px 10px}
+ table.stk,table.stk tbody{display:block;width:100%;min-width:0!important}
+ table.stk thead{display:none}
+ table.stk tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px;padding:12px 14px;border-bottom:1px solid var(--line)}
+ table.stk td{display:block;border:0!important;padding:0!important;text-align:left!important;min-width:0;white-space:normal!important}
+ table.stk td::before{content:attr(data-l);display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:650;margin-bottom:2px}
+ table.stk td:first-child,table.stk td[colspan]{grid-column:1/-1}
+ table.stk td:first-child::before,table.stk td[colspan]::before,table.stk td[data-l=""]::before{display:none}
+}

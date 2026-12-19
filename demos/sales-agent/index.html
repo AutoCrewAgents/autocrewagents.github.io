@@ -357,6 +357,26 @@ textarea:focus,input[type=text]:focus{outline:0;border-color:#1b3a8f;box-shadow:
 .reset{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:550;display:inline-flex;gap:6px;align-items:center;color:#3b4049}
 .reset .ic{width:15px;height:15px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* phone layout fixes (Dec 19) */
+@media(max-width:640px){
+ .vbar{padding-block:8px}
+ .vhint{display:none!important}
+ .vbarin{gap:0}
+ .vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;max-width:360px}
+ .vs button{min-width:0;padding:0 8px;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+ .vs button .ic{display:none}
+}
+@media(max-width:480px){
+ .navin{gap:10px}
+ .logo{font-size:15px;white-space:nowrap;min-width:0;flex:none}
+ .navin .btn{min-height:36px;padding:0 14px;font-size:13px;white-space:nowrap;flex:none}
+ .eyebrow{font-size:12px;gap:8px;padding:5px 12px 5px 9px;max-width:100%;line-height:1.35}
+ .caps li{padding:14px 12px}
+ .caps b{font-size:18px;line-height:1.25}
+ .caps span{font-size:12.5px}
+ .ctas .btn{width:100%;max-width:320px}
+}
 </style>
 </head>
 <body>

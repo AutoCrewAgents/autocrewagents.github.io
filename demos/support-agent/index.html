@@ -393,6 +393,27 @@ td.num{font-variant-numeric:tabular-nums}
 @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 body[data-view=customer] #team,body[data-view=team] #cust{display:none!important}
+
+/* phone layout fixes (Dec 19) */
+@media(max-width:640px){
+ .vbar{padding-block:8px}
+ .vhint{display:none!important}
+ .vbarin{gap:0}
+ .vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;max-width:360px}
+ .vs button{min-width:0;padding:0 8px;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+ .vs button .ic{display:none}
+}
+@media(max-width:480px){
+ .navin{gap:10px}
+ .logo{font-size:15px;white-space:nowrap;min-width:0;flex:none}
+ .navin .btn{min-height:36px;padding:0 14px;font-size:13px;white-space:nowrap;flex:none}
+ .eyebrow{font-size:12px;gap:8px;padding:5px 12px 5px 9px;max-width:100%;line-height:1.35}
+ .caps li{padding:14px 12px}
+ .caps b{font-size:18px;line-height:1.25}
+ .caps span{font-size:12.5px}
+ .ctas .btn{width:100%;max-width:320px}
+}
+@media(max-width:480px){.snav{gap:10px 14px;padding:12px 16px}.snav nav{gap:12px;font-size:13.5px}.snav .cart{display:none}.ch{gap:10px;padding:12px 14px}.ch>div:not(.lg){min-width:0;flex:1 1 0}.ch b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch .hbtn{font-size:0;gap:0;padding:8px;min-height:34px;flex:none}.ch .hbtn .ic{width:16px;height:16px}.inp textarea::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
