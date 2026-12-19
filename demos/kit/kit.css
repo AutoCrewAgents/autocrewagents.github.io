@@ -288,7 +288,7 @@ body.pastdemo .vbar{transform:translateY(-100%);opacity:0;visibility:hidden;poin
 /* Logo: AC monogram with stacked name (Dec 19) */
 .wm{display:inline-grid;line-height:1;text-align:left}.wm b{font-weight:800;letter-spacing:-.02em}.wm small{font-size:.52em;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#6b7078;margin-top:.24em}
 
-/* Dec 19: last full-width feature card sits centered */
-.bento .wide{display:flex;flex-direction:column;align-items:center;text-align:center}
-.bento .wide p{max-width:60ch}
-.bento .wide .mini{justify-content:center}
+/* Dec 19: last feature card is normal size and sits in the middle of its row */
+.bento .wide{grid-column:2/3}
+@media(max-width:900px){.bento .wide{grid-column:1/-1;justify-self:center;width:calc((100% - 16px) / 2)}}
+@media(max-width:600px){.bento .wide{grid-column:auto;width:auto;justify-self:stretch}}
