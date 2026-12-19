@@ -29,6 +29,17 @@
 .br2 small{font-size:12.5px;color:var(--muted)}
 .notes{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:#3b4049;line-height:1.55}
 .notes b{color:var(--ink)}
+.notes textarea{all:unset;box-sizing:border-box;display:block;width:100%;min-height:120px;font:inherit;line-height:1.55;color:var(--ink);white-space:pre-wrap}
+.notes textarea::placeholder{color:var(--muted)}
+.notes .nact{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.notes .nact .lnk{all:unset;cursor:pointer;color:var(--brand);font-weight:600;font-size:12.5px}
+.notes .nerr{color:var(--bad);font-size:12.5px;margin-top:6px}
+.cm{border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:10px}
+.cm summary{cursor:pointer;list-style:none;padding:8px 12px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.cm summary::-webkit-details-marker{display:none}
+.cm summary::after{content:'';margin-left:auto;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.cm[open] summary::after{transform:rotate(-135deg)}
+.cm div{border-top:1px solid var(--line);padding:10px 12px;font-size:12.5px;line-height:1.55;white-space:pre-line;color:#3b4049}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
 .seg button{border:0;background:transparent;border-radius:9px;padding:8px 4px;font-size:12.5px;font-weight:650;color:var(--muted)}
 .seg{display:flex}.seg button{flex:1 1 auto;padding:8px 4px;font-size:12px;letter-spacing:-.01em;white-space:nowrap}
@@ -200,12 +211,34 @@ const BR={
   tiers:{Essential:[['maint',12]],Recommended:[['maint',12],['hedge',4]],Premium:[['maint',24],['hedge',4],['plant',1]]},start:'January 6',weeks:52,why:'A tidy entrance all year, on a fixed monthly schedule.'},
  oak:{l:'Oakridge Homes, plot 14',s:'Front garden for a new build',k:'Q-2043',notes:'<b>From the call:</b> new build, bare soil at the front, about 600 sq ft. Needs to look finished for the handover photos on April 10.',
   tiers:{Essential:[['turf',600]],Recommended:[['turf',600],['plant',2]],Premium:[['design',1],['turf',600],['plant',3]]},start:'March 24',weeks:2,why:'Ready before the April 10 handover photos.'}};
+const OWN_SAMPLE='Call with Dana Whitfield. Wants a new lawn and a small patio at the back of the house, about 400 sq ft of lawn and 180 sq ft of patio. Has a young son, wants it safe and easy to look after. Would like some lighting for summer evenings. Budget around 9 to 11 thousand, hoping to be done by June 1.';
+function buildOwn(t){const l=t.toLowerCase();const sq=[...l.matchAll(/(\d{2,5})\s*(?:sq\.?\s*ft|square feet|sqft|sq feet|sf)\b(?:\s*of)?\s*([a-z]+)?/g)].map(m=>({n:+m[1],w:(m[2]||'')+' '+l.slice(Math.max(0,m.index-30),m.index)}));
+ const area=w=>{const x=sq.find(s=>w.test(s.w));return x?x.n:null};
+ const has=re=>re.test(l);const core=[];
+ const pat=has(/patio|terrace|paving|deck/),lawn=has(/lawn|turf|grass/),beds=has(/plant|bed|flower|border|shrub/),mt=has(/maint|upkeep|monthly|look after it|tidy all year/),hd=has(/hedge|tree/),lt=has(/light/),ir=has(/irrigat|sprinkler|watering/);
+ if(!(pat||lawn||beds||mt||hd))return null;
+ const pa=area(/patio|terrace|paving|deck/)||(pat?220:0),la=area(/lawn|turf|grass/)||(lawn?400:0);
+ if(pat)core.push(['patio',pa]);if(lawn)core.push(['turf',la]);if(beds)core.push(['plant',1]);if(mt)core.push(['maint',12]);if(hd&&!mt)core.push(['hedge',2]);
+ const upP=core.map(([k,q])=>[k==='patio'?'patioP':k,k==='plant'?2:q]);
+ const rec=core.concat(beds?[]:[['plant',1]]);if(beds)rec.forEach(x=>{if(x[0]==='plant')x[1]=2});
+ const name=(t.match(/\b(?:[Cc]all with|[Cc]lient:?|[Ff]or|[Mm]eeting with)\s+([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)/)||[])[1]||'Your client';
+ const by=(t.match(/(?:by|before|ready for)\s+((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2})/i)||[])[1];
+ const kids=has(/son|daughter|kid|child|baby/),dog=has(/dog|pet/),easy=has(/easy|low maint|no fuss/);
+ const why=[pat?'A patio for time outside':'',lawn?'a fresh lawn':'',kids?'safe for children':'',dog?'friendly for pets':'',easy?'easy to look after':'',by?'ready by '+by.replace(/\b\w/g,c=>c.toUpperCase()):''].filter(Boolean).join(', ');
+ const scope=[pat?'patio':'',lawn?'new lawn':'',beds?'planting':'',mt?'maintenance':'',hd?'hedge care':''].filter(Boolean);
+ BR.own={l:name,s:scope.length?scope.join(' and ').replace(/^./,c=>c.toUpperCase()):'Garden work',k:'Q-2044',notes:'<b>Your notes:</b> '+E(t),
+  tiers:{Essential:core,Recommended:rec,Premium:[['design',1]].concat(upP).concat([['plant',3]].filter(()=>!upP.some(x=>x[0]==='plant')))},start:'First free week',weeks:Math.max(1,Math.round((pa/160+la/400+(beds?1:0))||1)),why:(why||'Built around what you told us')+'.',own:true};
+ if(mt&&!pat&&!lawn)BR.own.weeks=52;
+ if(lt)S.add={light:true};if(ir)S.add.irr=true;
+ return BR.own}
 const ADD=[['light','Garden lighting'],['irr','Drip irrigation'],['care','12 month care plan']];
 const S={b:null,tier:'Recommended',add:{},disc:0,ok15:false,sent:{},gen:0,
  rows:[{c:'Maple Court Apartments',q:'Q-2037',v:18400,mg:41,st:['ok','Accepted']},{c:'Greenleaf Cafe',q:'Q-2039',v:5200,mg:44,st:['blue','Viewed twice']},{c:'Dr. Imani Osei',q:'Q-2040',v:9800,mg:39,st:['','Sent']}]};
 function lines(){const b=BR[S.b];const L=b.tiers[S.tier].map(([k,q])=>({k,q,n:BOOK[k].n,u:BOOK[k].u,amt:BOOK[k].p*q,cost:BOOK[k].c*q}));ADD.forEach(([k])=>{if(S.add[k])L.push({k,q:1,n:BOOK[k].n,u:BOOK[k].u,amt:BOOK[k].p,cost:BOOK[k].c,addon:1})});return L}
 function calc(){const L=lines();const sub=L.reduce((a,l)=>a+l.amt,0),cost=L.reduce((a,l)=>a+l.cost,0);const d=sub*S.disc/100;const tot=sub-d;return {L,sub,d,tot,mg:Math.round((tot-cost)/tot*100)}}
-function renderBriefs(){$('#briefs').innerHTML=Object.entries(BR).map(([k,b])=>`<button class="br2" type="button" data-k="${k}" aria-pressed="${S.b===k}"><b>${E(b.l)}</b><small>${E(b.s)}</small></button>`).join('');$$('.br2').forEach(x=>x.onclick=()=>pick(x.dataset.k))}
+function renderBriefs(){$('#briefs').innerHTML=Object.entries(BR).filter(([k])=>k!=='own').map(([k,b])=>`<button class="br2" type="button" data-k="${k}" aria-pressed="${S.b===k}"><b>${E(b.l)}</b><small>${E(b.s)}</small></button>`).join('')+`<button class="br2" type="button" data-k="own" aria-pressed="${S.b==='own'||S.writing}"><b>Your own notes</b><small>Type what a client asked for</small></button>`;$$('.br2').forEach(x=>x.onclick=()=>x.dataset.k==='own'?ownForm():pick(x.dataset.k))}
+function ownForm(err){S.writing=true;S.b=null;renderBriefs();$('#notes').innerHTML=`<textarea id="ownt" aria-label="Your call notes" placeholder="For example: client wants a 250 sq ft patio and a new lawn, has a dog, budget around 10 thousand, ready by May 15.">${E(S.ownT||'')}</textarea><div class="nact"><button class="btn blue sm" type="button" id="owngo">${ic('spark')}Draft the quote</button><button class="lnk" type="button" id="owns">Use sample notes</button></div>${err?`<div class="nerr">${err}</div>`:''}`;$('#opts').innerHTML='';$('#sendbox').innerHTML='';renderDoc();
+ $('#ownt').oninput=e=>{S.ownT=e.target.value};$('#owns').onclick=()=>{S.ownT=OWN_SAMPLE;ownForm()};$('#owngo').onclick=()=>{const t=(S.ownT||'').trim();if(t.split(/\s+/).length<6)return ownForm('Add a sentence or two about the job first.');S.add={};if(!buildOwn(t))return ownForm('I couldn\'t find the work in those notes. Mention a patio, lawn, planting, hedges or maintenance.');S.writing=false;pick('own',true)}}
 function renderOpts(){if(!S.b){$('#opts').innerHTML='';return}const c=calc();
  $('#opts').innerHTML=`<h4>2. Choose the option to lead with</h4><div class="seg" role="group" aria-label="Option">${['Essential','Recommended','Premium'].map(t=>`<button type="button" data-t="${t}" aria-pressed="${S.tier===t}">${t}</button>`).join('')}</div>
  <h4 style="margin-top:14px">3. Add-ons</h4><div class="addons">${ADD.map(([k,n])=>`<label class="ad"><input type="checkbox" data-k="${k}" ${S.add[k]?'checked':''}><span>${n}</span><b>+${m0(BOOK[k].p)}</b></label>`).join('')}</div>
@@ -226,20 +259,21 @@ function renderDoc(flash){const d=$('#doc');if(!S.b){d.innerHTML=`<div class="ge
 function renderSend(){const sb=$('#sendbox');if(!S.b){sb.innerHTML='';return}const c=calc(),b=BR[S.b],st=S.sent[S.b];
  const block=S.disc>10&&!S.ok15;
  sb.innerHTML=`<div class="mg"><span>Margin</span><b class="${c.mg<30?'lo':''}">${c.mg}%</b></div>${c.mg<30?'<div class="st2" style="color:var(--bad)">Below your 30% minimum</div>':''}
- ${st?`<div class="st2">${ic('check')} ${E(st)}</div>`:`<button class="btn blue sm" type="button" id="send" ${block||c.mg<30?'disabled':''}>${ic('send')}Send to ${E(b.l.split(',')[0])}</button><div class="st2">${block?'Waiting for the manager\'s OK on the discount':'Goes out as a link they can accept online'}</div>`}`;
+ ${st?`<div class="st2">${ic('check')} ${E(st)}</div>`:`<details class="cm"><summary>${ic('mail')}Email that goes with it</summary><div>Hi ${E(b.own?(b.l==='Your client'?'there':b.l.split(' ')[0]):/family$/.test(b.l)?b.l:b.l.split(',')[0]+' team')},\n\nThanks for your time on the call. Your quote for the ${E(b.s.toLowerCase())} is attached, with the ${S.tier} option at ${m0(c.tot)}${S.disc?' including a '+S.disc+'% discount':''}. ${E(b.why)}\n\nYou can accept it online in one click, and we'll hold your start date for 30 days.\n\nBest,\nSummit Landscaping</div></details>`+`<button class="btn blue sm" type="button" id="send" ${block||c.mg<30?'disabled':''}>${ic('send')}Send to ${E(b.l.split(',')[0])}</button><div class="st2">${block?'Waiting for the manager\'s OK on the discount':'Goes out as a link they can accept online'}</div>`}`;
  const s=$('#send');if(s)s.onclick=()=>send()}
 async function send(){const b=BR[S.b],c=calc(),k=S.b;S.sent[k]='Sent just now. Sample only, nothing is really sent.';
  ev('wr','send','Sent '+b.k+' to '+b.l,m0(c.tot)+' · '+S.tier+' option');ev('tool','cal','Set a follow-up for 3 days','If the quote isn\'t opened');
  const row={c:b.l,q:b.k,v:c.tot,mg:c.mg,st:['','Sent'],newr:1};S.rows.unshift(row);renderSend();renderTeam();toast('Quote sent. Sample only.');badge();
  await sleep(3500);row.st=['blue','Viewed'];ev('tool','eye',b.l+' opened the quote','Read the pricing twice');renderTeam();
  if(k==='rivera'){await sleep(3500);row.st=['ok','Accepted'];ev('guard','check',b.l+' accepted '+b.k,'Deposit request and start date sent to the team');S.sent[k]='Accepted by the client. Sample only.';if(S.b===k)renderSend();renderTeam();toast(b.l+' accepted the quote');badge()}}
-async function pick(k){S.b=k;S.tier='Recommended';S.add={};S.disc=0;S.ok15=false;renderBriefs();const b=BR[k];
+async function pick(k,keepAdd){S.writing=false;S.b=k;S.tier='Recommended';if(!keepAdd)S.add={};S.disc=0;S.ok15=false;renderBriefs();const b=BR[k];
  $('#notes').innerHTML=b.notes;$('#opts').innerHTML='';$('#sendbox').innerHTML='';$('#doc').innerHTML=`<div class="gen"><span class="typing"><i></i><i></i><i></i></span><b>Drafting the quote</b><span>Reading the notes and pricing the work.</span></div>`;
  K.resetFeed('');const t0=performance.now();
  ev('tool','doc','Read the call notes',b.s);await sleep(500);
  ev('think','spark','Worked out the scope',b.tiers.Recommended.map(([k,q])=>BOOK[k].n).join(', '));await sleep(500);
  ev('tool','db','Priced it from your price book','Current prices and supplier costs');await sleep(450);
  ev('think','list','Built three options','Essential, Recommended and Premium');await sleep(400);
+ if(Object.keys(S.add).length)ev('tool','plus','Added what the notes asked for',Object.keys(S.add).map(k=>BOOK[k].n).join(', '));
  ev('guard','shield','Checked the margin','Every option is above your 30% minimum');
  S.gen=Math.max(1,Math.round((performance.now()-t0)/1000));renderOpts();renderDoc(true);renderSend();kpis()}
 function update(){renderOpts();renderDoc(true);renderSend();kpis()}

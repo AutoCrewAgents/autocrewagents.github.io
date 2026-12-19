@@ -18,6 +18,9 @@ const FLOWS={
  'sales-agent':async()=>{qa('.tries button')[1].click();await sl(9000);click('#wr');await sl(14000);click('#all');await sl(300);click('#sch');await sl(2500);click('#jump');await sl(7000);sc('#replies .rc:nth-child(2)')},
  'content-repurposing':async()=>{click('.pk[data-k=own]');await sl(200);click('#ownS');await sl(200);click('#go');await sl(6500);sc('#out')},
  'multi-agent-ops':async()=>{click('.scn[data-k=refund]');await sl(100);click('#run');for(let i=0;i<60&&!q('.appr [data-r]');i++)await sl(250);click('.appr [data-r=ok]');for(let i=0;i<60&&!q('.result');i++)await sl(250);const x=q('.result details');if(x)x.open=true;sc('.result')},
+ 'proposal-generator':async()=>{await sl(2500);click('.br2[data-k=own]');await sl(200);click('#owns');await sl(200);click('#owngo');await sl(3500);const c=q('.cm');if(c)c.open=true;sc('.prop, #doc')},
+ 'invoice-processing':async()=>{click('#all');for(let i=0;i<80&&q('#all').disabled!==false;i++)await sl(250);await sl(600);click('[data-a=verify]');await sl(300);sc('#res')},
+ 'whatsapp-chatbot':async()=>{await sl(800);for(const t of ['can I get 2 margherita pizzas and some fries','2 iced teas please'])await sayIn('#inp','#cin',t,2200);sc('#msgs')},
  'support-agent':async()=>{for(const t of ['I want to exchange the towels from LH-48155 for another colour','When will the new one ship?'])await sayIn('#q','#form',t,3500);sc('#msgs')},
 };
 let busy=false;
