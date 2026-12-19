@@ -325,6 +325,9 @@ textarea:focus,input[type=text]:focus{outline:0;border-color:#1b3a8f;box-shadow:
 .slots button[aria-pressed=true]{border-color:#1b3a8f;background:#eef2fb;color:#1b3a8f}
 .rdraft{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;white-space:pre-line;background:var(--alt)}
 .rdraft .lab{margin-bottom:6px}
+.rdraft .rta{display:block;width:100%;min-height:9.5em;border:0;padding:0;margin:0;background:transparent;font:inherit;color:inherit;line-height:1.55;resize:vertical;field-sizing:content;outline:none}
+.rdraft:focus-within{border-color:#1b3a8f;box-shadow:0 0 0 3px rgba(27,58,143,.12);background:#fff}
+.rdraft .lab em{font-style:normal;color:var(--muted);font-weight:500;margin-left:6px;text-transform:none;letter-spacing:0}
 .ract{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .done-line{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:550;color:var(--ok)}
 .done-line .ic{stroke-width:2.3}
@@ -767,7 +770,7 @@ function r4(){if(!S.sent){P().innerHTML=`<div class="empty"><span class="ei">${i
   if(!S.jumped)st='<span class="pill blue">Scheduled</span>';
   else if(!r)st='<span class="pill">No reply yet</span><small>Follow-up 1 goes out '+fd(x.fu[0])+'</small>';
   else if(r.type==='interested'&&r.state==='done')st='<span class="pill ok">Meeting booked</span>';
-  else st={interested:'<span class="pill ok">Interested</span>',referral:'<span class="pill blue">Referred you</span>',notnow:'<span class="pill warn">Not now</span>',unsub:'<span class="pill bad">Unsubscribed</span>',ooo:'<span class="pill">Out of office</span>'}[r.type];
+  else st={interested:'<span class="pill ok">Interested</span>',referral:'<span class="pill blue">Referred you</span>',question:'<span class="pill blue">Has a question</span>',notnow:'<span class="pill warn">Not now</span>',unsub:'<span class="pill bad">Unsubscribed</span>',ooo:'<span class="pill">Out of office</span>'}[r.type];
   const fu=!S.jumped||!r||r.type==='ooo'?(r&&r.type==='ooo'?'Moved to '+fd(r.back1)+' and '+fd(addBiz(r.back1,5)):fd(x.fu[0])+' and '+fd(x.fu[1])):'Stopped, they replied';
   return`<tr><td><b>${E(l.cn)}</b><small>${E(l.co)}</small></td><td>${S.jumped?'Sent ':''}${fdd(x.day)} · ${tm(x.h,x.m)} ${x.tz}<small>${E(l.email)}</small></td><td class="fu">${fu}</td><td data-st="${x.id}">${st}</td></tr>`}).join('')}
  </tbody></table>
@@ -776,8 +779,8 @@ function r4(){if(!S.sent){P().innerHTML=`<div class="empty"><span class="ei">${i
  if(S.jumped)replies();else $('#jump').onclick=jump}
 const REFS=[['Dana','Ruiz','finance lead'],['Tom','Becker','controller'],['Nadia','Petrov','head of finance'],['Chris','Adeyemi','billing manager']];
 async function jump(){if(S.busy)return;S.busy=true;stepper();const b=$('#jump');b.disabled=true;b.innerHTML=ic('spark')+'Reading replies…';
- const types=['interested','referral','notnow','unsub','ooo'];
- S.replies=S.sched.slice(0,5).map((x,i)=>{const l=byId(x.id);const t=types[i];const at=addBiz(x.day,i%2?2:1);const r={id:x.id,type:t,at,h:9+((i*3)%8),m:(i*17)%60};
+ const types=['interested','referral','question','notnow','unsub','ooo'];
+ S.replies=S.sched.slice(0,6).map((x,i)=>{const l=byId(x.id);const t=types[i];const at=addBiz(x.day,i%2?2:1);const r={id:x.id,type:t,at,h:9+((i*3)%8),m:(i*17)%60};
   if(t==='referral'){const rf=REFS.find(f=>(f[0]+' '+f[1])!==l.cn&&f[2]!==l.ct.toLowerCase());r.ref={fn:rf[0],ln:rf[1],t:rf[2],email:(rf[0]+'.'+rf[1]).toLowerCase()+'@'+l.dom}}
   if(t==='ooo'){r.back=addBiz(at,6);r.back1=addBiz(r.back,1)}
   if(t==='notnow'){const m=new Date(NOW);m.setMonth(m.getMonth()+3,1);while(m.getDay()!==1||!isBiz(m))m.setDate(m.getDate()+1);r.when=m}
@@ -787,39 +790,46 @@ async function jump(){if(S.busy)return;S.busy=true;stepper();const b=$('#jump');
  group('Three days later');
  await step('tool','inbox','Checked the inbox',S.replies.length+' repl'+(S.replies.length===1?'y':'ies')+' to your '+S.sched.length+' email'+(S.sched.length===1?'':'s'),rnd(500,900));
  for(const r of S.replies){const l=byId(r.id);
-  const lab={interested:'Interested · 96%',referral:'Wrong person, gave a referral · 93%',notnow:'Not now · 94%',unsub:'Unsubscribe · 99%',ooo:'Out of office auto-reply · 98%'}[r.type];
+  const lab={question:'Asked a question before a call · 95%',interested:'Interested · 96%',referral:'Wrong person, gave a referral · 93%',notnow:'Not now · 94%',unsub:'Unsubscribe · 99%',ooo:'Out of office auto-reply · 98%'}[r.type];
   await step('think','spark','Sorted the reply from '+l.cn,lab,rnd(90,160));
   if(r.type==='unsub')await step('guard','ban','Added '+l.cn+' to your do-not-contact list','All follow-ups cancelled. No reply sent.',rnd(20,40));
   else if(r.type==='ooo')await step('tool','clock','Moved follow-ups for '+l.cn,'Back on '+fd(r.back)+', so follow-up 1 now goes out '+fd(r.back1),rnd(30,60));
   else await step('guard','check','Stopped follow-ups for '+l.cn,'They replied, so no more automatic emails',rnd(20,40));
   if(r.type==='referral')await step('tool','user','Found '+r.ref.fn+' '+r.ref.ln+' on the '+l.cs+' team page',r.ref.t+' · work email on the company site',rnd(600,900));
+  if(r.type==='question')await step('tool','doc','Answered from your product notes','How it works with '+l.tool+' and setup time, with a call suggested',rnd(500,800));
   if(r.type==='notnow')await step('tool','cal','Set a reminder for '+fd(r.when),'Reach out to '+l.fn+' again then',rnd(20,40));}
  S.jumped=true;S.busy=false;render()}
 function rmsg(r,l){return({
  interested:()=>`Hi Maya,\n\nThis is timely, actually. Chasing payments is taking up a lot of our week right now. Could we find 20 minutes in the next few days?\n\n${l.fn}`,
  referral:()=>`Thanks Maya. Billing isn't really mine, that's ${r.ref.fn} ${r.ref.ln}, our ${r.ref.t}. Feel free to reach out to ${r.ref.fn} directly.\n\n${l.fn}`,
+ question:()=>`Thanks Maya. We ${/spreadsheet|paper|check/.test(l.tool)?'run billing on '+l.tool+' right now':'already use '+l.tool+' for billing'}. How would Tallyfold fit with that, and how long does it take to set up?\n\n${l.fn}`,
  notnow:()=>`Appreciate it, but we're in the middle of switching systems. Could you try me again in ${MONL[r.when.getMonth()]}?\n\n${l.fn}`,
  unsub:()=>'Please take me off your list.',
  ooo:()=>`I'm out of the office until ${fdd(r.back)} with limited access to email. I'll reply when I'm back.`})[r.type]()}
 function rdraft(r,l){if(r.type==='interested'){const s=r.pick!=null?r.slots[r.pick]:null;return`Hi ${l.fn},\n\nGreat to hear. ${s?`Does ${fdd(s[0])} at ${tm(s[1],s[2])} ${TZ[l.st]} work? I'll send a calendar invite with a video link.`:'[Pick a time below and the agent fills it in.]'}\n\nTalk soon,\nMaya`}
  if(r.type==='referral')return`To: ${r.ref.fn} ${r.ref.ln} <${r.ref.email}>\nSubject: ${l.fn} suggested I reach out\n\nHi ${r.ref.fn},\n\n${l.fn} mentioned you look after billing at ${l.cs}. ${IND[l.ind].vs} Would a 15 minute call next week be useful?\n\nBest,\nMaya`;
+ if(r.type==='question')return`Hi ${l.fn},\n\nGood questions. ${/spreadsheet|paper|check/.test(l.tool)?'Tallyfold would take the place of '+l.tool+': invoices go out on their own, and you see who has paid in one place.':'Tallyfold works alongside '+l.tool+' and syncs both ways, so your books stay where they are and Tallyfold handles the sending and follow-ups.'} Setup usually takes about a week, and we move your open invoices over for you.\n\nPricing depends on how many invoices you send each month, so I'd rather give you a real number than a guess. Would 15 minutes later this week work? I can show it with ${l.cs}'s own numbers.\n\nMaya`;
  if(r.type==='notnow')return`Hi ${l.fn},\n\nCompletely understand. I'll check back in ${MONL[r.when.getMonth()]}. Good luck with the switch.\n\nMaya`;return''}
+const TA=(r,l,i)=>`<textarea class="rta" data-r="${i}" aria-label="Draft reply to ${E(l.cn)}">${E(r.edit!=null&&(r.type!=='interested'||r.editPick===r.pick)?r.edit:rdraft(r,l))}</textarea>`;
 function replies(){const box=$('#replies');
  box.innerHTML=S.replies.map((r,i)=>{const l=byId(r.id);const ini=l.fn[0]+l.ln[0];
-  const pill={interested:'<span class="pill ok">Interested</span>',referral:'<span class="pill blue">Referred you</span>',notnow:'<span class="pill warn">Not now</span>',unsub:'<span class="pill bad">Unsubscribed</span>',ooo:'<span class="pill">Out of office</span>'}[r.type];
+  const pill={interested:'<span class="pill ok">Interested</span>',referral:'<span class="pill blue">Referred you</span>',question:'<span class="pill blue">Has a question</span>',notnow:'<span class="pill warn">Not now</span>',unsub:'<span class="pill bad">Unsubscribed</span>',ooo:'<span class="pill">Out of office</span>'}[r.type];
   let agent='';
   if(r.type==='interested'){agent=r.state==='done'?`<div class="done-line">${ic('cal')}Meeting booked for ${fdd(r.slots[r.pick][0])} at ${tm(r.slots[r.pick][1],r.slots[r.pick][2])} ${TZ[l.st]}. Invite sent and logged in your CRM.</div>`:
-   `<div class="what">${ic('cal')}<span>${E(l.fn)} wants a call. These times are free on your calendar:</span></div><div class="slots" role="group" aria-label="Pick a time">${r.slots.map((s,j)=>`<button type="button" data-r="${i}" data-j="${j}" aria-pressed="${r.pick===j}">${fdd(s[0])} · ${tm(s[1],s[2])}</button>`).join('')}</div><div class="rdraft"><p class="lab">Reply drafted for you</p>${E(rdraft(r,l))}</div><div class="ract"><button class="btn okb sm" data-send="${i}" ${r.pick==null?'disabled':''}>${ic('check')}Approve and send</button></div>`}
-  else if(r.type==='referral')agent=r.state==='done'?`<div class="done-line">${ic('check')}Sent to ${E(r.ref.fn)} ${E(r.ref.ln)}. Follow-ups set for that thread.</div>`:`<div class="what">${ic('user')}<span>Found ${E(r.ref.fn)} ${E(r.ref.ln)}, ${E(r.ref.t)}, on the ${E(l.cs)} team page and drafted a short note that mentions ${E(l.fn)}'s referral.</span></div><div class="rdraft"><p class="lab">Email drafted for you</p>${E(rdraft(r,l))}</div><div class="ract"><button class="btn okb sm" data-send="${i}">${ic('check')}Approve and send</button></div>`;
-  else if(r.type==='notnow')agent=r.state==='done'?`<div class="done-line">${ic('check')}Reply sent. Reminder set for ${fd(r.when)}.</div>`:`<div class="what">${ic('cal')}<span>Stopped follow-ups and set a reminder to write again on ${fd(r.when)}.</span></div><div class="rdraft"><p class="lab">Short reply drafted for you</p>${E(rdraft(r,l))}</div><div class="ract"><button class="btn okb sm" data-send="${i}">${ic('check')}Approve and send</button></div>`;
+   `<div class="what">${ic('cal')}<span>${E(l.fn)} wants a call. These times are free on your calendar:</span></div><div class="slots" role="group" aria-label="Pick a time">${r.slots.map((s,j)=>`<button type="button" data-r="${i}" data-j="${j}" aria-pressed="${r.pick===j}">${fdd(s[0])} · ${tm(s[1],s[2])}</button>`).join('')}</div><div class="rdraft"><p class="lab">Reply drafted for you<em>Click to edit</em></p>${TA(r,l,i)}</div><div class="ract"><button class="btn okb sm" data-send="${i}" ${r.pick==null?'disabled':''}>${ic('check')}Approve and send</button></div>`}
+  else if(r.type==='referral')agent=r.state==='done'?`<div class="done-line">${ic('check')}Sent to ${E(r.ref.fn)} ${E(r.ref.ln)}. Follow-ups set for that thread.</div>`:`<div class="what">${ic('user')}<span>Found ${E(r.ref.fn)} ${E(r.ref.ln)}, ${E(r.ref.t)}, on the ${E(l.cs)} team page and drafted a short note that mentions ${E(l.fn)}'s referral.</span></div><div class="rdraft"><p class="lab">Email drafted for you<em>Click to edit</em></p>${TA(r,l,i)}</div><div class="ract"><button class="btn okb sm" data-send="${i}">${ic('check')}Approve and send</button></div>`;
+  else if(r.type==='question')agent=r.state==='done'?`<div class="done-line">${ic('check')}Answer sent. Follow-ups paused while ${E(l.fn)} decides.</div>`:`<div class="what">${ic('doc')}<span>${E(l.fn)} wants to know how it fits with ${E(l.tool)} before a call. The agent answered from your product notes and kept pricing for the call, so nothing is promised by email.</span></div><div class="rdraft"><p class="lab">Answer drafted for you<em>Click to edit</em></p>${TA(r,l,i)}</div><div class="ract"><button class="btn okb sm" data-send="${i}">${ic('check')}Approve and send</button></div>`;
+  else if(r.type==='notnow')agent=r.state==='done'?`<div class="done-line">${ic('check')}Reply sent. Reminder set for ${fd(r.when)}.</div>`:`<div class="what">${ic('cal')}<span>Stopped follow-ups and set a reminder to write again on ${fd(r.when)}.</span></div><div class="rdraft"><p class="lab">Short reply drafted for you<em>Click to edit</em></p>${TA(r,l,i)}</div><div class="ract"><button class="btn okb sm" data-send="${i}">${ic('check')}Approve and send</button></div>`;
   else if(r.type==='unsub')agent=`<div class="what">${ic('ban')}<span>Added ${E(l.cn)} to your do-not-contact list and cancelled every follow-up. No reply is sent, so there's nothing for you to do.</span></div>`;
   else agent=`<div class="what">${ic('clock')}<span>Auto-reply. Follow-up 1 now goes out ${fdd(r.back1)}, the day after ${E(l.fn)} is back. Nothing for you to do.</span></div>`;
   return`<article class="rc"><div class="rch"><span class="av">${E(ini)}</span><div><b>${E(l.cn)}</b><small>${E(l.co)} · ${fdd(r.at)}, ${tm(r.h,r.m)}</small></div>${pill}</div><div class="rmsg">${E(rmsg(r,l))}</div><div class="ragent">${agent}</div></article>`}).join('')+
-  (S.sched.length>5?`<p class="quiet">${S.sched.length-5} more lead${S.sched.length-5===1?' hasn\'t':'s haven\'t'} replied yet. Their follow-ups go out as planned.</p>`:'');
+  (S.sched.length>6?`<p class="quiet">${S.sched.length-6} more lead${S.sched.length-6===1?' hasn\'t':'s haven\'t'} replied yet. Their follow-ups go out as planned.</p>`:'');
  box.querySelectorAll('.slots button').forEach(b=>b.onclick=()=>{S.replies[+b.dataset.r].pick=+b.dataset.j;replies()});
+ box.querySelectorAll('.rta').forEach(t=>t.addEventListener('input',()=>{const r=S.replies[+t.dataset.r];r.edit=t.value;r.editPick=r.pick;r.edited=true}));
  box.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{const r=S.replies[+b.dataset.send],l=byId(r.id);r.state='done';group('Replies');
   if(r.type==='interested'){S.meet++;const c=document.querySelector('[data-st="'+r.id+'"]');if(c)c.innerHTML='<span class="pill ok">Meeting booked</span>';const s=r.slots[r.pick];ev('guard','cal','You approved the reply to '+l.cn,'Meeting booked '+fdd(s[0])+' at '+tm(s[1],s[2])+' · invite sent',null)}
   else if(r.type==='referral')ev('guard','mail','You approved the email to '+r.ref.fn+' '+r.ref.ln,'New thread at '+l.cs+' · follow-ups set',null);
+  else if(r.type==='question')ev('guard','mail','You approved the answer to '+l.cn,(r.edited?'Edited by you · ':'')+'Follow-ups paused while they decide',null);
   else ev('guard','mail','You approved the reply to '+l.cn,'Reminder kept for '+fd(r.when),null);
   kpis();replies()})}
 
