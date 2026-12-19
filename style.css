@@ -489,3 +489,9 @@ form,.cta-card{--muted:#565b63;--ink:#0f1115}
 .fp-row a{text-decoration:none;color:var(--ink2,#3a3f46);font-size:14px;font-weight:500;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;transition:border-color .15s ease,color .15s ease,transform .15s ease}
 .fp-row a:hover{border-color:rgba(255,79,0,.4);color:var(--accink);transform:translateY(-1px)}
 @media(max-width:720px){.foot-top{grid-template-columns:minmax(0,1fr)}}
+
+/* Dec 19: three trust chips, one row */
+.tchips svg.tc-star{fill:#ff4f00;stroke:none;width:16px;height:16px}
+.tchips{flex-wrap:nowrap}
+@media(max-width:520px){.tchips{gap:6px}.tchips li{font-size:11.5px;padding:6px 9px 6px 8px;gap:5px}.tchips svg{width:13px;height:13px}.tchips svg.tc-star{width:13px;height:13px}}
+@media(max-width:380px){.tchips{flex-wrap:wrap}}
