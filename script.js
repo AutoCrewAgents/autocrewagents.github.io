@@ -133,13 +133,25 @@
       </figure>`;
   };
   const track = document.getElementById("r-track");
+  const track2 = document.getElementById("r-track2");
   const rsec = document.getElementById("reviews");
   if (!reviews.length) rsec?.classList.add("no-reviews");
+  // Each list is drawn twice so the strip can loop without a jump; the copy is hidden from screen readers
+  const fill = (el, list, secs) => {
+    const set = list.map(card).join("");
+    el.innerHTML = `<div class="r-set">${set}</div><div class="r-set" aria-hidden="true">${set}</div>`;
+    el.style.setProperty("--dur", `${secs}s`);
+  };
   if (track && reviews.length) {
-    const set1 = reviews.map(card).join("");
-    // The list is drawn twice so the strip can loop without a jump; the copy is hidden from screen readers
-    track.innerHTML = `<div class="r-set">${set1}</div><div class="r-set" aria-hidden="true">${set1}</div>`;
-    track.style.setProperty("--dur", `${reviews.length * 7}s`);
+    if (track2 && reviews.length >= 8) {
+      // Two rows sliding in opposite directions, reviews shared out in turn so each row mixes platforms
+      const a = reviews.filter((_, i) => i % 2 === 0), b = reviews.filter((_, i) => i % 2 === 1);
+      fill(track, a, a.length * 7);
+      fill(track2, b, Math.round(b.length * 7.6));
+    } else {
+      fill(track, reviews, reviews.length * 7);
+      track2?.parentElement?.remove();
+    }
   }
 
   // Profile cards: a preview of the founder's real profile on each platform

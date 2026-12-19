@@ -434,3 +434,8 @@ form,.cta-card{--muted:#565b63;--ink:#0f1115}
 .tags{align-items:center}
 .tags .live-badge{position:static;margin-left:auto;padding:3px 10px 3px 9px;font-size:12px;background:#ecfbf2;color:#15803d;border:1px solid #c9f0d8;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .tags .live-dot{padding:0;background:var(--green);border-radius:50%}
+
+/* second review row slides the other way (Dec 19) */
+.r-rev{margin-top:2px}
+.r-rev .r-track{animation-direction:reverse}
+@media(max-width:640px){.r-rev{margin-top:0}}
