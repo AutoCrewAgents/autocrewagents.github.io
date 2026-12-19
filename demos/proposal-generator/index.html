@@ -18,6 +18,7 @@
 .qb{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2);overflow:hidden}
 .qgrid{display:grid;grid-template-columns:320px minmax(0,1fr) 290px;min-height:700px}
 @media(max-width:1200px){.qgrid{grid-template-columns:300px minmax(0,1fr)}.qgrid .act{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.qgrid .feed{max-height:300px}}
+@media(max-width:1080px){.qgrid .act{max-height:none}.qgrid .feed{flex:none;max-height:300px}.act .sendbox{flex:none}}
 @media(max-width:820px){.qgrid{grid-template-columns:minmax(0,1fr)}.ctl{border-right:0!important;border-bottom:1px solid var(--line)}}
 .ctl{border-right:1px solid var(--line);background:var(--alt);padding:16px;display:grid;gap:14px;align-content:start;min-width:0}
 .ctl h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
@@ -223,11 +224,12 @@ function buildOwn(t){const l=t.toLowerCase();const sq=[...l.matchAll(/(\d{2,5})\
  const rec=core.concat(beds?[]:[['plant',1]]);if(beds)rec.forEach(x=>{if(x[0]==='plant')x[1]=2});
  const name=(t.match(/\b(?:[Cc]all with|[Cc]lient:?|[Ff]or|[Mm]eeting with)\s+([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)/)||[])[1]||'Your client';
  const by=(t.match(/(?:by|before|ready for)\s+((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2})/i)||[])[1];
+ const bm=l.match(/budget[^0-9$]{0,24}\$?(\d+(?:[.,]\d+)?)\s*(k|thousand)?(?:\s*(?:to|-|–)\s*\$?(\d+(?:[.,]\d+)?)\s*(k|thousand)?)?/);let bud=null;if(bm){const th=!!(bm[2]||bm[4]);const cv=x=>{let v=parseFloat(String(x).replace(',',''));if(th||v<100)v*=1000;return Math.round(v)};const lo=cv(bm[1]),hi=bm[3]?cv(bm[3]):lo;if(lo>=500)bud=[lo,hi]}
  const kids=has(/son|daughter|kid|child|baby/),dog=has(/dog|pet/),easy=has(/easy|low maint|no fuss/);
- const why=[pat?'A patio for time outside':'',lawn?'a fresh lawn':'',kids?'safe for children':'',dog?'friendly for pets':'',easy?'easy to look after':'',by?'ready by '+by.replace(/\b\w/g,c=>c.toUpperCase()):''].filter(Boolean).join(', ');
+ const why=[pat?'A patio for time outside':'',lawn?'a fresh lawn':'',kids?'safe for children':'',dog?'friendly for pets':'',easy?'easy to look after':'',by?'ready by '+by.replace(/\b\w/g,c=>c.toUpperCase()):'',bud?('a budget of '+m0(bud[0])+(bud[1]>bud[0]?' to '+m0(bud[1]):'')):''].filter(Boolean).join(', ');
  const scope=[pat?'patio':'',lawn?'new lawn':'',beds?'planting':'',mt?'maintenance':'',hd?'hedge care':''].filter(Boolean);
  BR.own={l:name,s:scope.length?scope.join(' and ').replace(/^./,c=>c.toUpperCase()):'Garden work',k:'Q-2044',notes:'<b>Your notes:</b> '+E(t),
-  tiers:{Essential:core,Recommended:rec,Premium:[['design',1]].concat(upP).concat([['plant',3]].filter(()=>!upP.some(x=>x[0]==='plant')))},start:'First free week',weeks:Math.max(1,Math.round((pa/160+la/400+(beds?1:0))||1)),why:(why||'Built around what you told us')+'.',own:true};
+  tiers:{Essential:core,Recommended:rec,Premium:[['design',1]].concat(upP).concat([['plant',3]].filter(()=>!upP.some(x=>x[0]==='plant')))},start:'First free week',weeks:Math.max(1,Math.round((pa/160+la/400+(beds?1:0))||1)),why:(why||'Built around what you told us')+'.',own:true,bud};
  if(mt&&!pat&&!lawn)BR.own.weeks=52;
  if(lt)S.add={light:true};if(ir)S.add.irr=true;
  return BR.own}
@@ -259,20 +261,20 @@ function renderDoc(flash){const d=$('#doc');if(!S.b){d.innerHTML=`<div class="ge
 function renderSend(){const sb=$('#sendbox');if(!S.b){sb.innerHTML='';return}const c=calc(),b=BR[S.b],st=S.sent[S.b];
  const block=S.disc>10&&!S.ok15;
  sb.innerHTML=`<div class="mg"><span>Margin</span><b class="${c.mg<30?'lo':''}">${c.mg}%</b></div>${c.mg<30?'<div class="st2" style="color:var(--bad)">Below your 30% minimum</div>':''}
- ${st?`<div class="st2">${ic('check')} ${E(st)}</div>`:`<details class="cm"><summary>${ic('mail')}Email that goes with it</summary><div>Hi ${E(b.own?(b.l==='Your client'?'there':b.l.split(' ')[0]):/family$/.test(b.l)?b.l:b.l.split(',')[0]+' team')},\n\nThanks for your time on the call. Your quote for the ${E(b.s.toLowerCase())} is attached, with the ${S.tier} option at ${m0(c.tot)}${S.disc?' including a '+S.disc+'% discount':''}. ${E(b.why)}\n\nYou can accept it online in one click, and we'll hold your start date for 30 days.\n\nBest,\nSummit Landscaping</div></details>`+`<button class="btn blue sm" type="button" id="send" ${block||c.mg<30?'disabled':''}>${ic('send')}Send to ${E(b.l.split(',')[0])}</button><div class="st2">${block?'Waiting for the manager\'s OK on the discount':'Goes out as a link they can accept online'}</div>`}`;
+ ${st?`<div class="st2">${ic('check')} ${E(st)}</div>`:`<details class="cm"><summary>${ic('mail')}Email that goes with it</summary><div>Hi ${E(b.own?(b.l==='Your client'?'there':b.l.split(' ')[0]):/family$/.test(b.l)?b.l:b.l.split(',')[0]+' team')},\n\nThanks for your time on the call. Your quote for the ${E(b.s.toLowerCase())} is attached, with the ${S.tier} option at ${m0(c.tot)}${S.disc?' including a '+S.disc+'% discount':''}. ${E(b.own?(()=>{let w=b.why.replace(/,? a budget of [^.]*/,'').replace(/\.$/,'');w=w.charAt(0).toLowerCase()+w.slice(1);let x=/^built around/.test(w)?'':'It covers what you asked for: '+w+'.';if(b.bud&&c.tot<=b.bud[1])x+=(x?' ':'')+'It also fits within your budget.';return x})():b.why)}\n\nYou can accept it online in one click, and we'll hold your start date for 30 days.\n\nBest,\nSummit Landscaping</div></details>`+`<button class="btn blue sm" type="button" id="send" ${block||c.mg<30?'disabled':''}>${ic('send')}Send to ${E(b.l.split(',')[0])}</button><div class="st2">${block?'Waiting for the manager\'s OK on the discount':'Goes out as a link they can accept online'}</div>`}`;
  const s=$('#send');if(s)s.onclick=()=>send()}
 async function send(){const b=BR[S.b],c=calc(),k=S.b;S.sent[k]='Sent just now. Sample only, nothing is really sent.';
  ev('wr','send','Sent '+b.k+' to '+b.l,m0(c.tot)+' · '+S.tier+' option');ev('tool','cal','Set a follow-up for 3 days','If the quote isn\'t opened');
  const row={c:b.l,q:b.k,v:c.tot,mg:c.mg,st:['','Sent'],newr:1};S.rows.unshift(row);renderSend();renderTeam();toast('Quote sent. Sample only.');badge();
  await sleep(3500);row.st=['blue','Viewed'];ev('tool','eye',b.l+' opened the quote','Read the pricing twice');renderTeam();
  if(k==='rivera'){await sleep(3500);row.st=['ok','Accepted'];ev('guard','check',b.l+' accepted '+b.k,'Deposit request and start date sent to the team');S.sent[k]='Accepted by the client. Sample only.';if(S.b===k)renderSend();renderTeam();toast(b.l+' accepted the quote');badge()}}
-async function pick(k,keepAdd){S.writing=false;S.b=k;S.tier='Recommended';if(!keepAdd)S.add={};S.disc=0;S.ok15=false;renderBriefs();const b=BR[k];
+async function pick(k,keepAdd){S.writing=false;S.b=k;S.tier='Recommended';if(!keepAdd)S.add={};S.disc=0;S.ok15=false;renderBriefs();const b=BR[k];let fitNote='';if(b.bud){const [lo,hi]=b.bud;const T=['Essential','Recommended','Premium'].map(t=>{S.tier=t;return [t,calc().tot]});const inR=T.filter(([t,v])=>v>=lo*0.95&&v<=hi);const under=T.filter(([t,v])=>v<=hi);const best=inR.length?inR[inR.length-1]:under.length?under[under.length-1]:T.slice().sort((a,b2)=>a[1]-b2[1])[0];S.tier=best[0];fitNote=best[0]+' fits the '+m0(lo)+(hi>lo?' to '+m0(hi):'')+' budget';}
  $('#notes').innerHTML=b.notes;$('#opts').innerHTML='';$('#sendbox').innerHTML='';$('#doc').innerHTML=`<div class="gen"><span class="typing"><i></i><i></i><i></i></span><b>Drafting the quote</b><span>Reading the notes and pricing the work.</span></div>`;
  K.resetFeed('');const t0=performance.now();
  ev('tool','doc','Read the call notes',b.s);await sleep(500);
  ev('think','spark','Worked out the scope',b.tiers.Recommended.map(([k,q])=>BOOK[k].n).join(', '));await sleep(500);
  ev('tool','db','Priced it from your price book','Current prices and supplier costs');await sleep(450);
- ev('think','list','Built three options','Essential, Recommended and Premium');await sleep(400);
+ ev('think','list','Built three options',fitNote?'Leading with '+fitNote.replace(' fits',', which fits'):'Essential, Recommended and Premium');await sleep(400);
  if(Object.keys(S.add).length)ev('tool','plus','Added what the notes asked for',Object.keys(S.add).map(k=>BOOK[k].n).join(', '));
  ev('guard','shield','Checked the margin','Every option is above your 30% minimum');
  S.gen=Math.max(1,Math.round((performance.now()-t0)/1000));renderOpts();renderDoc(true);renderSend();kpis()}
