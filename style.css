@@ -453,3 +453,16 @@ form,.cta-card{--muted:#565b63;--ink:#0f1115}
 
 /* Logo: AC monogram with stacked name (Dec 19) */
 .wm{display:inline-grid;line-height:1;text-align:left}.wm b{font-weight:800;letter-spacing:-.02em}.wm small{font-size:.52em;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#6b7078;margin-top:.24em}
+
+/* Dec 19 changes from Raju: step highlight follows the cursor, tighter blocks, centered footer line */
+.steps:has(li:hover) li .dot,.steps:has(li:focus-within) li .dot{background:var(--ink);color:#fff}
+.steps li:hover .dot,.steps li:focus-within .dot{background:var(--accent);color:#111}
+.steps .dot{transition:background-color .2s ease,color .2s ease}
+.steps li:hover{border-color:rgba(255,79,0,.35)}
+.band{padding:clamp(32px,3.6vw,50px) 0}
+.head{margin-bottom:22px}
+.hero{padding-bottom:clamp(32px,4vw,52px)}
+.proof{padding-bottom:clamp(24px,3vw,36px)}
+#process{padding-bottom:clamp(22px,2.6vw,34px)}
+@media(max-width:640px){.band{padding:28px 0}.head{margin-bottom:18px}.hero{padding-bottom:28px}}
+.foot-bottom{justify-content:center;text-align:center}
