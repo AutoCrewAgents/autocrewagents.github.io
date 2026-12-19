@@ -96,7 +96,7 @@
     const fmt = (v) => (comma ? Math.round(v).toLocaleString("en-US") : v.toFixed(dec));
     const t0 = performance.now(), dur = 1300;
     const step = (now) => {
-      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      const k = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
       el.textContent = m[1] + fmt(end * e) + m[3];
       if (k < 1) requestAnimationFrame(step);
     };

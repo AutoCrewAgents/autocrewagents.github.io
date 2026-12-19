@@ -359,4 +359,16 @@ form,.cta-card{--muted:#565b63;--ink:#0f1115}
   .links{justify-content:space-between;margin:4px -2px 0}
   .links a{padding:8px 6px;font-size:14px}
   .eyebrow{font-size:12.5px;gap:8px;line-height:1.35}
+  .c-bar{gap:10px;padding:10px 12px}
+  .c-title,.c-pill{white-space:nowrap}
+  .c-pill{margin-left:auto}
+  .r-set{align-items:flex-start}
+  .slide{width:280px}
+  .review{padding:20px 18px 16px}
+  .review blockquote{font-size:14.5px;margin-bottom:16px}
+}
+@media(max-width:400px){
+  .links a{padding:8px 4px;font-size:13.5px}
+  .eyebrow{font-size:12px}
+  .dots{display:none}
 }
