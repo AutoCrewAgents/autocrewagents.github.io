@@ -446,10 +446,10 @@ body.pastdemo .vbar{transform:translateY(-100%);opacity:0;visibility:hidden;poin
 /* Logo: AC monogram with stacked name (Dec 19) */
 .wm{display:inline-grid;line-height:1;text-align:left}.wm b{font-weight:800;letter-spacing:-.02em}.wm small{font-size:.52em;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#6b7078;margin-top:.24em}
 
-/* Dec 19: last feature card is normal size and sits in the middle of its row */
-.bento .wide{grid-column:2/3}
-@media(max-width:900px){.bento .wide{grid-column:1/-1;justify-self:center;width:calc((100% - 16px) / 2)}}
-@media(max-width:600px){.bento .wide{grid-column:auto;width:auto;justify-self:stretch}}
+/* Dec 19: full 3x3 feature grid, last card is a normal card */
+.bento .wide{grid-column:auto}
+@media(max-width:900px){.bento .wide{grid-column:1/-1}}
+@media(max-width:600px){.bento .wide{grid-column:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -630,6 +630,8 @@ body.pastdemo .vbar{transform:translateY(-100%);opacity:0;visibility:hidden;poin
     <div class="f rv" style="--d:.12s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3>Live handoff to people</h3><p>Your team can take over any chat, reply, and hand it back to the AI.</p></div>
     <div class="f rv" style="--d:.06s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/></svg></div><h3>Safe and logged</h3><p>Card numbers are removed before anything is stored, and every step is logged for your team.</p></div>
     <div class="f rv" style="--d:.12s"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><h3>Insights your team can use</h3><p>See what customers ask most, what the agent solved and where your help center has gaps.</p></div>
+    <div class="f rv"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Always on</h3><p>Answers at night, on weekends and on busy sale days, with the same rules every time.</p></div>
+    <div class="f rv"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c1 4 4 7 7 8M11 5c-1 4-4 7-7 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg></div><h3>Replies in their language</h3><p>Customers can write in their own language and get answers from the same help center.</p></div>
     <div class="f wide rv"><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"/><circle cx="12" cy="12" r="8"/></svg></div><h3>One agent, every channel</h3><p>The same agent, rules and knowledge on each channel your customers already use.</p><div class="mini"><span class="chip">Web chat</span><span class="chip">Email</span><span class="chip">WhatsApp</span><span class="chip">Slack</span></div></div>
   </div>
 </section>
