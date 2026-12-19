@@ -513,3 +513,8 @@ form,.cta-card{--muted:#565b63;--ink:#0f1115}
   .nav .links a[href="#reviews"],.nav .links a[href="#process"]{display:none}
   .nav .links{justify-content:center;gap:8px}
 }
+
+/* footer social icons */
+.social{display:flex;gap:10px;align-items:center}.social a{width:40px;height:40px;display:inline-grid;place-items:center;border-radius:12px;border:1px solid rgba(16,18,22,.1);background:#fff;color:#3a3f46;box-shadow:0 1px 0 #fff inset,0 6px 16px -12px rgba(16,18,22,.3);transition:color .15s ease,border-color .15s ease,transform .15s ease}.social a:hover{color:#ff4f00;border-color:rgba(255,79,0,.35);transform:translateY(-1px)}.social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.social svg .dot{fill:currentColor;stroke:none}
+.foot-top .social{align-self:center}
+@media(max-width:720px){.foot-top .social{justify-self:start}}
