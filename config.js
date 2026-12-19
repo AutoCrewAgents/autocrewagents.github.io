@@ -86,11 +86,27 @@ window.SITE = {
     { title: "Proposal and quote generator", problem: "Turns call notes and your price list into a ready-to-send proposal with a clear quote, for you to check and approve.", tags: ["Sales", "Agent"], media: "demos/proposal-generator.svg?v=2", repo: "", live: "demos/proposal-generator/" },
   ],
 
-  // Profile cards under the reviews, with the numbers each platform shows (Dec 2026).
+  // Profile cards under the reviews: each one previews the founder's real profile on that platform,
+  // with the name, title, numbers and photo the profile shows (checked Dec 19, 2026).
   profiles: [
-    { source: "upwork", score: "4.8", note: "79 reviews · 100% Job Success", link: "upwork" },
-    { source: "freelancer", score: "4.9", note: "109 reviews", link: "freelancer" },
-    { source: "fiverr", score: "4.9", note: "12 reviews", link: "fiverr" },
+    { source: "upwork", score: "4.8", note: "79 reviews · 100% Job Success", link: "upwork",
+      name: "Raju N.", title: "ML & AI Engineer | Computer Vision, Time Series & Deep Learning", place: "India",
+      photo: "https://cdn5.f-cdn.com/ppic/311957028/logo/46979405/2ljRV/CROPPED_profile_logo_MBPON_328690aedc5a3b73cb054d1879c97769.png?image-optimizer=force&format=webply&width=240",
+      badge: "Identity verified",
+      reviews: "79", stats: [["100%", "Job Success"], ["118", "Jobs done"], ["6+ yrs", "Experience"]],
+      skills: ["Machine Learning", "Computer Vision", "Deep Learning"] },
+    { source: "freelancer", score: "4.9", note: "109 reviews", link: "freelancer",
+      name: "Nagaraju", handle: "@nrajuu07", title: "ML & AI Engineer | Computer Vision and Time Series", place: "India",
+      photo: "https://cdn5.f-cdn.com/ppic/311957028/logo/46979405/2ljRV/CROPPED_profile_logo_MBPON_328690aedc5a3b73cb054d1879c97769.png?image-optimizer=force&format=webply&width=240",
+      badge: "Identity verified",
+      reviews: "109", stats: [["92%", "On time"], ["91%", "On budget"], ["2020", "Member since"]],
+      skills: ["Python", "Computer Vision", "Time Series"] },
+    { source: "fiverr", score: "4.9", note: "12 reviews", link: "fiverr",
+      name: "Raju", handle: "@mlrajuu", title: "Deep Learning, Medical Image Analysis, RAG, LLM and Time Series Analysis", place: "India",
+      photo: "https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_profile_original/v1/attachments/profile/photo/95e7b7c15f1da752411aadd434dfe50a-1791260693191/0cfbe394-d515-4fbf-9607-2d52ae158221.png",
+      badge: "",
+      reviews: "12", stats: [["4.9", "Communication"], ["4.9", "Quality"], ["1 hr", "Avg. response"]],
+      skills: ["Deep Learning", "RAG and LLM", "Medical imaging"] },
   ],
 
   // Client reviews that slide across the page, word for word from the founder's profiles,

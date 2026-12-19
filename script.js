@@ -68,7 +68,7 @@
   set("demos-grid", (S.demos || [])
     .map((d) => {
       const code = linkBtn(d.repo, "Code on GitHub", "btn-line");
-      const live = linkBtn(d.live, "Try it live", "btn-accent");
+      const live = linkBtn(d.live, 'Try it live <span class="arr" aria-hidden="true">→</span>', "btn-live");
       return `<article class="card demo">
         <div class="media-wrap">${media(d.media, d.title)}${d.live && !isPh(d.live) ? '<span class="live-badge"><span class="live-dot"></span>Live demo</span>' : ""}</div>
         <div class="demo-body">
@@ -142,15 +142,27 @@
     track.style.setProperty("--dur", `${reviews.length * 7}s`);
   }
 
-  // Profile cards for each platform, with the numbers each profile shows
+  // Profile cards: a preview of the founder's real profile on each platform
   const PMARK = { upwork: "Up", freelancer: "Fl", fiverr: "Fi" };
+  const pin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
+  const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.3 1.7 2.8-.2.9 2.7 2.4 1.5-.9 2.7.9 2.7-2.4 1.5-.9 2.7-2.8-.2L12 19.6l-2.3-1.7-2.8.2-.9-2.7-2.4-1.5.9-2.7-.9-2.7 2.4-1.5.9-2.7 2.8.2z"/><path d="M8.6 11.4l2.3 2.3 4.5-4.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   set("r-profiles", (S.profiles || []).map((p) => {
-    const [pc, pn] = PF[p.source] || PF.upwork;
+    const [, pn] = PF[p.source] || PF.upwork;
     const href = raw(S[p.link] || "");
-    return `<a class="pcard pc-${esc(p.source)}" href="${esc(href)}" target="_blank" rel="noopener">
-        <span class="pc-mark" aria-hidden="true">${PMARK[p.source] || ""}</span>
-        <span class="pc-body"><b>${pn}</b><span class="pc-rate"><strong>${esc(p.score)}</strong>${stars(p.score)}</span><span class="pc-note">${esc(p.note)}</span></span>
-        <span class="pc-go">View profile <span aria-hidden="true">→</span></span>
+    const ini = esc((raw(p.name || pn).trim()[0] || "").toUpperCase());
+    const photo = p.photo ? `<img src="${esc(p.photo)}" alt="" width="72" height="72" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+    const stats = (p.stats || []).map(([v, l]) => `<span><strong>${esc(v)}</strong><small>${esc(l)}</small></span>`).join("");
+    const skills = (p.skills || []).map((t) => `<span>${esc(t)}</span>`).join("");
+    return `<a class="pcard pc-${esc(p.source)}" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(pn)} profile of ${esc(raw(p.name || ""))}, rated ${esc(p.score)} from ${esc(p.note)}">
+        <span class="pc-band"><span class="pc-plat"><i aria-hidden="true">${PMARK[p.source] || ""}</i>${pn}</span>${p.badge ? `<span class="pc-ver">${tick}${esc(p.badge)}</span>` : ""}</span>
+        <span class="pc-id">
+          <span class="pc-av" aria-hidden="true"><em>${ini}</em>${photo}<i class="pc-on"></i></span>
+          <span class="pc-who"><b>${txt(p.name || pn)}${p.handle ? ` <small>${esc(p.handle)}</small>` : ""}</b><span class="pc-title">${txt(p.title || "")}</span><span class="pc-place">${pin}${esc(p.place || "")}</span></span>
+        </span>
+        <span class="pc-rate"><strong>${esc(p.score)}</strong>${stars(p.score)}<span>${p.reviews ? `${esc(p.reviews)} reviews` : esc(p.note)}</span></span>
+        ${stats ? `<span class="pc-stats">${stats}</span>` : ""}
+        ${skills ? `<span class="pc-skills">${skills}</span>` : ""}
+        <span class="pc-go">View profile on ${pn} <span aria-hidden="true">→</span></span>
       </a>`;
   }).join(""));
 
