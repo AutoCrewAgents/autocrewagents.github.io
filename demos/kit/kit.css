@@ -283,3 +283,4 @@ body.pastdemo .vbar{transform:translateY(-100%);opacity:0;visibility:hidden;poin
 @media(max-width:860px){.ctaband{grid-template-columns:minmax(0,1fr)}.ctaband .ctas{justify-content:flex-start}}
 .g3{width:420px;height:320px;background:#ffc6a3;right:-120px;bottom:-160px;opacity:.5}
 @media(prefers-reduced-motion:reduce){.in,.rv{opacity:1!important;transform:none!important}html{scroll-behavior:auto}}
+.kpi span{display:block;line-height:1.3}
