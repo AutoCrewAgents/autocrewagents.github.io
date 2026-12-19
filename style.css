@@ -418,3 +418,12 @@ form,.cta-card{--muted:#565b63;--ink:#0f1115}
 .btn-live:hover{background:var(--accent);color:#111}
 .demo:hover .btn-live .arr{transform:translateX(3px)}
 .pcard:focus-visible{outline:2px solid var(--pc);outline-offset:3px}
+
+/* Tighter section spacing (Dec 19) */
+.band{padding:clamp(40px,4.6vw,64px) 0}
+.head{margin-bottom:28px}
+.proof{padding-bottom:clamp(32px,4vw,48px)}
+.tools{margin-top:24px}
+.r-set{align-items:flex-start}
+.r-profiles{margin-top:24px}
+@media(max-width:640px){.band{padding:36px 0}.head{margin-bottom:22px}}
