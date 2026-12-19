@@ -126,7 +126,9 @@
     const flag = cc ? `<img class="flag" src="https://flagcdn.com/w40/${cc}.png" width="20" height="15" alt="" loading="lazy">` : "";
     const where = r.country ? `<span>${flag}${esc(raw(r.country))}</span>` : `<span>Completed contract on ${pn}</span>`;
     const av = named ? `<span class="av av-${i % 4}">${esc(raw(r.name).charAt(0).toUpperCase())}</span>` : `<span class="av av-anon">${person}</span>`;
-    return `<figure class="review slide">
+    // Longer reviews get a wider card so cards in a row end up close in height
+    const k = Math.max(0.85, Math.min(1.3, 0.7 + String(r.text || "").length / 700)).toFixed(2);
+    return `<figure class="review slide" style="--k:${k}">
         <div class="r-top">${stars(r.score)}<span class="r-score">${esc(raw(r.score))}</span><span class="pf ${pc}">${pn}</span></div>
         <blockquote>${esc(raw(r.text)).replace(/\n/g, " ")}</blockquote>
         <figcaption class="r-who">${av}<span class="r-meta"><b>${who}</b>${where}</span></figcaption>
