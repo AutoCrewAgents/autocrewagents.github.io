@@ -282,7 +282,7 @@ code{font-size:13px;overflow-wrap:anywhere}
 .pc-plat{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:-.01em}
 .pc-plat i{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#fff;color:var(--pcd);font-style:normal;font-size:11px;font-weight:700;letter-spacing:-.02em}
 .pc-ver{position:relative;z-index:1;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:4px 9px 4px 6px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);white-space:nowrap}
-.pc-ver svg{width:14px;height:14px;fill:#fff}
+.pc-ver svg{width:14px;height:14px;fill:#fff}.pc-ver svg path+path{stroke:var(--pcd);fill:none}
 .pc-id{display:flex;flex-direction:column;gap:12px;padding:0 20px;margin-top:-38px;position:relative;z-index:2}
 .pc-av{position:relative;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--pc),var(--pcd));border:4px solid #fff;box-shadow:0 10px 24px -12px rgba(14,16,19,.45);overflow:hidden}
 .pc-av em{font-style:normal;font-weight:650;font-size:26px;color:#fff}
@@ -301,9 +301,9 @@ code{font-size:13px;overflow-wrap:anywhere}
 .pc-stats span+span{border-left:1px solid var(--line)}
 .pc-stats strong{font-size:16px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
 .pc-stats small{font-size:11.5px;color:var(--muted);line-height:1.3}
-.pc-skills{display:flex;flex-wrap:wrap;gap:6px;padding:14px 20px 0}
+.pc-skills{display:flex;flex-wrap:wrap;gap:6px;padding:14px 20px 0;margin-bottom:18px}
 .pc-skills span{font-size:12px;font-weight:500;color:var(--pcd);background:var(--pcs);border-radius:999px;padding:4px 10px}
-.pc-go{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding:16px 20px;margin-top:18px;border-top:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--pcd)}
+.pc-go{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding:16px 20px;border-top:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--pcd)}
 .pc-go span{transition:transform .2s var(--ease)}
 .pcard:hover .pc-go span{transform:translateX(4px)}
 @media(max-width:1000px) and (min-width:821px){.pc-stats small{font-size:11px}.pc-stats span{padding:9px 9px}}
