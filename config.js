@@ -17,7 +17,6 @@ window.SITE = {
   upwork: "https://www.upwork.com/freelancers/~019b0330a03612c4c7",
   freelancer: "https://www.freelancer.com/u/nrajuu07",
   fiverr: "https://www.fiverr.com/mlrajuu",
-  github: "https://github.com/AutoCrewAgents",
   // Where "Book a call" buttons go. "#contact" scrolls to the contact section.
   bookCall: "#contact",
 
@@ -67,23 +66,19 @@ window.SITE = {
     },
   ],
 
-  // Tools shown in the strip under services.
-  tools: ["Python", "LLM APIs", "RAG", "Vector search"],
-
   // Demo builds. For each one:
   //   media: picture or video in the repo (the demos folder holds a designed thumbnail for each)
-  //   repo:  link to the demo's code on GitHub; "" shows "Code coming soon"
   //   live:  link to a live version; "" hides the button
   demos: [
-    { title: "AI voice receptionist", problem: "Answers the phone day and night, books the appointment in your calendar, texts a confirmation and sends the front desk a call summary.", tags: ["Voice agent", "Booking"], media: "demos/voice-receptionist.svg", repo: "", live: "demos/voice-receptionist/" },
-    { title: "Customer support agent", problem: "Answers customer emails and chats from your help docs and order data, and hands hard cases to a person.", tags: ["Support", "RAG"], media: "demos/support-chatbot.svg", repo: "", live: "demos/support-agent/" },
-    { title: "AI sales outreach agent", problem: "Finds leads that fit your customer profile, researches each one and drafts a personal email for you to approve.", tags: ["Sales", "Agent"], media: "demos/sales-outreach.svg", repo: "", live: "demos/sales-agent/" },
-    { title: "CRM lead follow-up", problem: "Finds leads in your CRM that have gone quiet, drafts a personal follow-up from their history for you to approve, and books the meeting when they reply.", tags: ["Automation", "CRM"], media: "demos/crm-followup.svg", repo: "", live: "demos/crm-followup/" },
-    { title: "Content repurposing agent", problem: "Turns one blog post, podcast or webinar into a LinkedIn post, a short thread, a newsletter blurb and a carousel, then plans them across your week.", tags: ["Content", "Agent"], media: "demos/content-repurposing.svg", repo: "", live: "demos/content-repurposing/" },
-    { title: "Multi-agent operations team", problem: "A manager agent splits an order between intake, stock, billing and update agents and checks each step until it is done.", tags: ["Multi-agent"], media: "demos/multi-agent-ops.svg", repo: "", live: "demos/multi-agent-ops/" },
-    { title: "WhatsApp chatbot", problem: "Answers customers on WhatsApp day and night, books appointments in the chat and hands the conversation to your team when needed.", tags: ["Chatbot", "WhatsApp"], media: "demos/whatsapp-chatbot.svg?v=2", repo: "", live: "demos/whatsapp-chatbot/" },
-    { title: "Document and invoice processing", problem: "Reads invoices and documents as they arrive, pulls out the key fields, checks them against your orders and sends them to your accounting tool.", tags: ["Automation", "Documents"], media: "demos/invoice-processing.svg?v=2", repo: "", live: "demos/invoice-processing/" },
-    { title: "Proposal and quote generator", problem: "Turns call notes and your price list into a ready-to-send proposal with a clear quote, for you to check and approve.", tags: ["Sales", "Agent"], media: "demos/proposal-generator.svg?v=2", repo: "", live: "demos/proposal-generator/" },
+    { title: "AI voice receptionist", problem: "Answers the phone day and night, books the appointment in your calendar, texts a confirmation and sends the front desk a call summary.", tags: ["Voice agent", "Booking"], media: "demos/voice-receptionist.svg", live: "demos/voice-receptionist/" },
+    { title: "Customer support agent", problem: "Answers customer emails and chats from your help docs and order data, and hands hard cases to a person.", tags: ["Support", "RAG"], media: "demos/support-chatbot.svg", live: "demos/support-agent/" },
+    { title: "AI sales outreach agent", problem: "Finds leads that fit your customer profile, researches each one and drafts a personal email for you to approve.", tags: ["Sales", "Agent"], media: "demos/sales-outreach.svg", live: "demos/sales-agent/" },
+    { title: "CRM lead follow-up", problem: "Finds leads in your CRM that have gone quiet, drafts a personal follow-up from their history for you to approve, and books the meeting when they reply.", tags: ["Automation", "CRM"], media: "demos/crm-followup.svg", live: "demos/crm-followup/" },
+    { title: "Content repurposing agent", problem: "Turns one blog post, podcast or webinar into a LinkedIn post, a short thread, a newsletter blurb and a carousel, then plans them across your week.", tags: ["Content", "Agent"], media: "demos/content-repurposing.svg", live: "demos/content-repurposing/" },
+    { title: "Multi-agent operations team", problem: "A manager agent splits an order between intake, stock, billing and update agents and checks each step until it is done.", tags: ["Multi-agent"], media: "demos/multi-agent-ops.svg", live: "demos/multi-agent-ops/" },
+    { title: "WhatsApp chatbot", problem: "Answers customers on WhatsApp day and night, books appointments in the chat and hands the conversation to your team when needed.", tags: ["Chatbot", "WhatsApp"], media: "demos/whatsapp-chatbot.svg?v=2", live: "demos/whatsapp-chatbot/" },
+    { title: "Document and invoice processing", problem: "Reads invoices and documents as they arrive, pulls out the key fields, checks them against your orders and sends them to your accounting tool.", tags: ["Automation", "Documents"], media: "demos/invoice-processing.svg?v=2", live: "demos/invoice-processing/" },
+    { title: "Proposal and quote generator", problem: "Turns call notes and your price list into a ready-to-send proposal with a clear quote, for you to check and approve.", tags: ["Sales", "Agent"], media: "demos/proposal-generator.svg?v=2", live: "demos/proposal-generator/" },
   ],
 
   // Profile cards under the reviews: each one previews the founder's real profile on that platform,

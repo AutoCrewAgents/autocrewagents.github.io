@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI voice receptionist demo | AutoCrew Agents</title>
-<meta name="description" content="An interactive AI voice receptionist demo by AutoCrew Agents. It answers calls for a sample dental clinic, books appointments, handles urgent calls and sends the front desk a summary.">
+<meta name="description" content="An interactive AI voice receptionist demo by AutoCrew Agents. It answers calls for a dental clinic, books appointments, handles urgent calls and sends the front desk a summary.">
 <link rel="icon" href="../../img/icon-256.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -129,7 +129,7 @@
   <div class="wrap heroin">
     <p class="eyebrow in" style="--d:0s"><span class="pulse"></span>Live product demo · AI voice receptionist</p>
     <h1 id="h-hero" class="in" style="--d:.06s">A receptionist that picks up <em>every</em> call, even at 2 AM.</h1>
-    <p class="lede in" style="--d:.12s">We build AI phone agents that answer on the first ring, book and move appointments in your calendar, text confirmations and pass a clear summary to your team. Try the one below, set up for a sample dental clinic.</p>
+    <p class="lede in" style="--d:.12s">We build AI phone agents that answer on the first ring, book and move appointments in your calendar, text confirmations and pass a clear summary to your team. Try the one below, set up for a dental clinic.</p>
     <div class="ctas in" style="--d:.18s"><a class="btn pri" href="#demo">Try the live demo<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="btn ghost" href="https://autocrewagents.github.io/#contact">Talk to us about your business</a></div>
     <ul class="caps in" style="--d:.24s" aria-label="What this agent does"><li><b>First ring</b><span>no caller waits on hold</span></li><li><b>Books itself</b><span>straight into your calendar</span></li><li><b>Urgent first</b><span>pain and emergencies go to the front</span></li><li><b>Summaries</b><span>your team sees every call</span></li></ul>
   </div>
@@ -161,7 +161,7 @@
         <div class="start" id="start">
           <div class="ring"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
           <h3>Call the front desk</h3>
-          <p>You're a patient calling a sample dental clinic. Type what you would say, and the AI receptionist answers out loud if you turn the voice on.</p>
+          <p>You're a patient calling a dental clinic. Type what you would say, and the AI receptionist answers out loud if you turn the voice on.</p>
           <button class="btn blue" id="dial" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Start the call</button>
           <span class="voicet">Read replies aloud <button class="sw" id="voice" role="switch" aria-checked="false" aria-label="Read replies aloud" type="button"></button></span>
         </div>
@@ -181,7 +181,7 @@
 <main class="wrap stage tv" id="team">
   <div class="desk">
     <div class="apptop">
-      <div class="brand"><span class="bm" style="background:var(--brand)"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>Brightsmile Dental · Front desk</b><small>Sample clinic · what your staff sees</small></div></div>
+      <div class="brand"><span class="bm" style="background:var(--brand)"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>Brightsmile Dental · Front desk</b><small>What your staff sees</small></div></div>
       <div class="kpis"><div class="kpi"><b id="k-calls">0</b><span>Calls answered</span></div><div class="kpi hot"><b id="k-book">0</b><span>Booked by AI</span></div><div class="kpi"><b id="k-after">0</b><span>After hours</span></div><div class="kpi"><b id="k-cb">0</b><span>Callbacks for you</span></div></div>
     </div>
     <div class="dgrid">
@@ -288,12 +288,12 @@ async function book(ph){const b=S.bk;let label;
  S.last={intent:b.em?'Urgent':(b.move?'Rescheduled':'Booked'),sum:(b.em?'Tooth pain. Booked the same-day emergency slot with Dr. Patel.':b.move?'Moved the appointment to a new time and released the old slot.':'New patient '+(b.what||'Cleaning').toLowerCase()+' booked during the call.')+' Confirmation texted to '+ph+'.',out:(b.move?'Moved to ':'Booked ')+label,who:b.name};
  S.phase='done';renderDesk();badge();
  await say(b.what==='Child checkup'?`You're all set. I've booked ${b.name.split(' ')[0]} for ${label} with Dr. Lee, and I've just texted you a confirmation. Is there anything else I can help with?`:`You're all set, ${b.name.split(' ')[0]}. I've ${b.move?'moved your appointment to':'booked you for'} ${label}${b.em?' with Dr. Patel':''}, and I've just texted you a confirmation. Is there anything else I can help with?`,["What should I bring?","That's all, thanks"]);
- block(`<h4>${ic('check')}Appointment ${b.move?'moved':'booked'}</h4><dl class="kv"><dt>Patient</dt><dd>${E(b.name)}</dd><dt>When</dt><dd>${E(label.charAt(0).toUpperCase()+label.slice(1))}</dd><dt>Visit</dt><dd>${b.em?'Emergency visit with Dr. Patel':b.move?'Cleaning':({Cleaning:'Cleaning and exam',Checkup:'Checkup and X-rays','Whitening consult':'Free whitening consult','Child checkup':'Child checkup with Dr. Lee'})[b.what||'Cleaning']}</dd></dl><div class="sms"><small>Text message sent to ${E(ph)} (sample, nothing is really sent)</small>Brightsmile Dental: You're booked for ${E(label)}. Reply C to confirm or R to reschedule.</div>`)}
+ block(`<h4>${ic('check')}Appointment ${b.move?'moved':'booked'}</h4><dl class="kv"><dt>Patient</dt><dd>${E(b.name)}</dd><dt>When</dt><dd>${E(label.charAt(0).toUpperCase()+label.slice(1))}</dd><dt>Visit</dt><dd>${b.em?'Emergency visit with Dr. Patel':b.move?'Cleaning':({Cleaning:'Cleaning and exam',Checkup:'Checkup and X-rays','Whitening consult':'Free whitening consult','Child checkup':'Child checkup with Dr. Lee'})[b.what||'Cleaning']}</dd></dl><div class="sms"><small>Text message sent to ${E(ph)}</small>Brightsmile Dental: You're booked for ${E(label)}. Reply C to confirm or R to reschedule.</div>`)}
 async function endCall(byUser){if(!S.on)return;S.on=false;if('speechSynthesis' in window)speechSynthesis.cancel();$('#cbot').hidden=true;const m=Math.floor(S.sec/60),s=String(S.sec%60).padStart(2,'0');sys(ic('phone')+`Call ended · ${m}:${s}`);
  const L=S.last||{intent:'Question',sum:'Caller asked a general question. No booking needed.',out:'Answered'};S.calls.push({who:L.who||'Caller ending 2290',at:'Just now',dur:m+':'+s,intent:L.intent,sum:L.sum,out:L.out,fresh:true,tr:(S.tr||[]).slice()});ev('wr','doc','Wrote the call summary','Sent to the front desk');renderDesk();badge();
  block(`<h4>${ic('doc')}Summary sent to the front desk</h4><p style="font-size:13.5px;color:#3b4049">${E(L.sum)}</p><div><button class="btn blue sm" type="button" id="seeDesk">See the front desk view${ic('arrow')}</button> <button class="reset" type="button" id="again">${ic('reset')}Call again</button></div>`);
  $('#seeDesk').onclick=()=>$('.vs button[data-v=team]').click();$('#again').onclick=()=>restart()}
-function restart(){S.sec=0;S.phase='idle';S.bk={};S.last=null;S.tr=[];$('#timer').textContent='00:00';tx.innerHTML=`<div class="start" id="start"><div class="ring">${ic('phone')}</div><h3>Call the front desk</h3><p>You're a patient calling a sample dental clinic. Type what you would say.</p><button class="btn blue" id="dial" type="button">${ic('phone')}Start the call</button></div>`;$('#dial').onclick=async()=>{$('#start').classList.add('ringing');$('#dial').disabled=true;ev('tool','phone','Incoming call','Caller ID: (555) 014-2290');await sleep(1200);$('#start').remove();S.on=true;S.phase='open';$('#cbot').hidden=false;sys(ic('phone')+'Call connected on the first ring');await say("Thanks for calling Brightsmile Dental, this is the virtual receptionist. How can I help you today?",["I'd like to book a cleaning","I have a bad toothache","What are your hours?"])}}
+function restart(){S.sec=0;S.phase='idle';S.bk={};S.last=null;S.tr=[];$('#timer').textContent='00:00';tx.innerHTML=`<div class="start" id="start"><div class="ring">${ic('phone')}</div><h3>Call the front desk</h3><p>You're a patient calling a dental clinic. Type what you would say.</p><button class="btn blue" id="dial" type="button">${ic('phone')}Start the call</button></div>`;$('#dial').onclick=async()=>{$('#start').classList.add('ringing');$('#dial').disabled=true;ev('tool','phone','Incoming call','Caller ID: (555) 014-2290');await sleep(1200);$('#start').remove();S.on=true;S.phase='open';$('#cbot').hidden=false;sys(ic('phone')+'Call connected on the first ring');await say("Thanks for calling Brightsmile Dental, this is the virtual receptionist. How can I help you today?",["I'd like to book a cleaning","I have a bad toothache","What are your hours?"])}}
 let seen=0;function badge(){const n=S.calls.filter(c=>c.fresh).length;const b=$('#n-new');if(document.body.dataset.view==='customer'&&n>seen){b.hidden=false;b.textContent=n-seen}else b.hidden=true}
 const IP={Booked:'ok',Rescheduled:'blue',Hours:'',Urgent:'warn',Callback:'warn',Cancelled:'',Question:''};
 function renderDesk(){

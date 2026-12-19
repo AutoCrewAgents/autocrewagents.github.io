@@ -418,7 +418,7 @@ body.pastdemo .vbar{transform:translateY(-100%);opacity:0;visibility:hidden;poin
   <div class="wrap heroin">
     <p class="eyebrow in" style="--d:0s"><span class="pulse"></span>Live product demo · AI sales outreach agent</p>
     <h1 id="h-hero" class="in" style="--d:.06s">Outreach that reads like you <em>wrote</em><br class="br"> every email yourself.</h1>
-    <p class="lede in" style="--d:.12s">We build AI agents that find companies matching your ideal customer, research each one and draft a personal email for you to approve. Nothing goes out without your yes. Try the one below, set up for a sample invoicing software company.</p>
+    <p class="lede in" style="--d:.12s">We build AI agents that find companies matching your ideal customer, research each one and draft a personal email for you to approve. Nothing goes out without your yes. Try the one below, set up for an invoicing software company.</p>
     <div class="ctas in" style="--d:.18s"><a class="btn pri" href="#demo">Try the live demo<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="btn ghost" href="https://autocrewagents.github.io/#contact">Talk to us about your business</a></div>
     <ul class="caps in" style="--d:.24s" aria-label="What this agent does">
       <li><b>Researched</b><span>every email points to what it found</span></li>
@@ -437,7 +437,7 @@ body.pastdemo .vbar{transform:translateY(-100%);opacity:0;visibility:hidden;poin
 <main class="wrap stage">
 <div class="app">
   <div class="apptop">
-    <div class="brand"><span class="bm"><svg width="22" height="22"><use href="#tf"/></svg></span><div><b>Tallyfold · Outreach agent</b><small>Sample workspace · sending as Maya Chen</small></div></div>
+    <div class="brand"><span class="bm"><svg width="22" height="22"><use href="#tf"/></svg></span><div><b>Tallyfold · Outreach agent</b><small>Sending as Maya Chen</small></div></div>
     <div class="kpis" aria-label="This campaign">
       <div class="kpi"><b id="k-leads">0</b><span>Leads found</span></div>
       <div class="kpi"><b id="k-appr">0</b><span>Emails approved</span></div>
@@ -615,7 +615,7 @@ function score(l,c){let s=58;const why=[];
  if(c.role&&top.hook.toLowerCase().includes(c.role)){s+=3;why.push(['Hiring the exact role you named',3])}
  return{s:Math.min(s,98),why}}
 function search(c){const notes=[];let pool=LEADS.filter(l=>l.ind===c.ind);
- let f=pool;if(c.states){const x=f.filter(l=>c.states.includes(l.st));if(x.length)f=x;else notes.push('No sample '+IND[c.ind].label.toLowerCase()+' in '+c.locLabel+', so these are from other states.')}
+ let f=pool;if(c.states){const x=f.filter(l=>c.states.includes(l.st));if(x.length)f=x;else notes.push('No '+IND[c.ind].label.toLowerCase()+' in '+c.locLabel+', so these are from other states.')}
  if(c.size){const x=f.filter(l=>l.staff>=c.size[0]&&l.staff<=c.size[1]);if(x.length)f=x;else notes.push('None match that size exactly, so the size filter is relaxed.')}
  if(c.hiring){const x=f.filter(l=>l.sig.some(s=>s.k==='job'));if(x.length)f=x;else notes.push('None are hiring right now, so the hiring filter is relaxed.')}
  const skipped=[],leads=[];
@@ -663,12 +663,12 @@ function centerStep(){const w=document.getElementById('stepper'),a=w&&w.querySel
 function lct(s){return s.split(' ').map(w=>/^[A-Z]{2,}$/.test(w)?w:w.toLowerCase()).join(' ')}
 function render(){stepper();setTimeout(centerStep,0);kpis();({1:r1,2:r2,3:r3,4:r4})[S.step]()}
 const PRE=['Dental clinics in Texas with 5 to 30 staff','Logistics companies in the Midwest, 50 to 200 staff','Marketing agencies hiring account managers'];
-function r1(){P().innerHTML=`<div class="ph2"><div><h3>Who should the agent look for?</h3><p>Describe your ideal customer in plain words. The agent searches a sample company directory, checks each company and drafts emails for you to review.</p></div></div>
+function r1(){P().innerHTML=`<div class="ph2"><div><h3>Who should the agent look for?</h3><p>Describe your ideal customer in plain words. The agent searches a company directory, checks each company and drafts emails for you to review.</p></div></div>
  <div class="t-grid"><div class="card"><label class="lab" for="icp">Your ideal customer</label><textarea id="icp" placeholder="For example: dental clinics in Texas with 5 to 30 staff">${E(S.icp)}</textarea>
   <div class="parsed" id="parsed"></div>
   <div class="tries"><span>Try:</span>${PRE.map(p=>`<button type="button" data-p="${E(p)}">${E(p)}</button>`).join('')}</div>
   <div class="t-actions"><button class="btn blue" id="find">${ic('search')}Find leads</button><small id="fmsg">Takes a few seconds. Nothing is sent.</small></div></div>
- <div style="display:grid;gap:14px;align-content:start"><div class="card soft"><p class="lab">What you sell</p><div class="sell"><span class="bm" style="width:34px;height:34px;border-radius:10px;background:#1b3a8f;display:grid;place-items:center;flex:none"><svg width="20" height="20"><use href="#tf"/></svg></span><div><b>Tallyfold</b><p>Invoicing and payment follow-up for service businesses. A sample company for this demo.</p></div></div></div>
+ <div style="display:grid;gap:14px;align-content:start"><div class="card soft"><p class="lab">What you sell</p><div class="sell"><span class="bm" style="width:34px;height:34px;border-radius:10px;background:#1b3a8f;display:grid;place-items:center;flex:none"><svg width="20" height="20"><use href="#tf"/></svg></span><div><b>Tallyfold</b><p>Invoicing and payment follow-up for service businesses. </p></div></div></div>
   <div class="card soft"><p class="lab">Rules the agent always follows</p><ul class="rules">
    <li>${ic('check')}<div>Skip existing customers<small>Checked against your CRM</small></div></li>
    <li>${ic('check')}<div>Never email anyone who opted out<small>Checked against your opt-out list</small></div></li>
@@ -681,13 +681,13 @@ function r1(){P().innerHTML=`<div class="ph2"><div><h3>Who should the agent look
 async function find(){if(S.busy)return;const t=$('#icp').value.trim();const m=$('#fmsg');
  if(!t){m.textContent='Describe who you sell to first, or pick one of the examples.';$('#icp').focus();return}
  const c=parse(t);
- if(!c.ind){m.innerHTML='I couldn\'t tell which industry you mean. This sample directory has dental clinics, logistics firms, marketing agencies, law firms, construction companies and accounting firms.';return}
+ if(!c.ind){m.innerHTML='I couldn\'t tell which industry you mean. The directory has dental clinics, logistics firms, marketing agencies, law firms, construction companies and accounting firms.';return}
  // reset downstream work for a new search
  Object.assign(S,{icp:t,crit:c,leads:[],skipped:[],notes:[],sel:new Set(),open:null,drafts:{},order:[],cur:null,sent:false,sched:[],jumped:false,replies:[],meet:0,nrep:0,max:1});
  S.busy=true;stepper();$('#find').disabled=true;$('#find').innerHTML=ic('spark')+'Searching…';m.textContent='Working on it. You can follow each step in the activity panel.';
  const r=search(c);group('Find leads');
  await step('think','spark','Read your target',tags(c).join(' · '),rnd(80,140));
- await step('tool','search','Searched the sample company directory',r.scanned+' companies · '+(r.leads.length+r.skipped.length)+' match your target',rnd(900,1400));
+ await step('tool','search','Searched the company directory',r.scanned+' companies · '+(r.leads.length+r.skipped.length)+' match your target',rnd(900,1400));
  await step('tool','doc','Checked websites, job posts and news',(r.leads.length+r.skipped.length)+' companies read · '+r.leads.reduce((a,l)=>a+l.sig.length,0)+' buying signals found',rnd(2100,3200));
  await step('guard','shield','Applied your rules',r.skipped.length?r.skipped.length+' skipped: '+r.skipped.map(x=>x[0].cs+' ('+(x[0].flag==='customer'?'customer':'opted out')+')').join(', '):'No one excluded',rnd(30,60));
  const ne=r.leads.filter(l=>l.flag==='noemail');

@@ -116,7 +116,7 @@ ul.tl,.tl{display:grid;gap:10px;position:relative;padding:0;margin:0;list-style:
   <div class="wrap heroin">
     <p class="eyebrow in" style="--d:0s"><span class="pulse"></span>Live product demo · CRM lead follow-up</p>
     <h1 id="h-hero" class="in" style="--d:.06s">No lead goes <em>quiet</em> because nobody followed up.</h1>
-    <p class="lede in" style="--d:.12s">We build follow-up agents that watch your CRM, spot leads that have gone quiet, write a personal email from everything you know about them and book the meeting when they reply. You approve every email. Try it below with a sample renovation company.</p>
+    <p class="lede in" style="--d:.12s">We build follow-up agents that watch your CRM, spot leads that have gone quiet, write a personal email from everything you know about them and book the meeting when they reply. You approve every email. Try it below with a renovation company.</p>
     <div class="ctas in" style="--d:.18s"><a class="btn pri" href="#demo">Try the live demo<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="btn ghost" href="https://autocrewagents.github.io/#contact">Talk to us about your business</a></div>
     <ul class="caps in" style="--d:.24s" aria-label="What this agent does"><li><b>Finds quiet leads</b><span>before they go cold</span></li><li><b>Personal drafts</b><span>from the real CRM history</span></li><li><b>You approve</b><span>nothing goes out on its own</span></li><li><b>Books meetings</b><span>when the lead replies</span></li></ul>
   </div>
@@ -139,7 +139,7 @@ ul.tl,.tl{display:grid;gap:10px;position:relative;padding:0;margin:0;list-style:
 <main class="wrap stage cv" id="cust">
   <div class="crm">
     <div class="apptop">
-      <div class="brand"><span class="bm"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 5h14l1 8v6H4v-6z"/></svg></span><div><b>Follow-up desk</b><small>Sample CRM · Lakeshore Renovations</small></div></div>
+      <div class="brand"><span class="bm"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 5h14l1 8v6H4v-6z"/></svg></span><div><b>Follow-up desk</b><small>Lakeshore Renovations</small></div></div>
       <div class="kpis"><div class="kpi"><b id="k-due">0</b><span>Follow-ups due</span></div><div class="kpi hot"><b id="k-sent">0</b><span>Approved today</span></div><div class="kpi"><b id="k-rep">0</b><span>Replies</span></div><div class="kpi"><b id="k-pipe">$0</b><span>Pipeline at risk</span></div></div>
     </div>
     <div class="cgrid">
@@ -160,7 +160,7 @@ ul.tl,.tl{display:grid;gap:10px;position:relative;padding:0;margin:0;list-style:
 <main class="wrap stage tv" id="team">
   <div class="crm">
     <div class="apptop">
-      <div class="brand"><span class="bm"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><div><b>Pipeline</b><small>Sample CRM · what the sales manager sees</small></div></div>
+      <div class="brand"><span class="bm"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><div><b>Pipeline</b><small>What the sales manager sees</small></div></div>
       <div class="kpis"><div class="kpi"><b id="p-open">$0</b><span>Open pipeline</span></div><div class="kpi hot"><b id="p-meet">0</b><span>Meetings booked</span></div><div class="kpi"><b id="p-stale">0</b><span>Leads gone quiet</span></div></div>
     </div>
     <div class="board" id="board"></div>
@@ -250,7 +250,7 @@ async function open(id,auto){
 function renderDraft(l){
  const slot=$('#dslot');if(!slot)return;
  if(S.snz[l.id]&&!S.sent[l.id]){slot.innerHTML=`<div class="sent">${ic('clock')}<div><b>Snoozed for 3 days</b><br><span style="color:var(--muted);font-size:13.5px">It comes back to the top of the queue on Monday with a fresh draft.</span> <button class="reset" type="button" id="unsnz">Undo</button></div></div>`;$('#unsnz').onclick=()=>{delete S.snz[l.id];renderQ();renderDraft(l)};return}
- if(S.sent[l.id]){slot.innerHTML=`<div class="sent">${ic('check')}<div><b>Follow-up scheduled for ${E(S.sent[l.id])}</b><br><span style="color:var(--muted);font-size:13.5px">Logged in the CRM with a reminder in 3 days if there's no reply. Sample only, nothing is really sent.</span></div></div>`+(S.replied[l.id]?replyHtml(l):'');wireReply(l);return}
+ if(S.sent[l.id]){slot.innerHTML=`<div class="sent">${ic('check')}<div><b>Follow-up scheduled for ${E(S.sent[l.id])}</b><br><span style="color:var(--muted);font-size:13.5px">Logged in the CRM with a reminder in 3 days if there's no reply.</span></div></div>`+(S.replied[l.id]?replyHtml(l):'');wireReply(l);return}
  const d=D(l);
  slot.innerHTML=`<div class="draft"><div class="dtop">${ic('mail')}<b>Drafted follow-up</b><div class="tones" role="group" aria-label="Tone">${['friendly','direct','short'].map(t=>`<button type="button" data-t="${t}" aria-pressed="${S.tone===t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div></div>
  <div class="dmeta"><span>To <b>${E(l.who)}</b> &lt;${E(l.email)}&gt;</span><span>Subject <b id="dsub">${E(d.sub)}</b></span></div>
@@ -273,7 +273,7 @@ function replyHtml(l){const r=RP[l.id];
 function wireReply(l){const t=$('#qat'),g=$('#qago');if(!t||!g)return;t.oninput=()=>{S.qa[l.id].text=t.value;S.qa[l.id].ed=true};g.onclick=()=>{S.qa[l.id].done=true;ev('wr','send','You approved the answer to '+l.who,(S.qa[l.id].ed?'Edited by you · ':'')+'scheduled for 9:10 AM');ev('tool','db','Logged the answer in the CRM','Follow-ups paused while they decide');toast('Answer scheduled');renderDraft(l)}}
 async function approve(l,quiet){
  S.sent[l.id]='tomorrow at 9:10 AM';
- ev('wr','send','Scheduled the email to '+l.who,'Tomorrow 9:10 AM · sample, nothing is really sent');await sleep(200);
+ ev('wr','send','Scheduled the email to '+l.who,'Tomorrow 9:10 AM');await sleep(200);
  ev('tool','db','Logged the follow-up in the CRM','Task added: check for a reply in 3 days');
  if(!quiet){renderQ();renderDraft(l);toast('Scheduled for tomorrow at 9:10 AM')}
  renderBoard();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Customer support agent demo</title>
-<meta name="claude:search" content="An interactive customer support AI agent demo by AutoCrew Agents for a fictional home goods store. Visitors chat with the agent in a store help center, where it tracks orders, starts returns, cancels orders and escalates hard cases. A separate support team view shows a helpdesk console with the conversation, the agent's step by step activity, escalations, knowledge base, orders and insights.">
+<meta name="claude:search" content="An interactive customer support AI agent demo by AutoCrew Agents for a home goods store. Visitors chat with the agent in a store help center, where it tracks orders, starts returns, cancels orders and escalates hard cases. A separate support team view shows a helpdesk console with the conversation, the agent's step by step activity, escalations, knowledge base, orders and insights.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
@@ -459,7 +459,7 @@ body.pastdemo .vbar{transform:translateY(-100%);opacity:0;visibility:hidden;poin
   <div class="wrap heroin">
     <p class="eyebrow in" style="--d:0s"><span class="pulse"></span>Live product demo · Customer support AI agent</p>
     <h1 id="h-hero" class="in" style="--d:.06s">Customer support that <em>resolves</em>,<br class="br"> not just replies.</h1>
-    <p class="lede in" style="--d:.12s">We build AI agents that track orders, process returns and answer from your own help center, then hand the hard cases to your team with a summary. Try the one below, built for a sample home goods store.</p>
+    <p class="lede in" style="--d:.12s">We build AI agents that track orders, process returns and answer from your own help center, then hand the hard cases to your team with a summary. Try the one below, built for a home goods store.</p>
     <div class="ctas in" style="--d:.18s"><a class="btn pri" href="#demo">Try the live demo<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="btn ghost" href="https://autocrewagents.github.io/#contact">Talk to us about your business</a></div>
     <ul class="caps in" style="--d:.24s" aria-label="What this agent can do">
       <li><b>6</b><span>store actions it can take</span></li>
@@ -490,7 +490,7 @@ body.pastdemo .vbar{transform:translateY(-100%);opacity:0;visibility:hidden;poin
     <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>larkfieldhome.example/help</div><span class="demotag">Demo store</span></div>
     <div class="snav">
       <div class="mark"><svg viewBox="0 0 32 32"><use href="#lark"/></svg>Larkfield Home</div>
-      <nav aria-label="Store sections (sample)"><span>Kitchen</span><span>Dining</span><span>Bedding</span><span>Gifts</span><span class="on">Help</span></nav>
+      <nav aria-label="Store sections"><span>Kitchen</span><span>Dining</span><span>Bedding</span><span>Gifts</span><span class="on">Help</span></nav>
       <div class="cart" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
     </div>
     <div class="store">
@@ -555,7 +555,7 @@ body.pastdemo .vbar{transform:translateY(-100%);opacity:0;visibility:hidden;poin
 <main id="team" class="wrap stage">
   <div class="frame desk">
     <div class="dbar">
-      <div class="ttl"><svg viewBox="0 0 32 32"><use href="#lark"/></svg><div><b>Larkfield Home · Support desk</b><span>Sample workspace</span></div></div>
+      <div class="ttl"><svg viewBox="0 0 32 32"><use href="#lark"/></svg><div><b>Larkfield Home · Support desk</b><span>Support desk</span></div></div>
       <div class="kpis" aria-label="This session">
         <div class="kpi"><b id="k-res">–</b><span>Resolved by AI</span></div>
         <div class="kpi"><b id="k-rt">–</b><span>Avg. reply time</span></div>
@@ -696,7 +696,7 @@ const KB0=[
 ].map(([id,title,cat,text])=>({id,title,cat,text,used:0}));
 
 const HUMAN='Sam';
-const SAMPLE_PHOTO='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><rect width="320" height="240" fill="#e9dfd3"/><rect y="168" width="320" height="72" fill="#cdb9a4"/><ellipse cx="160" cy="176" rx="112" ry="14" fill="#000" opacity=".15"/><path d="M58 104h204v52c0 18-14 30-32 30H90c-18 0-32-12-32-30z" fill="#3f6e8c"/><path d="M58 104h204v14H58z" fill="#2f566e"/><path d="M40 112h18v14H40zM262 112h18v14h-18z" fill="#2f566e"/><path d="M70 92c0-12 40-20 90-20s90 8 90 20z" fill="#3f6e8c"/><rect x="146" y="58" width="28" height="14" rx="6" fill="#d7b46a"/><path d="M196 104l14 0-6 12 10 10-16 4z" fill="#f4efe8"/><path d="M196 104l14 0-6 12 10 10-16 4z" fill="none" stroke="#8a7f74" stroke-width="1.5"/><circle cx="206" cy="122" r="26" fill="none" stroke="#e0412b" stroke-width="3" stroke-dasharray="6 4"/><rect x="10" y="10" width="102" height="22" rx="11" fill="#fff" opacity=".85"/><text x="61" y="25" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#5c5249">Sample photo</text></svg>');
+const SAMPLE_PHOTO='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><rect width="320" height="240" fill="#e9dfd3"/><rect y="168" width="320" height="72" fill="#cdb9a4"/><ellipse cx="160" cy="176" rx="112" ry="14" fill="#000" opacity=".15"/><path d="M58 104h204v52c0 18-14 30-32 30H90c-18 0-32-12-32-30z" fill="#3f6e8c"/><path d="M58 104h204v14H58z" fill="#2f566e"/><path d="M40 112h18v14H40zM262 112h18v14h-18z" fill="#2f566e"/><path d="M70 92c0-12 40-20 90-20s90 8 90 20z" fill="#3f6e8c"/><rect x="146" y="58" width="28" height="14" rx="6" fill="#d7b46a"/><path d="M196 104l14 0-6 12 10 10-16 4z" fill="#f4efe8"/><path d="M196 104l14 0-6 12 10 10-16 4z" fill="none" stroke="#8a7f74" stroke-width="1.5"/><circle cx="206" cy="122" r="26" fill="none" stroke="#e0412b" stroke-width="3" stroke-dasharray="6 4"/><rect x="10" y="10" width="102" height="22" rx="11" fill="#fff" opacity=".85"/><text x="61" y="25" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#5c5249">Chipped pot</text></svg>');
 const SUG={
   start:['Where is my order LH-48213?','Return the kettle from LH-48190','Talk to a person'],
   ask:['LH-48213','LH-48190','LH-48201'],
@@ -706,7 +706,7 @@ const SUG={
   exchanged:['When will the new one ship?','Track another order','Thanks, that\'s all'],
   returned:['How long do refunds take?','Return another order','Thanks, that\'s all'],
   cancelled:['How long do refunds take?','Track another order','Thanks, that\'s all'],
-  damaged:[{label:'Send a sample photo',act:'photo'},'How long will it take?','Thanks, that\'s all'],
+  damaged:[{label:'Send a photo',act:'photo'},'How long will it take?','Thanks, that\'s all'],
   escalated:['How long will it take?','Track another order','Thanks, that\'s all'],
   product:['Is the cast iron skillet in stock?','Do you ship to the UK?','Thanks, that\'s all'],
   faq:['Where is my order LH-48213?','Start a return','Talk to a person'],
@@ -1024,7 +1024,7 @@ function bubble(role,text,extra){
   const bub=el('div','bub');const b=el('div','b');bub.append(b);row.append(bub);
   setText(b,text,bub,extra&&extra.src);
   if(extra&&extra.cards)extra.cards.forEach(c=>bub.insertBefore(card(c),b));
-  if(extra&&extra.img){const im=el('img','ph-img');im.src=extra.img;im.alt=extra.sample?'Sample photo of a chipped pot':'Photo from the customer';bub.insertBefore(im,b);if(!text)b.remove()}
+  if(extra&&extra.img){const im=el('img','ph-img');im.src=extra.img;im.alt=extra.sample?'Photo of a chipped pot':'Photo from the customer';bub.insertBefore(im,b);if(!text)b.remove()}
   bub.append(el('div','meta',(role==='a'?'Larkfield assistant · ':role==='h'?HUMAN+' · Larkfield Home team · ':'')+(extra&&extra.at||time())+(role==='u'?(extra&&extra.seen?' · Seen':' · Sent'):'')));
   if(extra&&extra.csat)bub.append(csat());
   msgs.append(row);msgs.scrollTop=1e9;return{row,bub,b};
@@ -1091,7 +1091,7 @@ function lock(on){busy=on;$('send').disabled=on;$('attach').disabled=on}
 function endTurn(resolved,team){T.done=true;T.resolved=resolved;T.team=!!team;T.dur=performance.now()-T.t0;S.trace.push(T);T=null;statusEl=null;renderTrace();renderKpis();renderCopilot();convState();lock(false)}
 async function sendPhoto(url,sample){
   if(busy)return;lock(true);$('qr').textContent='';
-  T={q:sample?'Sent a sample photo':'Sent a photo',at:time(),ev:[],tools:[],t0:performance.now(),done:false};
+  T={q:sample?'Sent a photo':'Sent a photo',at:time(),ev:[],tools:[],t0:performance.now(),done:false};
   const uc={role:'u',text:'',img:url,sample:!!sample,at:time()};S.chat.push(uc);const ub=bubble('u','',{img:url,sample});
   traceEv('guard','Photo received','Kept inside this support chat and the ticket, nowhere else',3);
   if(S.handoff){traceEv('esc','AI paused',HUMAN+' is handling this chat, so the agent did not reply',null);seen(ub,uc);endTurn(false,true);return}

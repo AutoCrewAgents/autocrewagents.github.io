@@ -17,7 +17,7 @@
   document.title = `${raw(S.name)} | AI chatbots, agents and automation`;
   document.querySelectorAll("[data-field]").forEach((el) => (el.innerHTML = txt(S[el.dataset.field])));
 
-  // Links (Get a quote, Upwork, GitHub, Email)
+  // Links (Get a quote, Upwork, Email)
   document.querySelectorAll("[data-link]").forEach((el) => {
     const v = S[el.dataset.link];
     if (el.hasAttribute("data-mailto")) {
@@ -51,7 +51,6 @@
         <p class="price">${txt(s.price)}</p>
       </article>`)
     .join(""));
-  set("tools", (S.tools || []).map((t) => `<span>${esc(raw(t))}</span>`).join(""));
 
   // Demos
   const media = (m, title) => {
@@ -67,7 +66,6 @@
       : "";
   set("demos-grid", (S.demos || [])
     .map((d) => {
-      const code = linkBtn(d.repo, "Code on GitHub", "btn-line");
       const live = linkBtn(d.live, 'Try it live <span class="arr" aria-hidden="true">→</span>', "btn-live");
       return `<article class="card demo">
         <div class="media-wrap">${media(d.media, d.title)}</div>
@@ -75,7 +73,7 @@
           <p class="tags">${(d.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}${d.live && !isPh(d.live) ? '<span class="live-badge"><span class="live-dot"></span>Live demo</span>' : ""}</p>
           <h3>${txt(d.title)}</h3>
           <p>${txt(d.problem)}</p>
-          <p class="row">${code}${live}${code || live ? "" : '<span class="soon">Code coming soon</span>'}</p>
+          <p class="row">${live}</p>
         </div>
       </article>`;
     })
