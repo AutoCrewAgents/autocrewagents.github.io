@@ -66,6 +66,16 @@
 .result li{list-style:none;display:flex;gap:8px;font-size:14px}
 .result li .ic{color:var(--ok);flex:none;margin-top:2px;width:16px;height:16px}
 .result .meta{font-size:12.5px;color:var(--muted)}
+.deliv{border:1px solid #d6e9de;background:#fff;border-radius:12px;padding:0}
+.deliv summary{cursor:pointer;list-style:none;padding:10px 14px;font-size:13.5px;font-weight:600;color:#0f5f33;display:flex;align-items:center;gap:8px}
+.deliv summary::-webkit-details-marker{display:none}
+.deliv summary::after{content:'';margin-left:auto;width:7px;height:7px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.deliv[open] summary::after{transform:rotate(-135deg)}
+.deliv .dv{border-top:1px solid #e3efe8;padding:12px 14px;font-size:13.5px;line-height:1.6;color:#2c3038;white-space:pre-line}
+.deliv .dv .dm{font-size:12px;color:var(--muted);margin-bottom:6px;white-space:normal}
+.deliv table{width:100%;border-collapse:collapse;font-size:13px;white-space:normal}
+.deliv td{padding:5px 0;border-bottom:1px solid #eef3f0}.deliv td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.deliv tr.t td{font-weight:700;border-bottom:0}
 /* roster */
 .roster{width:100%;border-collapse:collapse;font-size:13.5px}
 .roster th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:650;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--alt)}
@@ -204,6 +214,16 @@ const SC={
    ['care','Drafted 9 personal updates','3 offer a free upgrade, 6 give the new date with an apology',null,{h:'Free upgrades cost $135',p:'Customer care wants to send the 3 weekend customers a bigger tent at no extra charge.',kv:[['Customers','3 weekend trips'],['Extra cost','$45 each'],['Total','$135']],ok:'Approve upgrades',alt:'Offer a 10% voucher',altp:'about $60',swap:[['offer a free upgrade','offer a 10% voucher'],['get a free tent upgrade','get a 10% voucher']]}],
    ['lead','Checked every update','Each message matches the order and the new date',null]],
   done:['9 affected orders found','3 weekend trips get a free tent upgrade','9 personal updates drafted with the new dates','Supplier delay logged for next month\'s review']},
+ refund:{l:'Damaged item refund',i:'card',goal:'A customer says their camp stove arrived with a cracked burner and wants a refund before their trip next Saturday.',
+  steps:[
+   ['lead','Split the job into four tasks','Check the complaint, the order and stock, sort the money, reply',null],
+   ['care','Read the complaint','Photo shows a cracked burner, trip is next Saturday',['care','order','Cracked burner on a camp stove. Order details?']],
+   ['order','Checked the order','Delivered 3 days ago, inside the 30 day window, first issue on this account',['order','stock','Can a replacement arrive before Saturday?']],
+   ['stock','Found a replacement','2 stoves in stock, express delivery arrives Thursday',['stock','bill','A replacement can ship today. Refund or swap?']],
+   ['bill','Prepared the refund','Full refund of $320 back to the card',null,{h:'Refund above your $250 limit',p:'Billing wants to refund the full $320 for the cracked stove. Sending a free replacement by express is the other option.',kv:[['Item','Two-burner camp stove'],['Refund','$320'],['Express replacement','$18 shipping']],ok:'Approve the refund',alt:'Send a replacement',altp:'$18 shipping',swap:[['Full refund of $320 back to the card','Free replacement shipped today by express'],['confirms the refund','confirms the replacement arriving Thursday'],['$320 refund approved','Free replacement ships today, arrives Thursday'],['Refund amount','Replacement']]}],
+   ['care','Drafted the reply','Apologises, confirms the refund and says there is no need to send the stove back',['care','lead','Reply ready, please check']],
+   ['lead','Checked every result','Refund amount, order and reply all match',null]],
+  done:['Complaint checked against the order and the photo','$320 refund approved','Reply to the customer drafted and ready to send','Cracked burner logged as a supplier quality issue']},
  report:{l:'Weekly ops report',i:'list',goal:'Put together the weekly operations report for Monday\'s team meeting.',
   steps:[
    ['lead','Split the report into four parts','Orders, stock, money and customer care',null],
@@ -230,15 +250,46 @@ function approval(a){return new Promise(res=>{
 $('#run').onclick=async()=>{
  if(S.busy)return;S.busy=true;const s=SC[S.sc];S.stat={};$('#hand').innerHTML='';K.resetFeed('');renderScn();$('#run').disabled=true;S.runs++;S.swap=null;
  ev('think','bolt','New job for the team',s.l);log('Ops lead','Started: '+s.l);
- for(const [k,t,out0,m,ap] of s.steps){let out=out0;
+ for(const [k,t,out0,m,ap] of s.steps){let out=(S.swap||[]).reduce((a,[f,t])=>a.replace(f,t),out0);
   set(k,'work',t+'…',25);await sleep(450);S.stat[k].p=70;renderAgents();await sleep(450);
   if(ap){set(k,'wait',t+', waiting for your approval',85);const r=await approval(ap);set(k,'work',t+'…',90);await sleep(300);if(r==='alt'&&ap.swap){ap.swap.forEach(([a,b])=>{out=out.replace(a,b)});S.swap=ap.swap}if(r==='alt'&&ap.altp)out=out.replace(/\$[\d,]+ with a 12% bulk discount/,ap.altp+' with a 10% bulk discount')}
   set(k,'done',out,100);S.tasks++;S.cnt[k]++;S.last[k]=t;$('#k-tasks').textContent=S.tasks;
   ev(k==='lead'?'think':'guard',k==='lead'?'spark':'check',AG[k].n+': '+t,out);log(AG[k].n,t+'. '+out);
   if(m){await sleep(250);msg(...m)}await sleep(200)}
- const r=document.createElement('div');r.className='result';r.innerHTML=`<h4>${ic('check')}Job done: ${E(s.l)}</h4><ul>${s.done.map(x=>(S.swap||[]).reduce((a,[f,t])=>a.replace(f,t),x)).map(x=>`<li>${ic('check')}<span>${E(x)}</span></li>`).join('')}</ul><p class="meta">${s.steps.length} tasks across ${new Set(s.steps.map(x=>x[0])).size} agents. Sample data only, nothing is really sent or charged.</p>`;$('#hand').appendChild(r);
+ const r=document.createElement('div');r.className='result';r.innerHTML=`<h4>${ic('check')}Job done: ${E(s.l)}</h4><ul>${s.done.map(x=>(S.swap||[]).reduce((a,[f,t])=>a.replace(f,t),x)).map(x=>`<li>${ic('check')}<span>${E(x)}</span></li>`).join('')}</ul><p class="meta">${s.steps.length} tasks across ${new Set(s.steps.map(x=>x[0])).size} agents. Sample data only, nothing is really sent or charged.</p>`+deliv(S.sc,!!S.swap);$('#hand').appendChild(r);
  toast('Job done. Every step is in the audit log.');S.busy=false;$('#run').disabled=false;renderScn();renderAgents();
  const b=$('#n-new');if(document.body.dataset.view==='customer'){b.hidden=false;b.textContent=String((+b.textContent||0)+1)}};
+function deliv(k,alt){const X={
+ bulk:['See the reply and invoice',`<div class="dm">To: transport@lakesideschools.example · Subject: Your order of 120 camping kits</div>Hi Ms. Carter,
+
+Thank you for your order of 120 camping kits for the spring trip. We've reserved 96 kits that ship this week, and the other 24 arrive from our supplier on Tuesday, so everything reaches you well before March 14.
+
+With your ${alt?'10':'12'}% bulk discount, the total is ${alt?'$14,604':'$14,280'}. We'll send the invoice in two parts, one with each shipment.
+
+If anything about the trip changes, just reply to this email.
+
+Best wishes,
+The Fernway Outdoor Supply team<table style="margin-top:12px"><tr><td>Shipment 1: 96 camping kits</td><td>${alt?'$11,683':'$11,424'}</td></tr><tr><td>Shipment 2: 24 camping kits</td><td>${alt?'$2,921':'$2,856'}</td></tr><tr class="t"><td>Total after ${alt?'10':'12'}% discount</td><td>${alt?'$14,604':'$14,280'}</td></tr></table>`],
+ late:['See one of the 9 updates',`<div class="dm">To: j.morales@example.com · Subject: Your tent for this weekend</div>Hi Jamie,
+
+Our tent supplier has told us their delivery is a week late, and I didn't want you to find out on Friday. ${alt?"As a thank you for your patience, here's a 10% voucher for your next order, and we'll ship your tent the moment it lands next Tuesday.":"So your trip isn't affected, we're sending you the next size up from our own stock at no extra cost. It ships today and arrives Thursday."}
+
+Sorry for the change of plan, and have a great weekend.
+
+The Fernway Outdoor Supply team`],
+ refund:['See the reply to the customer',`<div class="dm">To: priya.n@example.com · Subject: Your camp stove</div>Hi Priya,
+
+I'm so sorry your stove arrived with a cracked burner, especially with your trip coming up. ${alt?"A new stove ships today by express and will arrive on Thursday, in time for Saturday, at no cost to you.":"We've refunded the full $320 to your card. Banks usually show it within 3 to 5 days."} There's no need to send the damaged one back.
+
+Have a wonderful trip.
+
+The Fernway Outdoor Supply team`],
+ report:['See the one page report',`<div class="dm">Weekly operations report · draft for Monday</div><table><tr><td>Orders this week</td><td>312</td></tr><tr><td>Late deliveries</td><td>6</td></tr><tr><td>Returns</td><td>2</td></tr><tr><td>Items below reorder point</td><td>4</td></tr><tr><td>Overdue invoices</td><td>3 · $4,120</td></tr><tr><td>Customer emails</td><td>148</td></tr></table>
+To discuss on Monday:
+1. The tent supplier is late again. Do we add a backup supplier?
+2. Four items are below their reorder point before the spring rush.
+3. Three invoices are overdue. Billing suggests a reminder this week.`]}[k];
+ return X?`<details class="deliv"><summary>${X[0]}</summary><div class="dv">${X[1]}</div></details>`:''}
 function renderTeam(){
  $('#roster').innerHTML=Object.entries(AG).map(([k,a])=>`<tr><td><b>${a.n}</b><small>${a.r}</small></td><td>${E(a.can)}</td><td>${E(a.cant)}</td><td class="num">${S.cnt[k]}</td><td><small>${E(S.last[k])}</small></td></tr>`).join('');
  if(S.log.length)$('#audit').innerHTML=S.log.slice(0,14).map(l=>`<div class="al"><span class="t">${l.t}</span><span class="w">${E(l.who)}</span><span>${E(l.what)}</span></div>`).join('');

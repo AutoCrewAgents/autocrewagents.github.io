@@ -17,6 +17,7 @@ const FLOWS={
  'crm-followup':async()=>{click('.qi[data-id="3"]');await sl(600);click('#approve');await sl(4500);sc('#detail .reply')},
  'sales-agent':async()=>{qa('.tries button')[1].click();await sl(9000);click('#wr');await sl(14000);click('#all');await sl(300);click('#sch');await sl(2500);click('#jump');await sl(7000);sc('#replies .rc:nth-child(2)')},
  'content-repurposing':async()=>{click('.pk[data-k=own]');await sl(200);click('#ownS');await sl(200);click('#go');await sl(6500);sc('#out')},
+ 'multi-agent-ops':async()=>{click('.scn[data-k=refund]');await sl(100);click('#run');for(let i=0;i<60&&!q('.appr [data-r]');i++)await sl(250);click('.appr [data-r=ok]');for(let i=0;i<60&&!q('.result');i++)await sl(250);const x=q('.result details');if(x)x.open=true;sc('.result')},
  'support-agent':async()=>{for(const t of ['I want to exchange the towels from LH-48155 for another colour','When will the new one ship?'])await sayIn('#q','#form',t,3500);sc('#msgs')},
 };
 let busy=false;
