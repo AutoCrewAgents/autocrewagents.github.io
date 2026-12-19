@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=46">
 </head>
 <body>
 
@@ -152,16 +152,21 @@
 
   <section id="contact" class="band band-tight">
     <div class="wrap">
-      <div class="contact-panel reveal">
-        <div class="contact-in">
-          <div>
-            <h2>Tell us what is slowing your team down.</h2>
-            <p>Share the task you would hand to an extra pair of hands. We will reply with how we would automate it and a fixed quote.</p>
-            <ul class="contact-list if-email">
-              <li>Email: <a data-link="email" data-mailto></a></li>
-            </ul>
-          </div>
-          <form id="contact-form" class="if-email" novalidate>
+      <div class="cc-panel reveal">
+        <h2>Tell us what is <em>slowing</em> your team down.</h2>
+        <p class="cc-lead">Share the task you would hand to an extra pair of hands. We will reply with how we would automate it and a fixed quote.</p>
+        <ol class="cc-steps if-no-email">
+          <li><b>1</b><span>Tell us the task in a few lines</span></li>
+          <li><b>2</b><span>Get a plan and a fixed quote</span></li>
+          <li><b>3</b><span>See a working version early</span></li>
+        </ol>
+        <a class="btn btn-dark cc-btn if-no-email" data-link="upwork">Message us on Upwork <span class="arr" aria-hidden="true">→</span></a>
+        <p class="cc-note if-no-email">Payment is protected, and you only pay for work you approve.</p>
+        <div class="cc-email if-email">
+          <ul class="contact-list">
+            <li>Email: <a data-link="email" data-mailto></a></li>
+          </ul>
+          <form id="contact-form" novalidate>
             <label for="f-name">Your name</label>
             <input id="f-name" name="name" autocomplete="name" required>
             <label for="f-email">Your email</label>
@@ -171,16 +176,6 @@
             <button class="btn btn-dark" type="submit">Write the email</button>
             <p class="form-note" id="form-note" role="status">This opens your email app with the message filled in.</p>
           </form>
-          <div class="cta-card if-no-email">
-            <h3>Send us a message</h3>
-            <p>Payment is protected, and you only pay for work you approve.</p>
-            <ol class="mini-steps">
-              <li>Tell us the task in a few lines</li>
-              <li>Get a plan and a fixed quote</li>
-              <li>See a working version early</li>
-            </ol>
-            <a class="btn btn-accent" data-link="upwork">Message us on Upwork <span class="arr" aria-hidden="true">→</span></a>
-          </div>
         </div>
       </div>
     </div>
