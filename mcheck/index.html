@@ -7,6 +7,7 @@ const P=['/','/demos/support-agent/','/demos/sales-agent/','/demos/voice-recepti
 const W=[360,390,414];let pi=0,wi=0,y=0;const f=document.getElementById('f'),lab=document.getElementById('lab'),box=document.getElementById('box');
 function size(){const w=W[wi];f.style.width=w+'px';box.style.width=w+'px';f.style.height=(innerHeight-16)+'px';}
 function lab2(){lab.textContent=W[wi]+'px  '+P[pi]+'  y='+y;}
+f.addEventListener('load',()=>{try{const st=f.contentDocument.createElement('style');st.textContent='.rv,.in,.reveal{opacity:1!important;transform:none!important}';f.contentDocument.head.appendChild(st);}catch(e){}});
 function load(){size();y=0;f.src=P[pi]+'?mc='+Date.now();lab2();}
 function sc(){try{f.contentWindow.scrollTo(0,y);}catch(e){}lab2();}
 function audit(win){const d=win.document,vw=d.documentElement.clientWidth,out=[];
@@ -22,7 +23,7 @@ async function auditAll(){const rep=document.getElementById('rep');let txt='';fo
  rep.textContent=txt;rep.style.display='block';box.style.display='none';document.title='done';}
 addEventListener('keydown',e=>{const k=e.key;if(k==='j'){y+=Math.round((innerHeight-16)*0.9);sc();}else if(k==='k'){y=Math.max(0,y-Math.round((innerHeight-16)*0.9));sc();}
  else if(k==='n'){pi=(pi+1)%P.length;load();}else if(k==='p'){pi=(pi+P.length-1)%P.length;load();}else if(k==='w'){wi=(wi+1)%W.length;size();lab2();}
- else if(k==='a'){auditAll();}else if(k==='v'){document.getElementById('rep').style.display='none';box.style.display='block';load();}else if(k==='g'){y+=4000;sc();}else if(k==='h'){y=0;sc();}});
+ else if(k==='a'){auditAll();}else if(k==='v'){document.getElementById('rep').style.display='none';box.style.display='block';load();}else if(k==='g'){y+=4000;sc();}else if(k==='d'){try{const d=f.contentDocument;const el=d.querySelector('#demo .app, #demo .vbar, #demo, .app');y=Math.max(0,Math.round(el.getBoundingClientRect().top+f.contentWindow.scrollY)-70);}catch(e){}sc();}else if(k==='h'){y=0;sc();}});
 const q=new URLSearchParams(location.search);if(q.get('p'))pi=+q.get('p');if(q.get('w'))wi=+q.get('w');
 if(q.get('audit')){auditAll();}else load();
 </script></body></html>
