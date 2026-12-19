@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>check</title><style>body{margin:0;font:11px monospace;background:#ddd}#lab{position:fixed;top:0;left:0;right:0;height:16px;background:#000;color:#ff0;z-index:9;white-space:nowrap;overflow:hidden}
 #box{position:absolute;top:16px;left:0;overflow:hidden;background:#fff}iframe{border:0;pointer-events:none;display:block}#rep{position:absolute;left:0;top:16px;width:100%;white-space:pre-wrap;display:none;background:#fff;padding:4px}</style></head>
-<body><div id="lab"></div><div id="box"><iframe id="f" tabindex="-1"></iframe></div><div id="rep"></div>
+<body><div id="lab"></div><div id="box" aria-hidden="true"><iframe id="f" tabindex="-1"></iframe></div><div id="rep"></div>
 <script>
 const P=['/','/demos/support-agent/','/demos/sales-agent/','/demos/voice-receptionist/','/demos/crm-followup/','/demos/content-repurposing/','/demos/multi-agent-ops/','/demos/whatsapp-chatbot/','/demos/invoice-processing/','/demos/proposal-generator/'];
 const W=[360,390,414];let pi=0,wi=0,y=0;const f=document.getElementById('f'),lab=document.getElementById('lab'),box=document.getElementById('box');
@@ -22,7 +22,7 @@ async function auditAll(){const rep=document.getElementById('rep');let txt='';fo
  rep.textContent=txt;rep.style.display='block';box.style.display='none';document.title='done';}
 addEventListener('keydown',e=>{const k=e.key;if(k==='j'){y+=Math.round((innerHeight-16)*0.9);sc();}else if(k==='k'){y=Math.max(0,y-Math.round((innerHeight-16)*0.9));sc();}
  else if(k==='n'){pi=(pi+1)%P.length;load();}else if(k==='p'){pi=(pi+P.length-1)%P.length;load();}else if(k==='w'){wi=(wi+1)%W.length;size();lab2();}
- else if(k==='a'){auditAll();}else if(k==='g'){y+=4000;sc();}else if(k==='h'){y=0;sc();}});
+ else if(k==='a'){auditAll();}else if(k==='v'){document.getElementById('rep').style.display='none';box.style.display='block';load();}else if(k==='g'){y+=4000;sc();}else if(k==='h'){y=0;sc();}});
 const q=new URLSearchParams(location.search);if(q.get('p'))pi=+q.get('p');if(q.get('w'))wi=+q.get('w');
 if(q.get('audit')){auditAll();}else load();
 </script></body></html>
