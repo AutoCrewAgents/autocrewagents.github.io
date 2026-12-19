@@ -46,7 +46,7 @@
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
 .box{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
 .box h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.tl{display:grid;gap:10px;position:relative}
+ul.tl,.tl{display:grid;gap:10px;position:relative;padding:0;margin:0;list-style:none}
 .tl li{list-style:none;display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;font-size:13.5px}
 .tl li i{width:10px;height:10px;border-radius:50%;background:var(--line2);margin-top:5px;justify-self:center}
 .tl li.hot i{background:var(--brand)}
@@ -251,7 +251,7 @@ function renderDraft(l){
  <textarea class="dbody" id="dbody" aria-label="Email text">${E(d.body)}</textarea>
  <div class="dfoot"><button class="btn blue sm" type="button" id="approve">${ic('send')}Approve and schedule</button><button class="btn line sm" type="button" id="snooze">${ic('clock')}Snooze 3 days</button><span class="when">${ic('clock')}Goes out tomorrow at 9:10 AM, when ${E(first(l.who))} usually opens email</span></div></div>`;
  $$('.tones button').forEach(b=>b.onclick=()=>{S.tone=b.dataset.t;delete S.edited[l.id];ev('think','pen','Rewrote the draft in a '+S.tone+' tone','Same facts, different voice');renderDraft(l)});
- $('#dbody').oninput=e=>{S.edited[l.id]={sub:$('#dsub').textContent,body:e.target.value}};
+ {const db=$('#dbody'),fit=()=>{db.style.height='auto';db.style.height=(db.scrollHeight+2)+'px'};requestAnimationFrame(fit);db.oninput=e=>{fit();S.edited[l.id]={sub:$('#dsub').textContent,body:e.target.value}}}
  $('#approve').onclick=()=>approve(l);
  $('#snooze').onclick=()=>{S.snz[l.id]=1;ev('wr','clock','Snoozed '+l.co,'Back in the queue in 3 days');toast('Snoozed for 3 days');renderQ();renderDraft(l)};
 }
