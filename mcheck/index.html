@@ -20,7 +20,7 @@ const FLOWS={
  'support-agent':async()=>{for(const t of ['I want to exchange the towels from LH-48155 for another colour','When will the new one ship?'])await sayIn('#q','#form',t,3500);sc('#msgs')},
 };
 let busy=false;
-addEventListener('keydown',async e=>{if(busy)return;const k=e.key;
+const H=async e=>{if(busy)return;if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key;
  if(k==='j')w().scrollBy(0,560);else if(k==='k')w().scrollBy(0,-560);else if(k==='h')w().scrollTo(0,0);else if(k==='e')w().scrollTo(0,1e6);
  else if(k==='n'){si=(si+1)%slugs.length;load()}else if(k==='p'){si=(si+slugs.length-1)%slugs.length;load()}
  else if(k==='w'){W=W===390?1280:390;load()}
@@ -28,6 +28,6 @@ addEventListener('keydown',async e=>{if(busy)return;const k=e.key;
  else if(k==='t'){const b=q('.vs button[aria-pressed=false]');if(b)b.click()}
  else if(k==='r'&&FLOWS[slugs[si]]){busy=true;upd('running…');try{await FLOWS[slugs[si]]()}catch(x){upd('ERR '+x.message)}busy=false;upd('done')}
  else if(k==='a'){const D=d();const bad=[...D.querySelectorAll('body *')].filter(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.right>D.documentElement.clientWidth+1&&!x.closest('[class*=marquee],[style*=overflow]')&&getComputedStyle(x).position!=='fixed'}).slice(0,6).map(x=>x.tagName+'.'+x.className);upd('overflow: '+(bad.join(' ')||'none'))}
-});
+};addEventListener('keydown',H);f.addEventListener('load',()=>{try{w().addEventListener('keydown',H)}catch(x){}});
 load();
 </script></body></html>
