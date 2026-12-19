@@ -9,7 +9,7 @@ function load(){f.style.width=W+'px';f.src='/demos/'+slugs[si]+'/?t='+Date.now()
 function upd(m){bar.textContent=slugs[si]+' · '+W+'px · '+(m||'')}
 const w=()=>f.contentWindow,d=()=>f.contentDocument,q=s=>d().querySelector(s),qa=s=>[...d().querySelectorAll(s)];
 const sl=ms=>new Promise(r=>setTimeout(r,ms));
-function sc(el){if(typeof el==='string')el=q(el);if(el)el.scrollIntoView({block:'start'});w().scrollBy(0,-70)}
+function sc(el){if(typeof el==='string')el=q(el);if(!el)return;const y=el.getBoundingClientRect().top+w().scrollY-140;w().scrollTo({top:y,behavior:'instant'})}
 function click(s){const e=typeof s==='string'?q(s):s;if(e)e.click();return e}
 async function sayIn(inp,form,t,ms){const i=q(inp),Ev=w().Event;i.value=t;i.dispatchEvent(new Ev('input',{bubbles:true}));q(form).dispatchEvent(new Ev('submit',{cancelable:true,bubbles:true}));await sl(ms||2200)}
 const FLOWS={
@@ -25,7 +25,7 @@ const FLOWS={
 };
 let busy=false;
 const H=async e=>{if(busy)return;if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key;
- if(k==='j')w().scrollBy(0,560);else if(k==='k')w().scrollBy(0,-560);else if(k==='h')w().scrollTo(0,0);else if(k==='e')w().scrollTo(0,1e6);
+ if(k==='j')w().scrollBy({top:560,behavior:'instant'});else if(k==='k')w().scrollBy({top:-560,behavior:'instant'});else if(k==='h')w().scrollTo(0,0);else if(k==='e')w().scrollTo(0,1e6);
  else if(k==='n'){si=(si+1)%slugs.length;load()}else if(k==='p'){si=(si+slugs.length-1)%slugs.length;load()}
  else if(k==='w'){W=W===390?1280:390;load()}
  else if(k==='d')sc('#demo');
