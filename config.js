@@ -21,10 +21,10 @@ window.SITE = {
   bookCall: "#contact",
 
   // Short facts under the hero. Figures come from the founder's profiles and his own numbers.
-  heroFacts: ["$80,000+ worth of projects delivered", "290+ projects completed", "100% Job Success Score", "6+ years in ML and AI"],
+  heroFacts: ["100% Job Success Score", "6+ years in ML and AI", "Fixed quote before work starts"],
 
   // Rating line next to the stars in the hero, from the Upwork and Freelancer.com profiles.
-  heroRating: "4.9 average rating from 200 client reviews on Upwork, Freelancer.com and Fiverr",
+  heroRating: "4.9 average rating from 200 client reviews",
 
   // Numbers in the proof strip under the hero.
   //   290+: 118 completed Upwork contracts + 80+ projects (his Freelancer.com profile) + 12 reviewed
@@ -35,7 +35,7 @@ window.SITE = {
   //   $80,000+ and 95%: the founder's own figures.
   stats: [
     { value: "$80,000+", label: "worth of projects delivered" },
-    { value: "290+", label: "projects completed on Upwork, Freelancer.com and Fiverr" },
+    { value: "290+", label: "projects completed" },
     { value: "100+", label: "client reviews rated 4.5 stars or higher" },
     { value: "4.9", label: "average rating from 200 client reviews" },
     { value: "95%", label: "project completion rate" },

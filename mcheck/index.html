@@ -35,4 +35,6 @@ const H=async e=>{if(busy)return;if(e.target&&/INPUT|TEXTAREA/.test(e.target.tag
 };addEventListener('keydown',H);f.addEventListener('load',()=>{try{w().addEventListener('keydown',H)}catch(x){}});
 load();
 if(P.get('run')){f.addEventListener('load',async()=>{if(busy||f.dataset.ran)return;f.dataset.ran=1;await sl(1500);busy=true;upd('running…');let er='';try{await FLOWS[slugs[si]]()}catch(x){er='ERR '+x.message}busy=false;upd(er||'done')})}
+
+f.addEventListener('load',()=>{if(P.get('full')!=='1')return;setTimeout(()=>{const D=d();const st=D.createElement('style');st.textContent='*{animation:none!important;transition:none!important}.reveal,.rv,.in{opacity:1!important;transform:none!important}.nav,.vbar,header{position:static!important}';D.head.appendChild(st);setTimeout(()=>{f.style.height=D.documentElement.scrollHeight+'px';upd('full')},400)},+(P.get('wait')||1500))});
 </script></body></html>
