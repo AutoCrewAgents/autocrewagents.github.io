@@ -208,7 +208,7 @@
     note.textContent = `Your email app should open with the message ready to send. If it doesn't, write to ${to}.`;
   });
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  const yr = document.getElementById("year"); if (yr) yr.textContent = new Date().getFullYear();
 
   // Sections fade in as they scroll into view
   const reveals = document.querySelectorAll(".reveal");
