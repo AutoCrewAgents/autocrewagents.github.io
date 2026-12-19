@@ -470,3 +470,22 @@ form,.cta-card{--muted:#565b63;--ink:#0f1115}
 /* Dec 19: Process heading on one line on desktop */
 @media(min-width:901px){#process .head-center{max-width:none}#process .head-center h2{white-space:nowrap}}
 @media(max-width:900px){#process .head-center h2{text-wrap:balance}}
+
+/* Dec 19: premium trust chips under the hero buttons */
+.tchips{list-style:none;margin:6px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.tchips li{display:inline-flex;align-items:center;gap:7px;padding:8px 14px 8px 12px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(16,18,22,.09);box-shadow:0 1px 0 #fff inset,0 6px 16px -10px rgba(16,18,22,.22);font-size:13.5px;color:var(--muted);white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tchips li b{color:var(--ink);font-weight:650}
+.tchips li span{color:var(--ink2,#3a3f46)}
+.tchips svg{width:17px;height:17px;flex:none;fill:none;stroke:#c43d00;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tchips .tc-rate{border-color:rgba(255,79,0,.22);background:linear-gradient(180deg,#fff,#fff6f0)}
+.tchips .tc-rate .stars{margin-right:2px}
+@media(max-width:640px){.tchips{gap:8px}.tchips li{font-size:12.5px;padding:7px 12px 7px 10px}.tchips svg{width:15px;height:15px}}
+/* section headings without small labels */
+.head h2,.head-split h2{margin-top:0}
+/* footer: brand on the left, profile links in one row on the right */
+.foot-top{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.foot-profiles p{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0 0 12px}
+.fp-row{display:flex;flex-wrap:wrap;gap:10px}
+.fp-row a{text-decoration:none;color:var(--ink2,#3a3f46);font-size:14px;font-weight:500;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;transition:border-color .15s ease,color .15s ease,transform .15s ease}
+.fp-row a:hover{border-color:rgba(255,79,0,.4);color:var(--accink);transform:translateY(-1px)}
+@media(max-width:720px){.foot-top{grid-template-columns:minmax(0,1fr)}}
