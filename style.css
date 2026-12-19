@@ -427,3 +427,5 @@ form,.cta-card{--muted:#565b63;--ink:#0f1115}
 .r-set{align-items:flex-start}
 .r-profiles{margin-top:24px}
 @media(max-width:640px){.band{padding:36px 0}.head{margin-bottom:22px}}
+#process{padding-bottom:clamp(28px,3.2vw,44px)}
+.band-tight{padding-top:clamp(8px,1.5vw,16px)}
