@@ -31,4 +31,5 @@ const H=async e=>{if(busy)return;if(e.target&&/INPUT|TEXTAREA/.test(e.target.tag
  else if(k==='a'){const D=d();const bad=[...D.querySelectorAll('body *')].filter(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.right>D.documentElement.clientWidth+1&&!x.closest('[class*=marquee],[style*=overflow]')&&getComputedStyle(x).position!=='fixed'}).slice(0,6).map(x=>x.tagName+'.'+x.className);upd('overflow: '+(bad.join(' ')||'none'))}
 };addEventListener('keydown',H);f.addEventListener('load',()=>{try{w().addEventListener('keydown',H)}catch(x){}});
 load();
+if(P.get('run')){f.addEventListener('load',async()=>{if(busy||f.dataset.ran)return;f.dataset.ran=1;await sl(1500);busy=true;upd('running…');try{await FLOWS[slugs[si]]()}catch(x){upd('ERR '+x.message)}busy=false;upd('done')})}
 </script></body></html>
