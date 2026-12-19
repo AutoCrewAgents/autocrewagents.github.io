@@ -33,6 +33,11 @@
 .doc h5{font-size:15px;color:var(--ink);margin-bottom:6px;line-height:1.35}
 .doc p+p{margin-top:8px}
 .doc mark{background:#ffe7d4;color:inherit;border-radius:3px;padding:0 2px;transition:background .4s}
+.doc textarea{all:unset;box-sizing:border-box;display:block;width:100%;min-height:220px;font:inherit;line-height:1.6;color:var(--ink);white-space:pre-wrap}
+.doc textarea::placeholder{color:var(--muted)}
+.doc:focus-within{border-color:var(--brand)}
+.doc .hint{font-size:12px;color:var(--muted);margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.doc .hint button{all:unset;cursor:pointer;color:var(--brand);font-weight:600}
 .doc .ts{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;margin-right:6px}
 .go{display:grid}
 .out{padding:18px 20px;display:grid;gap:14px;align-content:start;min-width:0}
@@ -133,7 +138,7 @@
         <div class="go"><button class="btn blue" type="button" id="go"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Repurpose it</button></div>
       </aside>
       <section class="out" id="out" aria-live="polite">
-        <div class="empty2"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><b>One piece in, a week of posts out</b><span>Pick a blog post, podcast or webinar, then press Repurpose it.</span></div>
+        <div class="empty2"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><b>One piece in, a week of posts out</b><span>Pick a blog post, podcast or webinar, or paste your own text, then press Repurpose it.</span></div>
       </section>
       <aside class="act" aria-label="Agent activity">
         <div class="ah"><h3>What the agent is doing<span class="pill ok">Live</span></h3><p>Each step, newest first.</p></div>
@@ -198,6 +203,35 @@ web:{t:'Webinar',i:'video',sub:'52 min · recording and slides',title:'Hiring yo
  ['<span class="ts">Slide 18</span>Check the employment rules where you live before the first day, including contracts and payroll.',0],
  ['<span class="ts">Slide 24</span><mark>Plan the first week hour by hour. A good first week is the best way to keep a good hire.</mark>',3],
  ['<span class="ts">Slide 30</span><mark>Set one check-in a week for the first two months.</mark>',4]]}};
+SRC.own={t:'Your own text',i:'pen',sub:'Paste a post, notes or a transcript',title:'',body:[]};
+const SAMPLE_OWN="How we cut our delivery complaints in half\n\nLast spring our little flower shop was getting two or three complaints a week about late deliveries. Most of them came on Fridays and before holidays.\n\nWe started by writing every delivery on one shared board instead of three notebooks. Suddenly we could see when a driver had too many stops.\n\nNext, we stopped promising exact times. We give customers a two hour window and text them when the driver is ten minutes away.\n\nWe also packed the van the night before for every morning run. That one change saved us almost an hour each day.\n\nFinally, we asked every customer who complained what would have made it better. Most of them just wanted to know what was happening.\n\nSix months later, complaints are down by half and our drivers finish earlier.";
+function buildOwn(txt){
+ const lines=txt.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ let title=lines[0]&&lines[0].length<=90&&!/[.!?]$/.test(lines[0])?lines.shift():'';
+ const sents=lines.join(' ').split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>x.length>=25&&x.length<=230);
+ if(!title)title=(sents[0]||'Your post').replace(/[.!?]$/,'').slice(0,80);
+ const sc=x=>{let v=0;if(/\b(you|your|we|our)\b/i.test(x))v+=2;if(/\d/.test(x))v+=2;if(/^(start|stop|write|ask|set|keep|use|plan|give|try|make|count|check|look|talk|decide|pack|text|send|share|cut|raise|build)\b/i.test(x)||/\b(we started|we stopped|we also|next|finally|first|second|third)\b/i.test(x))v+=3;v-=Math.abs(x.length-95)/60;return v};
+ const ranked=sents.map((x,i)=>({x,i,v:sc(x)})).sort((a,b)=>b.v-a.v);
+ const picks=ranked.slice(0,Math.min(4,ranked.length)).sort((a,b)=>a.i-b.i);
+ const clean=x=>x.replace(/^(first|second|third|next|finally|also|then|and|so)[, ]+/i,'').replace(/^we (also )?/i,'We ').replace(/[.!?]+$/,'');
+ const IRR={gave:'give',made:'make',took:'take',wrote:'write',sent:'send',kept:'keep',began:'begin',built:'build',got:'get',put:'put',set:'set',cut:'cut',told:'tell',found:'find',brought:'bring',bought:'buy',spent:'spend',left:'leave',writing:'write',using:'use',making:'make',giving:'give',taking:'take',sharing:'share',moving:'move',having:'have',saving:'save',hiring:'hire',stopping:'stop',planning:'plan',setting:'set',cutting:'cut',putting:'put',getting:'get',shopping:'shop'};
+ const base=v=>{v=v.toLowerCase();if(IRR[v])return IRR[v];if(/(.)\1ed$/.test(v)&&!/(ss|ll)ed$/.test(v))return v.slice(0,-3);if(/ied$/.test(v))return v.slice(0,-3)+'y';if(/ed$/.test(v))return /([^aeiou][aeiou][cvz]|[^aeiou]at|[^aeiou]ag|ur)ed$/.test(v)?v.slice(0,-1):v.slice(0,-2);if(/ing$/.test(v))return v.slice(0,-3);return v};
+ const imper=x=>{let m=x.match(/^we (?:also |then |finally |now )?(?:started|began) (?:by )?(\w+)\s+(.*)$/i);if(m)return base(m[1])+' '+m[2];m=x.match(/^we (?:also |then |finally |now )?(stopped|quit)\s+(\w+ing)\s+(.*)$/i);if(m)return 'Stop '+m[2]+' '+m[3];m=x.match(/^we (?:also |then |finally |now )?(\w+ed|gave|made|took|wrote|sent|kept|built|got|put|set|cut|told|found|brought|bought|spent|left)\s+(.*)$/i);if(m)return base(m[1])+' '+m[2];return x};
+ const cap1=x=>x.charAt(0).toUpperCase()+x.slice(1);
+ const ideas=picks.map(p=>cap1(imper(clean(p.x)).replace(/\bour\b/gi,'your').replace(/\bus\b/g,'you')));
+ const STOPW=/\s+(the|a|an|on|for|every|of|to|in|at|by|with|and|instead|what|who|which|before|after)$/i;
+ const head=x=>{let w=x.split(/[,.:;]/)[0].split(' ').slice(0,4).join(' ');while(STOPW.test(w))w=w.replace(STOPW,'');return w};
+ const hook=(ranked.find(r=>r.x.length<110&&!picks.includes(r))||ranked[0]||{x:title}).x;
+ const marked=new Set(picks.map(p=>p.x));
+ SRC.own.title=title;SRC.own.sub=sents.length+' sentences pasted';
+ SRC.own.body=lines.map(l=>[E(l).replace(/[^.!?]+[.!?]?/g,m=>{const t=m.trim();return [...marked].some(x=>E(x)===t)?' <mark>'+t+'</mark>':m}),0]);
+ const cut=(x,n)=>x.length<=n?x:x.slice(0,n-1).replace(/\s+\S*$/,'')+'…';
+ OUT.own={ideas,
+  li:`${hook}\n\n${title}. What made the biggest difference:\n${ideas.map((x,i)=>(i+1)+'. '+x+'.').join('\n')}\n\nWhich of these would help your business most?`,
+  th:[cut(hook+' A short thread on what worked:',280)].concat(ideas.map((x,i)=>cut((i+1)+'. '+x+'.',280))).concat(['The full story is on our blog. Save this for later.']),
+  nl:cut(`New on the blog: ${title}. ${ideas[0]||''}${ideas.length>1?', plus '+(ideas.length-1)+' more ideas you can try this week':''}. It's a short read with practical steps.`,600),
+  cs:[[cut(title,60),'In '+(ideas.length+1)+' slides']].concat(ideas.map(x=>[cut(head(x),40),cut(x+'.',120)]))};
+ return ideas.length>=2}
 const OUT={
 blog:{ideas:['Count your top twenty items every week','Set a reorder point before you are in a rush','Keep a short list of backup suppliers','Use last year\'s sales as your forecast'],
  li:"Empty shelves are rarely bad luck.\n\nAfter eight years of running a homewares shop, we've learned that stock-outs come from a few habits that slip when things get busy.\n\nThe four that matter most:\n1. Count your top twenty items every week, not every quarter.\n2. Set a reorder point for each item before you're in a rush.\n3. Keep a short list of backup suppliers for your key items.\n4. Look at last year's sales before every season.\n\nWhich one would save your shop the most headaches this winter?",
@@ -220,12 +254,13 @@ const BASE=[{d:'Mon',ch:'Instagram',title:'Behind the scenes: new mugs',t:'5:30 
 const S={src:'blog',made:false,tab:'li',ok:{},txt:{},shorter:{}};
 function renderPick(){$('#pick').innerHTML=Object.entries(SRC).map(([k,v])=>`<button class="pk" type="button" data-k="${k}" aria-pressed="${S.src===k}"><span class="pi">${ic(v.i)}</span><span><b>${E(v.t)}</b><small>${E(v.sub)}</small></span></button>`).join('');
  $$('.pk').forEach(b=>b.onclick=()=>{if(S.busy)return;S.src=b.dataset.k;S.made=false;S.ok={};S.txt={};S.tab='li';renderPick();renderDoc(false);renderOut()})}
-function renderDoc(hl){const s=SRC[S.src];$('#doc').innerHTML=`<h5>${E(s.title)}</h5>`+s.body.map(p=>`<p>${hl?p[0]:p[0].replace(/<\/?mark>/g,'')}</p>`).join('')}
+function renderDoc(hl){const s=SRC[S.src];if(S.src==='own'&&!(hl&&S.made||hl==='own')){$('#doc').innerHTML=`<textarea id="own" aria-label="Your text" placeholder="Paste a blog post, notes from a talk or a podcast transcript. A few short paragraphs is enough.">${E(S.ownTxt||'')}</textarea><div class="hint"><span>No text handy?</span><button type="button" id="ownS">Use a sample post</button></div>`;$('#own').oninput=e=>{S.ownTxt=e.target.value};$('#ownS').onclick=()=>{S.ownTxt=SAMPLE_OWN;renderDoc(false)};return}
+ $('#doc').innerHTML=`<h5>${E(s.title)}</h5>`+s.body.map(p=>`<p>${hl?p[0]:p[0].replace(/<\/?mark>/g,'')}</p>`).join('')}
 function val(k){return S.txt[S.src+k]!=null?S.txt[S.src+k]:OUT[S.src][k]}
 function len(k){const v=val(k);return Array.isArray(v)?Math.max(...v.map(x=>x.length)):v.length}
 function renderOut(){
  const o=$('#out');
- if(!S.made){o.innerHTML=`<div class="empty2">${ic('copy')}<b>One piece in, a week of posts out</b><span>Pick a blog post, podcast or webinar, then press Repurpose it.</span></div>`;return}
+ if(!S.made){o.innerHTML=`<div class="empty2">${ic('copy')}<b>One piece in, a week of posts out</b><span>Pick a blog post, podcast or webinar, or paste your own text, then press Repurpose it.</span></div>`;return}
  const d=OUT[S.src];
  o.innerHTML=`<h4>2. What the agent pulled out</h4><div class="ideas">${d.ideas.map((x,i)=>`<div class="idea"><span class="n">${i+1}</span><span>${E(x)}</span></div>`).join('')}</div>
  <h4>3. Drafts for each channel</h4>
@@ -250,9 +285,10 @@ function approve(k){S.ok[k]=1;const c=CH[k];ev('wr','cal','Scheduled the '+c.lo,
  const left=Object.keys(CH).filter(x=>!S.ok[x]);if(left.length){S.tab=left[0];setTimeout(()=>renderOut(),700)}else{ev('guard','check','A full week is planned','4 channels from one piece');const b=$('#n-new');if(document.body.dataset.view==='customer'){b.hidden=false;b.textContent='4'}}}
 function kpis(){const n=S.made?Object.keys(CH).length:0;$('#k-made').textContent=n;$('#k-ok').textContent=Object.keys(S.ok).length;$('#k-ch').textContent=S.made?4:0}
 $('#go').onclick=async()=>{
- if(S.busy)return;S.busy=true;S.made=false;S.ok={};S.txt={};S.tab='li';renderOut();const s=SRC[S.src];$('#go').disabled=true;
- K.resetFeed('');$('#out').innerHTML=`<div class="empty2"><span class="typing"><i></i><i></i><i></i></span><b>Reading the ${E(s.t.toLowerCase())}</b><span>Finding the ideas worth sharing and drafting for each channel.</span></div>`;
- ev('tool','doc','Read the '+s.t.toLowerCase(),s.sub);await sleep(700);renderDoc(true);
+ if(S.busy)return;
+ if(S.src==='own'){const t=(S.ownTxt||'').trim();if(t.split(/\s+/).length<40||!buildOwn(t)){toast('Paste a few short paragraphs first, or use the sample post');const o=$('#own');if(o)o.focus();return}}S.busy=true;S.made=false;S.ok={};S.txt={};S.tab='li';renderOut();const s=SRC[S.src];$('#go').disabled=true;
+ K.resetFeed('');$('#out').innerHTML=`<div class="empty2"><span class="typing"><i></i><i></i><i></i></span><b>Reading ${S.src==='own'?'your text':'the '+E(s.t.toLowerCase())}</b><span>Finding the ideas worth sharing and drafting for each channel.</span></div>`;
+ ev('tool','doc','Read '+(S.src==='own'?'your text':'the '+s.t.toLowerCase()),s.sub);await sleep(700);renderDoc(S.src==='own'?'own':true);
  ev('think','spark','Pulled out the key ideas','4 ideas worth a post, marked in the text');await sleep(700);
  ev('tool','eye','Checked the brand voice guide','Warm, plain, no hype words');await sleep(600);
  for(const [k,c] of Object.entries(CH)){ev('think','pen','Drafted the '+c.lo,c.s+(c.max?' · under '+c.max+' characters':' · 5 slides'));await sleep(380)}
