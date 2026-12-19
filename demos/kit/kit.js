@@ -65,3 +65,5 @@ document.addEventListener('DOMContentLoaded',()=>{
   els.forEach(e=>io.observe(e));
 });
 })();
+/* hide the view switch once the demo is scrolled past (Dec 19 polish) */
+(()=>{const h=document.getElementById('how'),b=document.querySelector('.vbar');if(!h||!b)return;let r=0;const f=()=>{r=0;document.body.classList.toggle('pastdemo',h.getBoundingClientRect().top<innerHeight*0.4)};addEventListener('scroll',()=>{if(!r){r=1;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f()})();

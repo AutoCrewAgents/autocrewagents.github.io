@@ -263,3 +263,19 @@ body[data-view=customer] .vhint .v2h,body[data-view=team] .vhint .v1h{visibility
  table.stk td:first-child,table.stk td[colspan]{grid-column:1/-1}
  table.stk td:first-child::before,table.stk td[colspan]::before,table.stk td[data-l=""]::before{display:none}
 }
+/* final polish (Dec 19): even section rhythm, footer, view switch */
+.hero{padding-block:clamp(48px,7vw,92px) clamp(28px,4vw,44px)}
+.caps{margin-top:40px}
+.demohead{padding-top:clamp(20px,3.5vw,40px);padding-bottom:8px}
+.how,.feat{padding-top:clamp(52px,6vw,84px)}
+.sechead{margin-bottom:28px}
+.ctaband{margin-top:clamp(52px,6vw,84px)}
+.bento .wide{grid-column:1/-1}
+.foot2{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;padding-block:36px 44px;font-size:13.5px;color:var(--muted)}
+.foot2 .fm{flex:1}
+.foot2 nav{display:flex;gap:18px}
+.foot2 nav a{color:var(--muted);text-decoration:none}
+.foot2 nav a:hover{color:var(--ink)}
+.vbar{transition:transform .35s var(--ease),opacity .25s,visibility 0s}
+body.pastdemo .vbar{transform:translateY(-100%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .35s var(--ease),opacity .25s,visibility 0s .35s}
+@media(max-width:640px){.how,.feat{padding-top:44px}.ctaband{margin-top:44px}.sechead{margin-bottom:22px}.foot2{padding-block:28px 36px}.foot2 .fm{flex-basis:100%;order:3}}

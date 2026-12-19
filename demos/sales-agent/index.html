@@ -378,6 +378,22 @@ textarea:focus,input[type=text]:focus{outline:0;border-color:#1b3a8f;box-shadow:
  .ctas .btn{width:100%;max-width:320px}
 }
 @media(max-width:480px){.stepper{gap:4px;padding:10px 12px}.stepper button:not([aria-selected=true]){font-size:0;gap:0;padding:4px}.stepper .sep{width:12px}.tries button{border-radius:14px;text-align:left}.parsed:empty{min-height:0}}
+/* final polish (Dec 19): even section rhythm, footer, view switch */
+.hero{padding-block:clamp(48px,7vw,92px) clamp(28px,4vw,44px)}
+.caps{margin-top:40px}
+.demohead{padding-top:clamp(20px,3.5vw,40px);padding-bottom:8px}
+.how,.feat{padding-top:clamp(52px,6vw,84px)}
+.sechead{margin-bottom:28px}
+.ctaband{margin-top:clamp(52px,6vw,84px)}
+.bento .wide{grid-column:1/-1}
+.foot2{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;padding-block:36px 44px;font-size:13.5px;color:var(--muted)}
+.foot2 .fm{flex:1}
+.foot2 nav{display:flex;gap:18px}
+.foot2 nav a{color:var(--muted);text-decoration:none}
+.foot2 nav a:hover{color:var(--ink)}
+.vbar{transition:transform .35s var(--ease),opacity .25s,visibility 0s}
+body.pastdemo .vbar{transform:translateY(-100%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .35s var(--ease),opacity .25s,visibility 0s .35s}
+@media(max-width:640px){.how,.feat{padding-top:44px}.ctaband{margin-top:44px}.sechead{margin-bottom:22px}.foot2{padding-block:28px 36px}.foot2 .fm{flex-basis:100%;order:3}}
 </style>
 </head>
 <body>
@@ -811,6 +827,10 @@ render();
 window.__S=()=>S;
 })();
 
+</script>
+<script>
+/* hide the view switch once the demo is scrolled past (Dec 19 polish) */
+(()=>{const h=document.getElementById('how'),b=document.querySelector('.vbar');if(!h||!b)return;let r=0;const f=()=>{r=0;document.body.classList.toggle('pastdemo',h.getBoundingClientRect().top<innerHeight*0.4)};addEventListener('scroll',()=>{if(!r){r=1;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f()})();
 </script>
 </body>
 </html>

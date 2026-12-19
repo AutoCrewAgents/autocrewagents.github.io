@@ -414,6 +414,30 @@ body[data-view=customer] #team,body[data-view=team] #cust{display:none!important
  .ctas .btn{width:100%;max-width:320px}
 }
 @media(max-width:480px){.snav{gap:10px 14px;padding:12px 16px}.snav nav{gap:12px;font-size:13.5px}.snav .cart{display:none}.ch{gap:10px;padding:12px 14px}.ch>div:not(.lg){min-width:0;flex:1 1 0}.ch b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch .hbtn{font-size:0;gap:0;padding:8px;min-height:34px;flex:none}.ch .hbtn .ic{width:16px;height:16px}.inp textarea::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* final polish (Dec 19): even section rhythm, footer, view switch */
+.hero{padding-block:clamp(48px,7vw,92px) clamp(28px,4vw,44px)}
+.caps{margin-top:40px}
+.demohead{padding-top:clamp(20px,3.5vw,40px);padding-bottom:8px}
+.how,.feat{padding-top:clamp(52px,6vw,84px)}
+.sechead{margin-bottom:28px}
+.ctaband{margin-top:clamp(52px,6vw,84px)}
+.bento .wide{grid-column:1/-1}
+.foot2{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;padding-block:36px 44px;font-size:13.5px;color:var(--muted)}
+.foot2 .fm{flex:1}
+.foot2 nav{display:flex;gap:18px}
+.foot2 nav a{color:var(--muted);text-decoration:none}
+.foot2 nav a:hover{color:var(--ink)}
+.vbar{transition:transform .35s var(--ease),opacity .25s,visibility 0s}
+body.pastdemo .vbar{transform:translateY(-100%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .35s var(--ease),opacity .25s,visibility 0s .35s}
+@media(max-width:640px){.how,.feat{padding-top:44px}.ctaband{margin-top:44px}.sechead{margin-bottom:22px}.foot2{padding-block:28px 36px}.foot2 .fm{flex-basis:100%;order:3}}
+/* keep the page's own pill buttons outside the app (Dec 19 polish) */
+.navin .btn,.hero .btn,.ctaband .btn{gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;border:0}
+.navin .btn{min-height:40px;padding:0 16px;font-size:14px}
+.navin .btn.pri,.hero .btn.pri,.ctaband .btn.pri{background:#0f1115;color:#fff;border:0;opacity:1}
+.hero .btn.ghost,.ctaband .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line2)}
+@media(max-width:480px){.navin .btn{min-height:36px;padding:0 14px;font-size:13px}}
+.navin .btn.pri:hover,.hero .btn.pri:hover,.ctaband .btn.pri:hover{background:#1d2026;opacity:1;transform:translateY(-1px)}
+.hero .btn.ghost:hover,.ctaband .btn.ghost:hover{background:#fff;border-color:#b9bec6;transform:translateY(-1px)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1211,6 +1235,10 @@ function start(data){
 window.__demo={send,sendPhoto,takeOver,handBack,teamSend,SAMPLE_PHOTO,get S(){return S},get mode(){return mode},TOOLS,localAgent};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
+</script>
+<script>
+/* hide the view switch once the demo is scrolled past (Dec 19 polish) */
+(()=>{const h=document.getElementById('how'),b=document.querySelector('.vbar');if(!h||!b)return;let r=0;const f=()=>{r=0;document.body.classList.toggle('pastdemo',h.getBoundingClientRect().top<innerHeight*0.4)};addEventListener('scroll',()=>{if(!r){r=1;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f()})();
 </script>
 </body>
 </html>
