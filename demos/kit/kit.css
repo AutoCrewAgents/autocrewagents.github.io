@@ -280,3 +280,6 @@ body[data-view=customer] .vhint .v2h,body[data-view=team] .vhint .v1h{visibility
 body.pastdemo .vbar{transform:translateY(-100%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .35s var(--ease),opacity .25s,visibility 0s .35s}
 @media(max-width:640px){.how,.feat{padding-top:44px}.ctaband{margin-top:44px}.sechead{margin-bottom:22px}.foot2{padding-block:28px 36px}.foot2 .fm{flex-basis:100%;order:3}}
 .sec,.hero h1,.ctaband h2{text-wrap:balance}
+@media(max-width:860px){.ctaband{grid-template-columns:minmax(0,1fr)}.ctaband .ctas{justify-content:flex-start}}
+.g3{width:420px;height:320px;background:#ffc6a3;right:-120px;bottom:-160px;opacity:.5}
+@media(prefers-reduced-motion:reduce){.in,.rv{opacity:1!important;transform:none!important}html{scroll-behavior:auto}}
